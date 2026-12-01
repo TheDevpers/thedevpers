@@ -1,0 +1,22 @@
+{
+  "name": "thedevpers",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Devpers \u2014 website (apps/web) and, later, API (apps/api).",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @thedevpers/web",
+    "build": "npm run build -w @thedevpers/web",
+    "preview": "npm run preview -w @thedevpers/web",
+    "format": "npm run format -w @thedevpers/web",
+    "test:e2e": "node tools/qa/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

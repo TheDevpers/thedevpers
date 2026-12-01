@@ -1,0 +1,15 @@
+/* Menu button colour on light backgrounds (About / What we do / Contact). */
+html.tdp-light button[aria-label="Open menu"] {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.05);
+}
+html.tdp-light button[aria-label="Open menu"] > span {
+  background: #121214;
+}
+html.tdp-light2 button[aria-label="Open menu"] {
+  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.05);
+}
+html.tdp-light2 button[aria-label="Open menu"] > span {
+  background: #121214;
+}
