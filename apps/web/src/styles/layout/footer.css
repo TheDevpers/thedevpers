@@ -1,0 +1,39 @@
+/* Full-height footer + outlined wordmark with orange hover glow. */
+.group:hover .tdp-footmark {
+  -webkit-text-stroke: 1px rgba(255, 122, 26, 0.9);
+  filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.55)) drop-shadow(0 0 28px rgba(255, 122, 26, 0.3));
+}
+.tdp-foot {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #070708;
+}
+.tdp-foot > div:first-child {
+  padding-top: clamp(5rem, 14vh, 9rem) !important;
+}
+.tdp-footmark {
+  font-size: clamp(2.4rem, 6.6vw, 7rem) !important;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.42) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+}
+.tdp-footicon {
+  height: 0.86em !important;
+  width: auto !important;
+  color: rgba(255, 255, 255, 0.42);
+  transition:
+    color 0.7s,
+    filter 0.7s;
+  flex: none;
+}
+.group:hover .tdp-footmark {
+  -webkit-text-stroke: 1.2px rgba(255, 122, 26, 0.95) !important;
+}
+.group:hover .tdp-footicon {
+  color: #ff7a1a;
+  filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.55)) drop-shadow(0 0 28px rgba(255, 122, 26, 0.3));
+}

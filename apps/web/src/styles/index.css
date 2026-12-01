@@ -1,0 +1,9 @@
+/* Style entry: Tailwind + global, then layout, then sections. */
+@import "./global.css";
+@import "./layout/menu.css";
+@import "./layout/footer.css";
+@import "./layout/scroll-cue.css";
+@import "./sections/about.css";
+@import "./sections/what-we-do.css";
+@import "./sections/recent-works.css";
+@import "./sections/contact.css";
