@@ -476,8 +476,9 @@ export function HeroJourney({ playIntro, onDone, go }) {
       });
       const fo = document.querySelectorAll("#tdp-rgb feOffset");
       if (fo.length) {
-        fo[0].setAttribute("dx", String(mk));
-        fo[1].setAttribute("dx", String(-mk));
+        const d = Number.isFinite(mk) ? mk : 0; // the first frame can have no speed yet
+        fo[0].setAttribute("dx", String(d));
+        fo[1].setAttribute("dx", String(-d));
       }
       if (busy) {
         S.raf = requestAnimationFrame(svTick);

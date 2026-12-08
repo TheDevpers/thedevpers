@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeftIcon, ArrowRightIcon, PlayIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, PlayIcon, XIcon } from "lucide-react";
 import { TESTIMONIALS } from "../../data/testimonials.js";
+import { linkLabel, projectLink } from "../../data/projects.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { photo } from "../services/servicePhotos.js";
 
@@ -119,6 +120,17 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
             </blockquote>
           )}
           <p className="mt-6 text-[15px] leading-relaxed text-[#3f3f46]">{t.story}</p>
+          {projectLink(t.name) && (
+            <a
+              href={projectLink(t.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-[14px] font-medium text-[#121214] transition-colors hover:border-[#ff7a1a] hover:text-[#c2520b]"
+            >
+              Visit {linkLabel(projectLink(t.name))}
+              <ArrowUpRightIcon className="h-4 w-4" />
+            </a>
+          )}
 
           <div className="mt-auto pt-8">
             <button
