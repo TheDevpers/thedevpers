@@ -22,7 +22,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Scan full history for secrets
-        uses: trufflesecurity/trufflehog@v3.88.0
+        uses: trufflesecurity/trufflehog@v3.100.1
         with:
           extra_args: --results=verified,unknown
 
