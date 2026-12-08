@@ -3,7 +3,7 @@
  * Appears after the visitor has stopped scrolling for ~1s, but only when the
  * current home section has finished its animation (HeroJourney sets
  * data-state="rest" on its root) and there is more page below.
- * Also switches the menu button / cue to dark colours over light sections
+ * Also switches the menu button, top-left logo and cue to dark colours over light sections
  * (any element with a data-light attribute).
  */
 export function initScrollCue() {
@@ -29,6 +29,10 @@ export function initScrollCue() {
         top = scrollY < 40;
 
       show = idle && notEnd && !top && (!inP || home.dataset.state === "rest");
+      // phones: only during the home story, never over Recent works / the contact form
+      if (innerWidth < 700 && !inP) {
+        show = false;
+      }
     }
     var lp = function (x, y) {
       var a = document.elementsFromPoint(x, y);
@@ -40,6 +44,7 @@ export function initScrollCue() {
     };
     el.classList.toggle("lt", lp(innerWidth / 2, innerHeight - 40));
     de.classList.toggle("tdp-light2", lp(innerWidth - 40, 40));
+    de.classList.toggle("tdp-light3", lp(40, 40));
     el.classList.toggle("on", show);
   }
   function onS() {

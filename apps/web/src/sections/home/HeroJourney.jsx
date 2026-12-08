@@ -2,15 +2,25 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { VALUES } from "../../data/home.js";
 import { SERVICES } from "../../data/services.js";
+import { tdMark } from "../../components/brand/assets.js";
 import { easeInOutCubic } from "../../lib/math.js";
 import { CONTAINER, FONT_DISPLAY, FONT_MONO, HERO_NAME_CLASS } from "../../lib/theme.js";
+import { AboutValues } from "./AboutValues.jsx";
+import { HeroWords } from "./HeroWords.jsx";
 import { CARD_FOLLOW, SERVICE_IMAGES, layoutServiceCards } from "./serviceCards.js";
 /**
  * Home page scroll story in one sticky stage:
- * intro (counter + Create/Code/Elevate/Devpers) -> name in a rectangle -> rectangle opens into
+ * intro (counter + Code/Create/Elevate, TD icon drops & bounces, Devpers slides in and pushes it aside) -> name in a rectangle -> rectangle opens into
  * About us (paper, typewriter) -> name glides to centre while the What we do cards scroll past
  * -> name zooms in from its middle until the screen becomes the ink colour (Our recent works).
  */
+/**
+ * About block design size (px), scaled as one piece to fit the screen. Wide screens use the
+ * desktop left/right design; narrow phones (< 700px) use the same design in one column so
+ * the text stays readable.
+ */
+const ABOUT = { wide: [1200, 660], narrow: [420, 940] };
+
 export function HeroJourney({ playIntro, onDone, go }) {
   const wld = useRef(null);
   const wldIn = useRef(null);
@@ -35,6 +45,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
   const layer = useRef(null);
   const inner = useRef(null);
   const cue = useRef(null);
+  const hwords = useRef(null); // popping service words (hero only)
+  const aboutBox = useRef(null); // About block: one fixed design scaled to the screen
   const [shown, setShown] = useState(!playIntro);
   const [rev, setRev] = useState(false);
   const revR = useRef(false);
@@ -72,8 +84,19 @@ export function HeroJourney({ playIntro, onDone, go }) {
   const [cnt, setCnt] = useState(playIntro ? 0 : 10);
   const [dx, setDx] = useState(0);
   const dev = useRef(null);
-  const IW = ["Create", "Code", "Elevate"];
+  const IW = ["Code", "Create", "Elevate"];
+  // Intro lockup: sizes measured from the real "Devpers" so the icon matches it.
+  const [lock, setLock] = useState(null);
+  const [enter, setEnter] = useState(false); // Devpers sliding in (ph 5)
+  const icPush = useRef(null); // the icon's push layer (moved by the push physics below)
   const [wide, setWide] = useState(() => window.matchMedia("(min-width: 1024px)").matches);
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 699px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 699px)");
+    const f = () => setNarrow(mq.matches);
+    mq.addEventListener("change", f);
+    return () => mq.removeEventListener("change", f);
+  }, []);
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
     const f = () => setWide(mq.matches);
@@ -85,8 +108,85 @@ export function HeroJourney({ playIntro, onDone, go }) {
       return;
     }
     const r = dev.current.getBoundingClientRect();
-    setDx(window.innerWidth / 2 - (r.left + r.width / 2));
+    const dx0 = window.innerWidth / 2 - (r.left + r.width / 2);
+    // Lockup = [icon][gap][Devpers], centred on screen.
+    const ih = r.height * 0.74;
+    const iw = (ih * 214) / 180;
+    const gap = r.height * 0.24;
+    const total = iw + gap + r.width;
+    setDx(dx0 + total / 2 - r.width / 2);
+    setLock({ iw, ih, iconX: -total / 2 + iw / 2, dy: r.top + r.height / 2 - window.innerHeight / 2 });
   }, [ph === 3]);
+  // Devpers enters from the right (start off-screen, then glide in). The icon is pushed
+  // by the real left edge of its "D": it can't move until the D touches it, then it's
+  // carried along, keeps a little momentum, tips back and wobbles into place.
+  useEffect(() => {
+    if (ph !== 5 || !lock) {
+      return;
+    }
+    const t1 = setTimeout(() => setEnter(true), 40);
+    const el = icPush.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      if (el) {
+        el.style.transform = `translateX(${lock.iconX}px)`;
+      }
+      return () => clearTimeout(t1);
+    }
+    const GAP = 3; // px between the D and the icon while pushing
+    let x = 0; // icon offset from centre
+    let v = 0;
+    let rot = 0;
+    let rv = 0;
+    let sq = 1; // squash on impact (scaleX)
+    let hit = false;
+    let settle = 0; // frames since Devpers stopped
+    let lastDev = null;
+    let raf = 0;
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      const d = dev.current;
+      if (!d || !el) {
+        return;
+      }
+      const devLeft = d.getBoundingClientRect().left;
+      const rest = window.innerWidth / 2 + lock.iw / 2; // icon's right edge at x = 0
+      const limit = devLeft - GAP - rest; // furthest right the icon may be
+      const devV = lastDev === null ? 0 : devLeft - lastDev;
+      lastDev = devLeft;
+      const prev = x;
+      x += v;
+      v *= 0.9; // floor friction
+      if (x > limit) {
+        // the D is touching the icon: carry it along
+        x = limit;
+        v = Math.min(v, x - prev, devV);
+        if (!hit) {
+          hit = true;
+          sq = 0.82; // squeeze on the first hit
+        }
+      }
+      if (Math.abs(devV) < 0.3 && hit) {
+        settle++;
+      }
+      if (settle > 4) {
+        // Devpers has stopped: spring into the lockup spot
+        v += (lock.iconX - x) * 0.07;
+        v *= 0.86;
+      }
+      // tip back while moving, then wobble upright
+      rv += (Math.max(-15, Math.min(15, v * 1.3)) - rot) * 0.22;
+      rv *= 0.72;
+      rot += rv;
+      sq += (1 - sq) * 0.12;
+      el.style.transform = `translateX(${x}px) rotate(${rot}deg) scale(${sq}, ${2 - sq})`;
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      clearTimeout(t1);
+      cancelAnimationFrame(raf);
+    };
+  }, [ph, lock]);
   useEffect(() => {
     if (!playIntro) {
       onDone?.();
@@ -95,25 +195,28 @@ export function HeroJourney({ playIntro, onDone, go }) {
     const de = document.documentElement;
     de.style.overflow = "hidden";
     window.scrollTo(0, 0);
+    // 1-3: Code, Create, Elevate (slow) · 4: TD icon drops & bounces · 5: Devpers slides in
+    // and pushes the icon left · 6: Devpers glides to its place on the home page.
     const T = [
-      [300, 1],
-      [1100, 2],
-      [1900, 3],
-      [2700, 4],
-      [3500, 5],
+      [400, 1],
+      [1800, 2],
+      [3200, 3],
+      [4600, 4],
+      [6050, 5],
+      [7900, 6],
     ];
     const ts = T.map(([t, v]) => setTimeout(() => setPh(v), t));
-    ts.push(setTimeout(() => setShown(true), 3900));
+    ts.push(setTimeout(() => setShown(true), 8300));
     ts.push(
       setTimeout(() => {
         de.style.overflow = "";
         setPh(9);
         onDone?.();
-      }, 5000),
+      }, 9400),
     );
     const t0 = performance.now() + 300;
     const iv = setInterval(() => {
-      const c = Math.max(0, Math.min(10, Math.floor(((performance.now() - t0) / 3000) * 10)));
+      const c = Math.max(0, Math.min(10, Math.floor(((performance.now() - t0) / 7400) * 10)));
       setCnt(c);
       if (c >= 10) {
         clearInterval(iv);
@@ -129,6 +232,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
     const cl = (v) => Math.min(1, Math.max(0, v));
     let raf = 0;
     let box = null;
+    let nmIdle = 0;
     const update = () => {
       raf = 0;
       if (!box || !sec.current) {
@@ -158,6 +262,9 @@ export function HeroJourney({ playIntro, onDone, go }) {
         borderRadius: rad + "px",
         opacity: String(1 - cl((g - 0.88) / 0.12)),
       });
+      if (hwords.current) {
+        hwords.current.style.opacity = String(1 - cl(g / 0.12));
+      }
       layer.current.style.clipPath = clip;
       layer.current.style.webkitClipPath = clip;
       nmLayer.current.style.clipPath = clip;
@@ -177,6 +284,9 @@ export function HeroJourney({ playIntro, onDone, go }) {
           nm.current.style.transformOrigin = "50% 50%";
           nm.current.style.transform = `translate(${tx}px,${ty}px) scale(${S0})`;
           nm.current.style.willChange = "transform";
+          // when scrolling stops, drop the hint so the browser redraws the text sharp
+          clearTimeout(nmIdle);
+          nmIdle = setTimeout(() => nm.current && (nm.current.style.willChange = "auto"), 160);
           if (wld.current) {
             wld.current.style.opacity = "0";
           }
@@ -257,7 +367,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
       const mx = (x, y) => Math.round(x + (y - x) * lt);
       const wq = cl(q / 0.7);
       const wm = (x, y) => Math.round(x + (y - x) * wq);
-      layer.current.style.background = `rgb(${wm(mx(10, 231), 255)},${wm(mx(11, 227), 255)},${wm(mx(12, 216), 255)})`;
+      // About background: near-white paper (was a warm cream 231,227,216)
+      layer.current.style.background = `rgb(${wm(mx(10, 247), 255)},${wm(mx(11, 246), 255)},${wm(mx(12, 243), 255)})`;
       if (grain.current) {
         grain.current.style.opacity = String(lt * (1 - wq));
       }
@@ -345,10 +456,16 @@ export function HeroJourney({ playIntro, onDone, go }) {
         } else {
           S.cur[i] = S.tgt[i];
         }
-        o.blk.style.transform = `translate3d(0,${S.cur[i]}px,0)`;
         const av = Math.min(60, Math.abs(v));
         const k = Math.min(9, av * 0.22);
-        o.card.style.transform = `perspective(900px) rotateX(${Math.max(-18, Math.min(18, v * 0.12))}deg) skewY(${Math.max(-6, Math.min(6, v * 0.05))}deg) scaleY(${1 + av * 0.003})`;
+        if (av > 0.4) {
+          o.blk.style.transform = `translate3d(0,${S.cur[i]}px,0)`;
+          o.card.style.transform = `perspective(900px) rotateX(${Math.max(-18, Math.min(18, v * 0.12))}deg) skewY(${Math.max(-6, Math.min(6, v * 0.05))}deg) scaleY(${1 + av * 0.003})`;
+        } else {
+          // settled: flat and on a whole pixel, so the card text is sharp
+          o.blk.style.transform = `translate(0px,${Math.round(S.cur[i])}px)`;
+          o.card.style.transform = "none";
+        }
         o.card.style.filter = k > 0.4 ? "url(#tdp-rgb)" : "none";
         mk = Math.max(mk, k);
         const y = S.cur[i];
@@ -462,6 +579,13 @@ export function HeroJourney({ playIntro, onDone, go }) {
       const H = stage.current.clientHeight;
       const w = nm.current.offsetWidth;
       const h = nm.current.offsetHeight;
+      if (aboutBox.current) {
+        // The About design (wide 1200x660, or narrow 420x880 on phones) is fitted to the screen.
+        const [aw, ah] = ABOUT[window.matchMedia("(max-width: 699px)").matches ? "narrow" : "wide"];
+        const k = Math.min(1.3, W / aw, H / ah);
+        // zoom (not a scale transform) so text is laid out and drawn sharp at its real size
+        aboutBox.current.style.zoom = String(k);
+      }
       const sr = stage.current.getBoundingClientRect();
       const pr = tg.current ? tg.current.getBoundingClientRect() : null;
       box = {
@@ -470,7 +594,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
         w,
         h,
         s2: Math.min(0.95, (W < 760 ? W * 0.6 : W * 0.24) / w),
-        dy2: W < 760 ? H * 0.1 - H / 2 : 0,
+        dy2: W < 760 ? Math.max(H * 0.19, 150) - H / 2 : 0,
         dx: pr ? pr.left - sr.left + pr.width / 2 - W / 2 : 0,
         dy: pr ? pr.top - sr.top + pr.height / 2 - H / 2 : 0,
         s: pr ? pr.width / w : 1,
@@ -485,6 +609,9 @@ export function HeroJourney({ playIntro, onDone, go }) {
     const ro = new ResizeObserver(measure);
     ro.observe(stage.current);
     ro.observe(nm.current);
+    if (aboutBox.current) {
+      ro.observe(aboutBox.current); // re-fit when it switches between the wide and narrow design
+    }
     document.fonts?.ready.then(measure);
     window.addEventListener("scroll", onScroll, {
       passive: true,
@@ -522,7 +649,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
           style={{
             color,
             opacity: on ? 1 : 0,
-            filter: on ? "blur(0px)" : "blur(14px)",
+            filter: on ? "none" : "blur(14px)",
             transform: on ? "none" : "translateY(0.25em)",
             transition: `opacity .9s ease ${d}s, filter .9s ease ${d}s, transform 1s cubic-bezier(.2,.8,.2,1) ${d}s`,
           }}
@@ -563,26 +690,37 @@ export function HeroJourney({ playIntro, onDone, go }) {
             />,
             <div
               ref={inner}
-              className="relative flex h-full items-center"
+              className="relative flex h-full items-center justify-center"
               style={{
                 opacity: 0,
               }}
             >
-              <div className={`${CONTAINER} grid w-full items-center gap-14 lg:grid-cols-2`}>
-                <div className="flex">
+              <div
+                ref={aboutBox}
+                className={`shrink-0 ${narrow ? "flex flex-col justify-center px-[22px] pt-[60px]" : "grid grid-cols-[580px_1fr] items-center gap-[56px] px-[52px]"}`}
+                style={{
+                  width: ABOUT[narrow ? "narrow" : "wide"][0],
+                  height: ABOUT[narrow ? "narrow" : "wide"][1],
+                }}
+              >
+                <div>
                   <span
                     ref={tg}
                     aria-hidden="true"
-                    className={`${FONT_DISPLAY} block whitespace-nowrap font-bold leading-none tracking-[-0.045em]`}
+                    className={`${FONT_DISPLAY} block w-fit whitespace-nowrap font-bold leading-none tracking-[-0.045em]`}
                     style={{
                       visibility: "hidden",
                       padding: "0.3em 0.4em",
-                      fontSize: "clamp(2rem,4.6vw,4.4rem)",
+                      marginLeft: "-0.55em", // nudged a little to the left
+                      fontSize: narrow ? "44px" : "58px",
                     }}
                   >
                     <span>The</span>
                     <span className="ml-[0.22em] inline-block">Devpers</span>
                   </span>
+                  <div style={{ marginTop: narrow ? 96 : 104 }}>
+                    <AboutValues show={rev} compact={narrow} />
+                  </div>
                 </div>
                 {(() => {
                   let k = 0;
@@ -613,7 +751,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                     return null;
                   };
                   return (
-                    <div>
+                    <div style={{ marginTop: narrow ? 34 : 0 }}>
                       <div
                         className={`${FONT_MONO} flex items-center gap-3 text-[11px] uppercase tracking-[0.3em]`}
                         style={{
@@ -633,7 +771,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                         <span>{Ty("About us", "#6E685C", 45)}</span>
                       </div>
                       <h2
-                        className={`${FONT_DISPLAY} mt-4 text-balance text-3xl font-bold tracking-tight sm:text-5xl`}
+                        className={`${FONT_DISPLAY} mt-4 text-balance ${narrow ? "text-[30px]" : "text-[46px]"} font-bold leading-[1.08] tracking-tight`}
                         style={{
                           color: "#1C1A17",
                         }}
@@ -642,7 +780,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                         {Ty("tech.", "#C9713A", 32)}
                       </h2>
                       <p
-                        className="mt-5 max-w-md leading-relaxed"
+                        className={`mt-5 max-w-[440px] leading-relaxed ${narrow ? "text-[15px]" : "text-[17px]"}`}
                         style={{
                           color: "#4A463E",
                         }}
@@ -663,7 +801,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                             key={l.word}
                           >
                             <span
-                              className={`${FONT_DISPLAY} w-28 shrink-0 whitespace-nowrap text-2xl font-bold`}
+                              className={`${FONT_DISPLAY} shrink-0 whitespace-nowrap ${narrow ? "w-24 text-[18px]" : "w-28 text-[24px]"} font-bold`}
                               style={{
                                 color: "#1C1A17",
                               }}
@@ -672,6 +810,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                               {Ty(".", "#C9713A", 34)}
                             </span>
                             <span
+                              className={narrow ? "text-[13.5px]" : "text-[16px]"}
                               style={{
                                 color: "#5A554B",
                               }}
@@ -729,7 +868,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                   (ev.key === "Enter" || ev.key === " ") &&
                   (ev.preventDefault(), sv.current[i]?.lab?.classList.toggle("hov"))
                 }
-                className="tdp-svc absolute cursor-pointer overflow-hidden will-change-transform"
+                className="tdp-svc absolute cursor-pointer overflow-hidden"
                 style={{
                   background: "#ECECE9",
                   transformOrigin: "50% 50%",
@@ -883,9 +1022,9 @@ export function HeroJourney({ playIntro, onDone, go }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0"
           style={{
-            height: "24%",
+            height: "33%",
             opacity: 0,
-            background: "linear-gradient(#fff 55%,rgba(255,255,255,0))",
+            background: "linear-gradient(#fff 62%,rgba(255,255,255,0))",
           }}
         />
         <div
@@ -908,7 +1047,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
             color: "#6B6760",
           }}
         >
-          08 services — hover a card
+          08 services — <span className="only-fine">hover</span>
+          <span className="only-touch">tap</span> a card
         </div>
         <div
           ref={wld}
@@ -920,11 +1060,14 @@ export function HeroJourney({ playIntro, onDone, go }) {
             zIndex: 5,
           }}
         />
+        <div ref={hwords} className="pointer-events-none absolute inset-0">
+          <HeroWords active={ph >= 9} stage={stage} frame={frame} />
+        </div>
         <div ref={nmLayer} className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <h1
             ref={nm}
             aria-label="The Devpers"
-            className={`${FONT_DISPLAY} ${HERO_NAME_CLASS} whitespace-nowrap font-bold text-[#FFFFFF] will-change-transform`}
+            className={`${FONT_DISPLAY} ${HERO_NAME_CLASS} whitespace-nowrap font-bold text-[#FFFFFF]`}
             style={{
               padding: "0.3em 0.4em",
               transformOrigin: "50% 50%",
@@ -936,12 +1079,17 @@ export function HeroJourney({ playIntro, onDone, go }) {
               aria-hidden="true"
               className="ml-[0.22em] inline-block"
               style={{
-                transform: ph === 4 ? `translateX(${dx}px)` : "none",
-                transition: ph >= 5 ? "transform 1.25s cubic-bezier(.75,0,.2,1)" : "none",
+                transform: ph === 5 ? `translateX(${enter ? dx : dx + window.innerWidth * 0.6}px)` : "none",
+                transition:
+                  ph === 5 && enter
+                    ? "transform .8s cubic-bezier(.45,0,.15,1)"
+                    : ph >= 6
+                      ? "transform 1.25s cubic-bezier(.75,0,.2,1)"
+                      : "none",
               }}
             >
-              {chars("Dev", 0, "var(--tdp-nc,#FFFFFF)", ph >= 4, 0)}
-              {chars("pers", 3, "var(--tdp-pc,#FF7A1A)", ph >= 4, 0)}
+              {chars("Dev", 0, "var(--tdp-nc,#FFFFFF)", ph >= 5, 0)}
+              {chars("pers", 3, "var(--tdp-pc,#FF7A1A)", ph >= 5, 0)}
             </span>
           </h1>
         </div>
@@ -965,6 +1113,25 @@ export function HeroJourney({ playIntro, onDone, go }) {
         </div>
         {playIntro && ph < 9 && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            {ph >= 4 && lock && (
+              <div
+                className={`tdp-ic ${ph >= 6 ? "out" : ""}`}
+                style={{
+                  width: lock.iw,
+                  height: lock.ih,
+                  marginLeft: -lock.iw / 2,
+                  marginTop: -lock.ih / 2 + lock.dy,
+                  "--tdp-mark": `url(${tdMark})`,
+                }}
+              >
+                <div ref={icPush} className="tdp-ic-push">
+                  <span className="tdp-ic-shadow" />
+                  <div className="tdp-ic-drop">
+                    <span className="tdp-ic-shape" />
+                  </div>
+                </div>
+              </div>
+            )}
             <div className="absolute inset-0 flex items-center justify-center">
               {ph >= 1 && ph <= 3 && (
                 <span
@@ -974,7 +1141,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                   }}
                 >
                   <span
-                    className="block origin-bottom motion-safe:animate-[tdp-flip_.8s_cubic-bezier(.2,.8,.2,1)_both]"
+                    className="block origin-bottom motion-safe:animate-[tdp-flip_1.15s_cubic-bezier(.2,.8,.2,1)_both]"
                     key={ph}
                   >
                     {IW[ph - 1]}
@@ -986,7 +1153,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
               className="absolute inset-x-0 bottom-8"
               style={{
                 padding: "0 6vw",
-                opacity: ph >= 5 ? 0 : 1,
+                opacity: ph >= 6 ? 0 : 1,
                 transition: "opacity .8s ease .3s",
               }}
             >

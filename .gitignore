@@ -8,3 +8,7 @@ dist/
 .DS_Store
 coverage/
 tools/qa/screenshots/
+
+# Project zip is rebuilt with `npm run zip`
+thedevpers.zip
+thedevpers.zip.tmp

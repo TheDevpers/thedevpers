@@ -3,13 +3,179 @@ html.tdp-light button[aria-label="Open menu"] {
   border-color: rgba(0, 0, 0, 0.12);
   background: rgba(0, 0, 0, 0.05);
 }
-html.tdp-light button[aria-label="Open menu"] > span {
-  background: #121214;
+html.tdp-light button[aria-label="Open menu"] {
+  color: #121214;
 }
 html.tdp-light2 button[aria-label="Open menu"] {
   border-color: rgba(0, 0, 0, 0.12);
   background: rgba(0, 0, 0, 0.05);
 }
-html.tdp-light2 button[aria-label="Open menu"] > span {
-  background: #121214;
+html.tdp-light2 button[aria-label="Open menu"] {
+  color: #121214;
+}
+
+/* Top-left TD logo colour on light backgrounds. */
+html.tdp-light .tdp-homelogo,
+html.tdp-light3 .tdp-homelogo {
+  color: #121214;
+}
+html.tdp-light .tdp-homelogo:hover,
+html.tdp-light3 .tdp-homelogo:hover {
+  color: #ff7a1a;
+}
+
+/* Phones: a soft blur strip behind the fixed logo + Menu button, so text and photos
+   scrolling underneath fade out instead of colliding with them. */
+.tdp-topfade {
+  display: none;
+}
+@media (max-width: 699px) {
+  .tdp-topfade {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 96px;
+    z-index: 40;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent);
+    mask-image: linear-gradient(to bottom, #000 42%, transparent);
+  }
+}
+
+/* ---------- menu: top strip ---------- */
+/* blurred, dimmed page below */
+.tdp-mn-veil {
+  background: rgba(4, 5, 6, 0.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.tdp-mn-veil.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* the strip slides in from the right */
+.tdp-mn {
+  transform: translateX(100%);
+  visibility: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 40px 100px -40px rgba(0, 0, 0, 0.85);
+  transition:
+    transform 0.85s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s linear 0.85s;
+}
+.tdp-mn.on {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.85s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s;
+}
+/* page names follow one after another, also from the right */
+.tdp-mn-item {
+  opacity: 0;
+  transform: translateX(80px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-mn.on .tdp-mn-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.3s + var(--i) * 0.07s);
+}
+.tdp-mn-foot {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.tdp-mn.on .tdp-mn-foot {
+  opacity: 1;
+  transition-delay: 0.75s;
+}
+
+/* the word: heavy letters with a photo showing through them */
+.tdp-mn-word {
+  display: block;
+  font-family: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6.6vw, 6.8rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: transparent;
+  background-size: 115% auto;
+  background-position: 40% 50%;
+  /* brighter, richer photo so every letter reads clearly */
+  filter: brightness(1.18) saturate(1.2) contrast(1.05);
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* a thin light edge keeps every letter easy to read */
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
+  transition:
+    background-position 1.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-size 1.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    -webkit-text-stroke-color 0.4s ease,
+    opacity 0.4s ease;
+}
+/* hover: the photo inside drifts and zooms, the edge turns orange */
+.tdp-mn-link:hover .tdp-mn-word,
+.tdp-mn-link:focus-visible .tdp-mn-word {
+  background-size: 140% auto;
+  background-position: 65% 40%;
+  -webkit-text-stroke-color: #ff9a4d;
+}
+/* the other names dim while one is hovered */
+.tdp-mn-row:has(.tdp-mn-link:hover) .tdp-mn-link:not(:hover) .tdp-mn-word {
+  opacity: 0.35;
+}
+/* the page you're on: orange edge and an orange line under it */
+.tdp-mn-link.here .tdp-mn-word {
+  -webkit-text-stroke-color: #ff7a1a;
+}
+.tdp-mn-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ff7a1a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-mn-link.here::after,
+.tdp-mn-link:hover::after {
+  transform: scaleX(1);
+}
+.tdp-mn-link:focus-visible {
+  outline: 2px solid #ff7a1a;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+@media (max-width: 639px) {
+  .tdp-mn-word {
+    font-size: clamp(2.4rem, 13vw, 3.8rem);
+  }
+}
+
+/* while the menu is open the TD logo sits above it, in white */
+html.tdp-menu-open .tdp-homelogo {
+  z-index: 95;
+  opacity: 1;
+  pointer-events: auto;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-mn,
+  .tdp-mn-item,
+  .tdp-mn-veil,
+  .tdp-mn-word {
+    transition: none !important;
+  }
 }

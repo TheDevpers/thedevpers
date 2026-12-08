@@ -2,7 +2,7 @@
   "name": "thedevpers",
   "private": true,
   "version": "1.0.0",
-  "description": "The Devpers \u2014 website (apps/web) and, later, API (apps/api).",
+  "description": "The Devpers — website (apps/web) and, later, API (apps/api).",
   "workspaces": [
     "apps/*"
   ],
@@ -11,7 +11,8 @@
     "build": "npm run build -w @thedevpers/web",
     "preview": "npm run preview -w @thedevpers/web",
     "format": "npm run format -w @thedevpers/web",
-    "test:e2e": "node tools/qa/smoke.mjs"
+    "test:e2e": "node tools/qa/smoke.mjs",
+    "zip": "python tools/make-zip.py"
   },
   "engines": {
     "node": ">=20"

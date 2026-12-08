@@ -3,7 +3,7 @@ import { BrandMark } from "../brand/BrandMark.jsx";
 import { NavLink } from "./NavLink.jsx";
 import { BTN, CONTAINER, FONT_DISPLAY } from "../../lib/theme.js";
 export const CtaBanner = ({ title, go }) => (
-  <section className="py-24">
+  <section className="relative bg-[#040506] py-24">
     <div className={CONTAINER}>
       <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] bg-[radial-gradient(ellipse_at_50%_0%,rgba(207,231,234,0.28),transparent_65%)] px-6 py-16 text-center backdrop-blur-sm sm:px-12">
         <BrandMark mono={true} className="absolute -left-10 -top-10 h-64 w-auto text-white/10" />

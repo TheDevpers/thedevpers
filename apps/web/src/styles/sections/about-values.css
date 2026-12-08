@@ -1,0 +1,352 @@
+/* About: Trust / Reliable / Consistency felt pockets.
+   All sizes are design pixels - the About block is scaled as a whole. */
+
+.tdp-vals {
+  width: 100%;
+}
+.tdp-vals-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.tdp-vals-hint {
+  margin-top: 26px;
+  font:
+    500 10.5px "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a867e;
+}
+.tdp-vals-hint .hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .tdp-vals-hint .hint-fine {
+    display: none;
+  }
+  .tdp-vals-hint .hint-touch {
+    display: inline;
+  }
+}
+
+.tdp-pk {
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tdp-pk:focus-visible .tdp-pk-front {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px #ff7a1a;
+}
+.tdp-pk-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  perspective: 900px; /* only the pocket front tilts in 3D; cards stay flat and sharp */
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.tdp-pk.open .tdp-pk-stage {
+  transform: translateY(-6px);
+}
+
+/* soft contact shadow */
+.tdp-pk-shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -9%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 36, 30, 0.28), transparent);
+  transition:
+    transform 0.7s cubic-bezier(0.34, 1.4, 0.5, 1),
+    opacity 0.7s;
+}
+.tdp-pk.open .tdp-pk-shadow {
+  transform: scale(0.9, 0.8) translateY(6px);
+  opacity: 0.7;
+}
+
+/* back wall of the pocket (seen behind the cards) */
+.tdp-pk-back {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 30%;
+  bottom: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #d7d6d3 0%, #b4b2ad 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* the cards */
+.tdp-pk-cards {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 22%;
+  height: 70%;
+}
+.tdp-pk-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  box-shadow:
+    0 10px 22px -10px rgba(30, 20, 10, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  transform: translate(var(--x0), var(--y0)) rotate(var(--r0));
+  transform-origin: 50% 90%;
+  transition: transform 0.55s cubic-bezier(0.5, 0, 0.3, 1) var(--d);
+}
+.tdp-pk.open .tdp-pk-card {
+  transform: translate(var(--x1), var(--y1)) rotate(var(--r1)); /* no scaling: labels stay sharp */
+  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.5, 1) var(--d); /* springy overshoot */
+}
+.tdp-pk-num {
+  position: absolute;
+  left: 10px;
+  top: 9px;
+  font:
+    600 9px "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  color: var(--sub);
+}
+.tdp-pk-text {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  font:
+    700 14px/1.18 "Bricolage Grotesque",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* the felt front of the pocket */
+.tdp-pk-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60%;
+  border-radius: 8px 16px 16px 16px;
+  background-color: #b3b1ac;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #cfcdc8 0%, #aeaca7 55%, #9d9b96 100%);
+  background-size:
+    160px 160px,
+    100% 100%;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -12px 20px rgba(0, 0, 0, 0.16),
+    0 16px 28px -14px rgba(30, 24, 16, 0.45);
+  transform-origin: 50% 100%;
+  transform: none; /* flat while closed: text stays pixel-sharp */
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.tdp-pk.open .tdp-pk-front {
+  transform: rotateX(-10deg); /* the mouth opens toward you */
+}
+/* stitching */
+.tdp-pk-front::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1.2px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 6px 11px 11px 11px;
+  pointer-events: none;
+}
+/* the thick lip along the top edge */
+.tdp-pk-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 13%;
+  border-radius: 8px 16px 0 0;
+  background: linear-gradient(180deg, #e4e2de, #c4c2bd);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.12);
+}
+.tdp-pk-title {
+  position: absolute;
+  left: 13px;
+  top: 25%;
+  font:
+    800 15.5px/1 "Unbounded",
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #1c1a17;
+}
+.tdp-pk-title i {
+  font-style: normal;
+  color: #ff7a1a;
+}
+.tdp-pk-idx {
+  position: absolute;
+  right: 13px;
+  bottom: 15px;
+  font:
+    600 9px "JetBrains Mono",
+    ui-monospace,
+    monospace;
+  letter-spacing: 0.16em;
+  color: rgba(28, 26, 23, 0.55);
+}
+.tdp-pk-badges {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+}
+.tdp-pk-badge {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+.tdp-pk-badge.dark {
+  background: #121214;
+}
+.tdp-pk-badge.light {
+  margin-left: -5px;
+  background: #fbfaf7;
+  color: #121214;
+}
+
+/* little shape that pops out when the pocket opens */
+.tdp-pk-pop {
+  position: absolute;
+  right: 4%;
+  top: 6%;
+  width: 26%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.18));
+  animation: tdp-pk-pop 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tdp-pk-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-30%, 80%) scale(0.3) rotate(-25deg);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(20%, -60%) scale(1.05) rotate(6deg);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(35%, -90%) scale(1) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(45%, -110%) scale(0.85) rotate(18deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdp-pk-card,
+  .tdp-pk.open .tdp-pk-card,
+  .tdp-pk-front,
+  .tdp-pk-stage {
+    transition-duration: 0.01s;
+  }
+  .tdp-pk-pop {
+    display: none;
+  }
+}
+
+/* Phone design (one column, 420px wide): slightly smaller pocket labels so the
+   long titles fit, slightly larger card phrases so they stay readable. */
+.tdp-vals.compact .tdp-vals-row {
+  gap: 14px;
+}
+.tdp-vals.compact .tdp-pk-title {
+  left: 10px;
+  font-size: 12.5px;
+}
+.tdp-vals.compact .tdp-pk-text {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  font-size: 12.5px;
+}
+.tdp-vals.compact .tdp-pk-idx {
+  right: 10px;
+}
+.tdp-vals.compact .tdp-vals-hint {
+  margin-top: 20px;
+  font-size: 11px;
+}
+
+/* phrases only show once the cards are out of the pocket */
+.tdp-pk-text {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.tdp-pk.open .tdp-pk-text {
+  opacity: 1;
+  transition: opacity 0.4s ease calc(var(--d) + 0.25s);
+}
+
+/* reveal when About comes in (own layer, so it doesn't fight the dimming) */
+.tdp-pk-in {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.tdp-pk-in.on {
+  animation: tdp-pk-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i) * 0.12s);
+}
+@keyframes tdp-pk-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* while one pocket is open, the others step back so its cards read clearly */
+.tdp-pk {
+  transition:
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+.tdp-vals.has-open .tdp-pk:not(.open) {
+  opacity: 0.22;
+  filter: grayscale(1) blur(0.6px);
+}
+.tdp-vals.has-open .tdp-vals-hint {
+  opacity: 0;
+}
+.tdp-vals-hint {
+  transition: opacity 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-pk-in.on {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+}
+
+/* sharp text on the pockets and cards */
+.tdp-pk-title,
+.tdp-pk-idx,
+.tdp-pk-num,
+.tdp-pk-text,
+.tdp-vals-hint {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}

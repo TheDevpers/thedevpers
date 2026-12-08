@@ -1,68 +1,79 @@
 import { Fragment, useEffect, useState } from "react";
-import { XIcon } from "lucide-react";
-import { MenuItem } from "./MenuItem.jsx";
+import { InstagramIcon, XIcon } from "lucide-react";
+import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { MENU_ITEMS } from "../../data/navigation.js";
-import { FONT_DISPLAY, FONT_SCRIPT, FONT_SERIF, GRADIENT_TEXT } from "../../lib/theme.js";
+import { FONT_MONO } from "../../lib/theme.js";
+import { photo } from "../../sections/services/servicePhotos.js";
+import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
+
 /**
- * Three-dot button that opens the full-screen glass menu.
+ * "Menu" button and the menu: a strip across the top of the screen that slides in from the
+ * right. Each page name is set in big letters filled with a photo (the picture shows through
+ * the letters). The page below is blurred and dimmed (click it to close). The TD logo stays
+ * in its corner above the strip, with room kept for it.
  */
 export function MenuNav({ page, go, hidden = false }) {
-  const [o, r] = useState(false);
-  useEffect(() => r(false), [page]);
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [page]);
   useEffect(() => {
-    if (!o) {
+    const html = document.documentElement;
+    html.classList.toggle("tdp-menu-open", open);
+    if (!open) {
       return;
     }
-    const s = document.documentElement;
-    s.style.overflow = "hidden";
-    const u = (i) => i.key === "Escape" && r(false);
-    window.addEventListener("keydown", u);
+    html.style.overflow = "hidden";
+    const k = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k);
     return () => {
-      s.style.overflow = "";
-      window.removeEventListener("keydown", u);
+      html.style.overflow = "";
+      html.classList.remove("tdp-menu-open");
+      window.removeEventListener("keydown", k);
     };
-  }, [o]);
-  const l = (s) => {
-    r(false);
-    go(s);
+  }, [open]);
+  const pick = (to) => {
+    setOpen(false);
+    go(to);
   };
+  const t = open ? 0 : -1;
+
   return (
     <Fragment>
       <button
         type="button"
         data-menu-ui=""
-        onClick={() => r(true)}
+        onClick={() => setOpen(true)}
         aria-label="Open menu"
-        aria-expanded={o}
-        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-14 w-14 items-center justify-center gap-[5px] rounded-full border border-white/15 bg-white/[0.05] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A9D2D9] sm:right-6 sm:top-6 ${hidden || o ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
+        aria-expanded={open}
+        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#FF7A1A]/60 hover:bg-[#FF7A1A]/15 hover:text-[#FFB27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
       >
-        {[0, 1, 2].map((s) => (
-          <span
-            className={`h-[6px] w-[6px] rounded-full bg-white transition-all duration-500 ${s === 0 ? "group-hover:-translate-x-1" : s === 2 ? "group-hover:translate-x-1" : "group-hover:scale-125 group-hover:bg-[#DDF0EF]"}`}
-            key={s}
-          />
-        ))}
+        Menu
       </button>
+
+      {/* blurred page behind (click to close) */}
+      <div
+        data-menu-ui=""
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`tdp-mn-veil fixed inset-0 z-[88] ${open ? "on" : ""}`}
+      />
+
+      {/* the menu: a strip across the top that slides in from the right */}
       <div
         data-menu-ui=""
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        aria-hidden={!o}
-        className={`fixed inset-0 z-[90] flex flex-col border-white/15 bg-black/50 text-[#FFFFFF] backdrop-blur-2xl backdrop-saturate-150 transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)] ${o ? "" : "pointer-events-none"}`}
-        style={{
-          clipPath: o ? "inset(0 0 0 0)" : "inset(0 0 100% 0)",
-        }}
+        aria-hidden={!open}
+        className={`tdp-mn fixed inset-x-0 top-0 z-[90] flex max-h-[100svh] flex-col overflow-y-auto bg-[#0c0c0e] text-white ${open ? "on" : ""}`}
       >
-        <div className="flex items-start justify-between px-4 pt-4 sm:px-6 sm:pt-5">
-          <span className={`${FONT_SERIF} select-all text-base text-[#E4E4E7] sm:text-lg`}>
-            hello@thedevpers.com
-          </span>
+        {/* top row: room for the TD logo on the left, close on the right */}
+        <div className="flex items-center justify-between gap-4 py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
+          <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.26em] text-white/45`}>Menu</span>
           <button
             type="button"
-            tabIndex={o ? 0 : -1}
-            onClick={() => r(false)}
-            className={`${FONT_SERIF} group flex items-center gap-2 text-lg uppercase tracking-wide text-[#F4F4F5] sm:text-xl`}
+            tabIndex={t}
+            onClick={() => setOpen(false)}
+            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#FF7A1A] hover:text-[#FFB27A]"
           >
             <XIcon
               className="h-4 w-4 transition-transform duration-500 group-hover:rotate-90"
@@ -71,60 +82,68 @@ export function MenuNav({ page, go, hidden = false }) {
             Close
           </button>
         </div>
-        <div
-          className="mt-2 text-center"
-          style={{
-            opacity: o ? 1 : 0,
-            transform: o ? "none" : "translateY(-20px)",
-            transition: `all .8s cubic-bezier(.2,.8,.2,1) ${o ? 0.2 : 0}s`,
-          }}
-        >
-          <button
-            type="button"
-            tabIndex={o ? 0 : -1}
-            onClick={() => l("home")}
-            className={`${FONT_DISPLAY} inline-block text-[clamp(2rem,5vw,3.6rem)] leading-none tracking-[-0.045em]`}
-          >
-            <span className="font-extralight">The</span>
-            <span className="ml-[0.2em] font-semibold">
-              <span className={GRADIENT_TEXT}>Dev</span>pers
-            </span>
-            <sup className="ml-1 align-super text-[0.3em] font-semibold">®</sup>
-          </button>
-        </div>
-        <nav className="mt-[3vh] flex-1 overflow-y-auto px-2 sm:px-3">
-          <ul className="relative">
-            {MENU_ITEMS.map((s, u) => (
-              <MenuItem item={s} index={u} open={o} active={page === s.to} onPick={l} key={s.to} />
-            ))}
-            <li
-              aria-hidden="true"
-              className="h-0 border-t-2 border-dashed border-[#DDF0EF]"
-              style={{
-                transform: o ? "scaleX(1)" : "scaleX(0)",
-                transformOrigin: "left",
-                transition: `transform 1s cubic-bezier(.2,.8,.2,1) ${o ? 0.6 : 0}s`,
-              }}
-            />
+
+        {/* pages: big letters filled with a photo */}
+        <nav className="px-4 pb-6 sm:px-6 sm:pb-8">
+          <ul className="tdp-mn-row flex flex-wrap items-end gap-x-[clamp(1.2rem,2.6vw,3rem)] gap-y-3">
+            {MENU_ITEMS.map((item, i) => {
+              const here = page === item.to;
+              return (
+                <li key={item.to} className="tdp-mn-item" style={{ "--i": i }}>
+                  <button
+                    type="button"
+                    tabIndex={t}
+                    onClick={() => pick(item.to)}
+                    aria-current={here ? "page" : undefined}
+                    title={item.blurb}
+                    className={`tdp-mn-link group relative flex items-start gap-1 text-left outline-none ${here ? "here" : ""}`}
+                  >
+                    <span className="tdp-mn-word" style={{ backgroundImage: `url(${photo(item.photo)})` }}>
+                      {item.label}
+                    </span>
+                    {item.count && (
+                      <span className={`${FONT_MONO} mt-1 text-[11px] text-[#FFB27A]`}>({item.count})</span>
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </nav>
-        <div
-          className="flex items-end justify-between gap-4 px-4 pb-4 pt-6 sm:px-6 sm:pb-5"
-          style={{
-            opacity: o ? 1 : 0,
-            transition: `opacity .6s ease ${o ? 0.7 : 0}s`,
-          }}
-        >
-          <div>
-            <div className={`${FONT_SCRIPT} text-lg leading-none text-[#E4E4E7]`}>(Privacy)</div>
-            <div className="mt-1 text-[11px] font-bold uppercase tracking-wide">Privacy policy</div>
+
+        {/* contacts */}
+        <div className="tdp-mn-foot flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 px-4 py-3.5 text-[13.5px] sm:px-6 sm:py-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-white/75">
+            <a href={`mailto:${EMAIL}`} tabIndex={t} className="hover:text-[#FF7A1A]">
+              {EMAIL}
+            </a>
+            <a href={PHONE_TEL} tabIndex={t} className="hover:text-[#FF7A1A]">
+              {PHONE}
+            </a>
           </div>
-          <div className={`${FONT_SERIF} hidden text-center text-base text-[#E4E4E7] sm:block`}>
-            <span className={`${FONT_SCRIPT} mr-1 text-lg`}>2026©</span> Code. Create. Elevate.
-          </div>
-          <div className="text-right">
-            <div className={`${FONT_SCRIPT} text-lg leading-none text-[#E4E4E7]`}>(Legal)</div>
-            <div className="mt-1 text-[11px] font-bold uppercase tracking-wide">Terms & conditions</div>
+          <div className="flex items-center gap-2">
+            <a
+              href={whatsapp()}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={t}
+              aria-label="WhatsApp"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[#25D366] hover:text-[#0b2e17]"
+            >
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+            </a>
+            {instagramUrl() && (
+              <a
+                href={instagramUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                tabIndex={t}
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[#FF7A1A] hover:text-[#121214]"
+              >
+                <InstagramIcon className="h-[18px] w-[18px]" />
+              </a>
+            )}
           </div>
         </div>
       </div>

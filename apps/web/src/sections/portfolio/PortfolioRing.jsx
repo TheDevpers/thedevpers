@@ -1,17 +1,58 @@
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef } from "react";
 import { tdMark } from "../../components/brand/assets.js";
 import { NavLink } from "../../components/ui/NavLink.jsx";
-import { PROJECTS, RING_SLOTS } from "../../data/projects.js";
+import { TESTIMONIALS } from "../../data/testimonials.js";
 import { useInView } from "../../hooks/useInView.js";
 import { clamp01, easeInOutCubic, lerp } from "../../lib/math.js";
-import { FONT_DISPLAY, FONT_MONO, FONT_SERIF, GRADIENT_BG } from "../../lib/theme.js";
-import { ProjectDetail } from "./ProjectDetail.jsx";
-import { RingCardFront } from "./RingCard.jsx";
+import { FONT_DISPLAY, FONT_MONO, FONT_SERIF } from "../../lib/theme.js";
+import { photo } from "../services/servicePhotos.js";
+
+/** The ring: our 7 clients, with what we do in between (12 cards, each a real photo). */
+const C = (k) => ({ client: k, t: TESTIMONIALS[k], img: photo(TESTIMONIALS[k].photo) });
+const W = (word, img) => ({ word, img: photo(img) });
+const RING = [
+  C(0),
+  W("Websites", "01c"),
+  C(1),
+  C(2),
+  W("Marketing", "x3-analytics"),
+  C(3),
+  W("Design", "05-ui-ux-design"),
+  C(4),
+  C(5),
+  W("SEO", "09-seo"),
+  C(6),
+  W("Video", "11-video-editing"),
+];
+const RING_SLOTS = RING.length;
+
+/** Front face of a ring card: a photo with its label (a client, or one of our services). */
+function RingFace({ c }) {
+  return (
+    <div className="tdp-rc-face absolute inset-0 overflow-hidden rounded-[0.6em] bg-[#15110E] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] ring-1 ring-white/10 [backface-visibility:hidden] [opacity:var(--f,1)]">
+      <img
+        src={c.img}
+        alt=""
+        draggable={false}
+        className="tdp-rc-img absolute inset-0 h-full w-full object-cover"
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <span className="tdp-rc-label absolute inset-x-0 bottom-0 p-[0.6em] text-white">
+        <span className={`${FONT_MONO} block text-[0.24em] uppercase tracking-[0.2em] text-white/70`}>
+          {c.t ? c.t.kind : "We do"}
+        </span>
+        <span className="mt-[0.15em] block text-[0.62em] font-semibold leading-[1.05] tracking-[-0.02em]">
+          {c.t ? c.t.name : c.word}
+        </span>
+      </span>
+    </div>
+  );
+}
+
 /**
- * Portfolio page hero: 3D ring of project cards; scroll to rotate, click a card to open it.
+ * Works page hero: 3D ring of client cards; scroll to rotate, click a client to open their testimonial.
  */
-export function PortfolioRing({ go }) {
+export function PortfolioRing({ go, onOpen }) {
   const t = useRef(null);
   const a = useRef(null);
   const o = useRef(null);
@@ -19,8 +60,7 @@ export function PortfolioRing({ go }) {
   const l = useRef(null);
   const s = useRef([]);
   const u = useInView(t, "0px");
-  const i = PROJECTS.slice(0, RING_SLOTS);
-  const [d, g] = useState(null);
+  const i = RING;
   const c = useRef(false);
   useEffect(() => {
     const v = t.current;
@@ -160,11 +200,11 @@ export function PortfolioRing({ go }) {
     };
   }, [u]);
   const x =
-    "underline decoration-[#FFFFFF] decoration-2 underline-offset-[6px] transition-colors hover:text-[#FFFFFF]";
+    "underline decoration-[#ff7a1a] decoration-2 underline-offset-[6px] transition-colors hover:text-[#ff9a4d]";
   return (
     <section
       ref={t}
-      className="relative text-[#FFFFFF]"
+      className="relative z-[1] text-[#FFFFFF]"
       style={{
         height: "320vh",
       }}
@@ -177,22 +217,25 @@ export function PortfolioRing({ go }) {
             perspectiveOrigin: "50% 50%",
           }}
         >
-          <div ref={o} className="absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]">
+          {/* the ring sits a little above centre so the line at the bottom never covers it */}
+          <div ref={o} className="tdp-ring absolute left-1/2 top-[42%] h-0 w-0 [transform-style:preserve-3d]">
             {i.map((v, h) => (
               <div
                 ref={(w) => (s.current[h] = w)}
-                role="button"
-                tabIndex={0}
-                aria-label={`Open ${v.name}, ${v.type}`}
-                onClick={() => g(h)}
-                onKeyDown={(w) => (w.key === "Enter" || w.key === " ") && (w.preventDefault(), g(h))}
+                role={v.t ? "button" : undefined}
+                tabIndex={v.t ? 0 : -1}
+                aria-label={v.t ? `Open ${v.t.name} testimonial` : v.word}
+                onClick={() => v.t && onOpen?.(v.client)}
+                onKeyDown={(w) =>
+                  v.t && (w.key === "Enter" || w.key === " ") && (w.preventDefault(), onOpen?.(v.client))
+                }
                 onMouseEnter={() => (c.current = true)}
                 onMouseLeave={() => (c.current = false)}
-                className="absolute left-0 top-0 cursor-pointer outline-none [transform-style:preserve-3d] focus-visible:[&>div:first-child]:ring-4 focus-visible:[&>div:first-child]:ring-[#A9D2D9]"
-                key={v.name}
+                className={`tdp-rc absolute left-0 top-0 outline-none [transform-style:preserve-3d] focus-visible:[&>div:first-child]:ring-4 focus-visible:[&>div:first-child]:ring-[#ff7a1a] ${v.t ? "cursor-pointer" : ""}`}
+                key={v.t ? v.t.name : v.word}
               >
-                <RingCardFront p={v} />
-                <div className="absolute inset-0 flex items-center justify-center rounded-[0.6em] border border-white/10 bg-[#15110E] [backface-visibility:hidden] [opacity:var(--f,1)] [transform:rotateY(180deg)]">
+                <RingFace c={v} />
+                <div className="tdp-rc-face absolute inset-0 flex items-center justify-center rounded-[0.6em] border border-white/10 bg-[#15110E] [backface-visibility:hidden] [opacity:var(--f,1)] [transform:rotateY(180deg)]">
                   <img src={tdMark} alt="" className="h-[2.1em] w-auto" draggable="false" />
                 </div>
               </div>
@@ -207,12 +250,12 @@ export function PortfolioRing({ go }) {
             Scroll to explore
           </span>
           <span className="relative h-10 w-px overflow-hidden bg-white/10">
-            <span className="absolute inset-0 bg-gradient-to-b from-[#DDF0EF] to-[#5E8D97] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
+            <span className="absolute inset-0 bg-gradient-to-b from-[#ffb27a] to-[#ff7a1a] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
           </span>
         </div>
         <div
           ref={l}
-          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 px-4 pb-24 sm:flex-row sm:items-end sm:justify-between sm:px-6"
+          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-[#040506] via-[#040506]/90 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
           style={{
             opacity: 0,
           }}
@@ -242,25 +285,21 @@ export function PortfolioRing({ go }) {
             <span
               className={`${FONT_MONO} flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]`}
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${GRADIENT_BG} motion-safe:animate-pulse`} /> Click
-              any card to open it
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a1a] motion-safe:animate-pulse" />{" "}
+              <span className="only-fine">Click</span>
+              <span className="only-touch">Tap</span> a client to hear their story
             </span>
             <span className="flex items-baseline gap-2">
               <span className={`${FONT_DISPLAY} text-3xl font-semibold tabular-nums sm:text-4xl`}>
-                {PROJECTS.length}
+                {TESTIMONIALS.length}
               </span>
               <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]`}>
-                Projects shipped
+                Happy clients
               </span>
             </span>
           </div>
         </div>
       </div>
-      {d !== null &&
-        createPortal(
-          <ProjectDetail index={d} onClose={() => g(null)} onPick={(v) => g(v)} go={go} />,
-          document.body,
-        )}
     </section>
   );
 }
