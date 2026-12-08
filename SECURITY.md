@@ -18,7 +18,9 @@ to a Google Form; visitors can also use WhatsApp, Instagram or e-mail.
 | Where data can go | The form only posts to a `https://docs.google.com/forms/d/e/…/formResponse` address; anything else is refused. | `src/lib/enquiry.js` |
 | Links | Every link that opens a new tab has `rel="noopener noreferrer"`. Page addresses (`#…`) are checked against a fixed list. | whole site |
 | Dependencies | `npm audit`: 0 known vulnerabilities (Vite 6.4.6, PostCSS 8.5.34). | `package.json` |
-| Secrets | No keys, passwords or tokens in the code. | — |
+| Secrets | No keys, passwords or tokens in the code. TruffleHog scans the full git history on every push; `.gitignore` blocks key/credential files; GitHub secret scanning is on for the public repo. | `.github/workflows/security.yml`, `.gitignore` |
+| Dependency alerts | `npm audit` fails the build on high/critical issues; Dependabot opens weekly update pull requests. | `.github/workflows/`, `.github/dependabot.yml` |
+| Outbound links | Project links must be `https://` addresses (no `javascript:`, `data:` or plain `http:`), open in a new tab with `noopener noreferrer`. | `src/data/projects.js` |
 | Contact for security reports | `/.well-known/security.txt` | `public/.well-known/security.txt` |
 
 ## Pentest results (8 December 2026)

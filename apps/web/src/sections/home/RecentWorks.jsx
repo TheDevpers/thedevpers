@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { EMAIL, PHONE, PHONE_TEL } from "../../data/contact.js";
 import { ArrowRightIcon } from "lucide-react";
-import { RECENT_WORKS, RECENT_WORK_IMAGES } from "../../data/projects.js";
+import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 /**
  * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others, orange
  * "Open" circle follows the cursor), "See it all" button and the scattering "Curious to see more?" text.
@@ -265,52 +265,64 @@ export function RecentWorks({ go }) {
             </h2>
           </div>
           <div className="tdp-rwg" onMouseLeave={() => setHov(-1)}>
-            {RECENT_WORKS.map(([t, cat, kind], i) => (
-              <a
-                ref={(el) => (cards.current[i] = el)}
-                data-i={i}
-                href="#works"
-                aria-label={`${t}, ${cat}: open project`}
-                onClick={(ev) => {
-                  ev.preventDefault();
-                  go?.("works");
-                }}
-                onMouseEnter={() => setHov(i)}
-                onFocus={() => setHov(i)}
-                onBlur={() => setHov(-1)}
-                className={
-                  "tdp-rwc" +
-                  (hov === i ? " on" : "") +
-                  (hov >= 0 && hov !== i ? " off" : "") +
-                  (seen.includes(i) ? " in" : "")
-                }
-                style={{
-                  transitionDelay: seen.includes(i) ? `${(i % 4) * 0.08}s` : "0s",
-                }}
-                key={t}
-              >
-                <div className="tdp-rwi">
-                  {RECENT_WORK_IMAGES[i] ? (
-                    <img src={RECENT_WORK_IMAGES[i]} alt="" loading="lazy" draggable={false} />
-                  ) : (
-                    <div className="tdp-rwph">
-                      <span>Image</span>
-                      <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                    </div>
-                  )}
-                  <span className="tdp-rwsh" />
-                  <span className="tdp-rwgh" aria-hidden="true">
-                    {t}
-                  </span>
-                </div>
-                <div className="tdp-rwt">
-                  <div className="a">{t}</div>
-                  <div className="b">
-                    {cat} · {kind}
+            {RECENT_WORKS.map(([t, cat, kind], i) => {
+              const live = projectLink(t);
+              return (
+                <a
+                  ref={(el) => (cards.current[i] = el)}
+                  data-i={i}
+                  href={live || "#works"}
+                  {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  aria-label={
+                    live
+                      ? `${t}: visit ${linkLabel(live)} (opens in a new tab)`
+                      : `${t}, ${cat}: open project`
+                  }
+                  onClick={(ev) => {
+                    if (live) {
+                      return; // open the live website
+                    }
+                    ev.preventDefault();
+                    go?.("works");
+                  }}
+                  onMouseEnter={() => setHov(i)}
+                  onFocus={() => setHov(i)}
+                  onBlur={() => setHov(-1)}
+                  className={
+                    "tdp-rwc" +
+                    (hov === i ? " on" : "") +
+                    (hov >= 0 && hov !== i ? " off" : "") +
+                    (seen.includes(i) ? " in" : "")
+                  }
+                  style={{
+                    transitionDelay: seen.includes(i) ? `${(i % 4) * 0.08}s` : "0s",
+                  }}
+                  key={t}
+                >
+                  <div className="tdp-rwi">
+                    {RECENT_WORK_IMAGES[i] ? (
+                      <img src={RECENT_WORK_IMAGES[i]} alt="" loading="lazy" draggable={false} />
+                    ) : (
+                      <div className="tdp-rwph">
+                        <span>Image</span>
+                        <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                      </div>
+                    )}
+                    <span className="tdp-rwsh" />
+                    <span className="tdp-rwgh" aria-hidden="true">
+                      {t}
+                    </span>
                   </div>
-                </div>
-              </a>
-            ))}
+                  <div className="tdp-rwt">
+                    <div className="a">{t}</div>
+                    <div className="b">
+                      {cat} · {kind}
+                      {live && <span className="tdp-rwlink"> · {linkLabel(live)} ↗</span>}
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
         <div ref={cta} className="tdp-rwcta">
