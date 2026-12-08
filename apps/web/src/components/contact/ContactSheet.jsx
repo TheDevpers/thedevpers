@@ -231,15 +231,21 @@ export function ContactSheet({ go, full = false, prefill }) {
         )
       : "";
     // Saved as a response of our Google Form (no e-mail app needed).
+    const description = [
+      c.v.message,
+      c.v.location ? `Location: ${c.v.location}` : "",
+      yn ? `Needs help choosing a service: ${yn}` : "",
+      estimate ? `Price estimate:\n${estimate}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
     const ok = await sendToGoogleForm({
       name: c.v.name,
+      email: c.v.email,
       company: c.v.company,
       mobile: c.v.mobile,
-      email: c.v.email,
-      location: c.v.location,
-      services: [yn ? `Needs help choosing: ${yn}` : "", sv.join(", ")].filter(Boolean).join(" · "),
-      message: c.v.message,
-      estimate,
+      services: sv,
+      description,
     });
     setStatus(ok ? "sent" : "failed");
     if (ok) {

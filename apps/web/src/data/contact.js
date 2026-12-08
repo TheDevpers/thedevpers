@@ -11,27 +11,27 @@ export const INSTAGRAM = "thedevpers";
 export const instagramUrl = () => (INSTAGRAM ? `https://www.instagram.com/${INSTAGRAM}/` : "");
 /**
  * Contact form -> Google Form. Every enquiry is saved as a response of this Google Form
- * (Responses tab + its Google Sheet; turn on "Get email notifications" there to be e-mailed).
+ * (Responses tab; turn on "Get email notifications" there to be e-mailed about each one).
  *
- * How to fill this in:
- *  1. Make a Google Form with these 8 "Short answer" / "Paragraph" questions, in any order:
- *     Name, Company, Mobile, Email, Location, Services, Message, Estimate.
- *  2. In the form: ⋮ > "Get pre-filled link", type 1 in every box, "Get link", copy it.
- *  3. The link looks like  https://docs.google.com/forms/d/e/FORM_ID/viewform?entry.111=1&entry.222=1…
- *     action  = https://docs.google.com/forms/d/e/FORM_ID/formResponse
- *     entries = each entry.NNN in the same order as the questions you filled in.
- * Until it is filled in, the form offers e-mail and WhatsApp instead.
+ * The ids below belong to the form's questions (Name, Email, Company name, Mobile number,
+ * Service you want, Description). If a question is added, removed or re-created in Google
+ * Forms, its id changes: open the form's "Get pre-filled link" to read the new entry.NNN.
  */
 export const GOOGLE_FORM = {
-  action: "",
+  action:
+    "https://docs.google.com/forms/d/e/1FAIpQLSfNMrYpQn-WBNPQd38bsz5FgMR-Im8wvX7pHfjoYUXgn2HMkA/formResponse",
   entries: {
-    name: "",
-    company: "",
-    mobile: "",
-    email: "",
-    location: "",
-    services: "",
-    message: "",
-    estimate: "",
+    name: "entry.1243451556",
+    email: "entry.492587046",
+    company: "entry.2045092712",
+    mobile: "entry.637850861",
+    service: "entry.908816820",
+    description: "entry.1035615202",
+  },
+  /** "Service you want" is multiple choice: these must match its options exactly. */
+  serviceOptions: {
+    "Website & Software Development": "Website development / App development",
+    "Digital Marketing": "Digital Marketing",
+    "Cyber Security": "Cyber Security packages",
   },
 };

@@ -37,6 +37,15 @@ Tested against the production build:
 - Sending again within 5 minutes / a 4th time in a day: blocked with a message.
 - All pages load with no Content-Security-Policy violations; all fonts load.
 
+## Google Form tests (8 December 2026, real submissions)
+
+- Normal enquiry, several services (sent to "Other"), and attack-style text: saved (HTTP 200).
+  The formula name `=HYPERLINK(…)` arrived as `'=HYPERLINK(…)`, so the sheet shows it as text.
+- A submission missing a required answer: refused by Google (HTTP 400).
+- A made-up answer for "Service you want": refused by Google (HTTP 400).
+- Sent from the built website: request allowed by the Content-Security-Policy, thank-you
+  pop-up shown, 5-minute wait started.
+
 ## Limits to know about
 
 - **Rate limiting is per browser.** The site has no server, so the limits live in the
