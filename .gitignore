@@ -27,3 +27,8 @@ service-account*.json
 
 # The website installs from the root package-lock.json (npm workspaces)
 apps/*/package-lock.json
+
+# Local editor / tool settings (not part of the website)
+.claude/
+.vscode/
+.idea/
