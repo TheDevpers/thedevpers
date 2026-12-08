@@ -182,8 +182,7 @@
 /* page background: soft white centre with orange, peach and coral corners */
 .tdp-bg {
   background-color: #040506;
-  background-image:
-    radial-gradient(ellipse 55% 45% at 85% 10%, rgba(207, 231, 234, 0.22), transparent 70%),
+  background-image: radial-gradient(ellipse 55% 45% at 85% 10%, rgba(207, 231, 234, 0.22), transparent 70%),
     radial-gradient(ellipse 45% 40% at 10% 90%, rgba(207, 231, 234, 0.14), transparent 70%);
   background-attachment: fixed;
 }
@@ -282,5 +281,92 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Wording for mouse vs touch: <span class="only-fine">Hover</span><span class="only-touch">Tap</span> */
+.only-touch {
+  display: none;
+}
+@media (hover: none) {
+  .only-fine {
+    display: none !important;
+  }
+  .only-touch {
+    display: inline;
+  }
+}
+
+/* Packages service cards: on touch screens the "See packages" button is always shown. */
+@media (hover: none) {
+  .tdp-svc-pill {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Works: testimonial pop-up */
+.tdp-tm-bg {
+  animation: tdp-tm-fade 0.3s ease both;
+}
+.tdp-tm-panel {
+  animation: tdp-tm-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tdp-tm-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tdp-tm-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-tm-bg,
+  .tdp-tm-panel {
+    animation: none;
+  }
+}
+
+/* Works ring + testimonial boxes: photos rest slightly dim; the hovered card brightens and
+   shows its label while the others dim and blur */
+.tdp-rc-img,
+.tdp-tb-img {
+  filter: brightness(0.78) saturate(0.95);
+  transition:
+    filter 0.45s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-rc-face,
+.tdp-tb {
+  transition:
+    filter 0.45s ease,
+    opacity 0.45s ease;
+}
+.tdp-rc:hover .tdp-rc-img,
+.tdp-tb:hover .tdp-tb-img {
+  filter: brightness(1.08) saturate(1.1);
+  transform: scale(1.06);
+}
+.tdp-ring:has(.tdp-rc:hover) .tdp-rc:not(:hover) .tdp-rc-face {
+  filter: brightness(0.4) blur(3px);
+}
+.tdp-tb-grid:has(.tdp-tb:hover) .tdp-tb:not(:hover) {
+  filter: blur(2px);
+  opacity: 0.45;
+}
+@media (hover: hover) {
+  .tdp-rc-label {
+    opacity: 0;
+    transform: translateY(0.4em);
+    transition:
+      opacity 0.35s ease,
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tdp-rc:hover .tdp-rc-label {
+    opacity: 1;
+    transform: none;
   }
 }

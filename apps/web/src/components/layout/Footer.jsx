@@ -1,7 +1,10 @@
-import { BrandMark, MARK_MASK_STYLE } from "../brand/BrandMark.jsx";
-import { logoWordmark } from "../brand/assets.js";
+import { BrandMark } from "../brand/BrandMark.jsx";
+import { Wordmark } from "../brand/Wordmark.jsx";
+import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
+import { InstagramIcon } from "lucide-react";
+import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 import { NavLink } from "../ui/NavLink.jsx";
-import { NAV_LINKS } from "../../data/navigation.js";
+import { FOOTER_LINKS } from "../../data/navigation.js";
 import { CONTAINER, FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
 /**
  * Full-height site footer: links, contact e-mail, TD icon + outlined wordmark that glows orange on hover.
@@ -12,33 +15,49 @@ export function Footer({ go }) {
       <div className={`${CONTAINER} grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]`}>
         <div>
           <NavLink to="home" go={go} className="inline-block" aria-label="TheDevPers home">
-            <span
-              role="img"
-              aria-label="thedevpers — Code, Create, Elevate"
-              className="block aspect-[488/99] h-11 bg-white"
-              style={{
-                ...MARK_MASK_STYLE,
-                WebkitMaskImage: `url(${logoWordmark})`,
-                maskImage: `url(${logoWordmark})`,
-              }}
-            />
+            <Wordmark size={27} className="text-white" />
           </NavLink>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
             Websites, apps and IT support for businesses that want to grow.
           </p>
-          <p className="mt-4 select-all text-sm text-[#FFFFFF]">hello@thedevpers.com</p>
+          <p className="mt-4 text-sm text-[#FFFFFF]">
+            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-[#FF7A1A]">
+              {EMAIL}
+            </a>
+          </p>
+          <p className="mt-1.5 text-sm text-[#FFFFFF]">
+            <a href={PHONE_TEL} className="transition-colors hover:text-[#FF7A1A]">
+              {PHONE}
+            </a>
+          </p>
+          <p className="mt-4 flex gap-2.5">
+            <a
+              href={whatsapp()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#25D366] hover:text-[#0b2e17]"
+            >
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+            </a>
+            {instagramUrl() && (
+              <a
+                href={instagramUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#FF7A1A] hover:text-[#121214]"
+              >
+                <InstagramIcon className="h-[18px] w-[18px]" />
+              </a>
+            )}
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">Explore</h4>
             <ul className="mt-4 space-y-2.5">
-              {[
-                {
-                  label: "Home",
-                  to: "home",
-                },
-                ...NAV_LINKS.slice(0, 3),
-              ].map((t) => (
+              {FOOTER_LINKS.slice(0, 4).map((t) => (
                 <li key={t.to}>
                   <NavLink
                     to={t.to}
@@ -54,7 +73,7 @@ export function Footer({ go }) {
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">More</h4>
             <ul className="mt-4 space-y-2.5">
-              {NAV_LINKS.slice(3).map((t) => (
+              {FOOTER_LINKS.slice(4).map((t) => (
                 <li key={t.to}>
                   <NavLink
                     to={t.to}
@@ -70,13 +89,23 @@ export function Footer({ go }) {
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">Follow us</h4>
             <ul className="mt-4 space-y-2.5">
-              {["LinkedIn", "GitHub", "Instagram", "X"].map((t) => (
-                <li key={t}>
-                  <a href="#" className="text-sm text-[#A1A1AA] transition-colors hover:text-[#FFFFFF]">
-                    {t}
-                  </a>
-                </li>
-              ))}
+              {[
+                ["WhatsApp", whatsapp()],
+                ["Instagram", instagramUrl()],
+              ]
+                .filter(([, href]) => href)
+                .map(([t, href]) => (
+                  <li key={t}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[#A1A1AA] transition-colors hover:text-[#FFFFFF]"
+                    >
+                      {t}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
         </div>
@@ -85,7 +114,8 @@ export function Footer({ go }) {
         <div
           className={`${FONT_DISPLAY} whitespace-nowrap text-center text-[8.4vw] font-semibold leading-[1] tracking-[-0.05em] text-transparent transition-all duration-700 [-webkit-text-stroke:1px_rgba(255,255,255,0.18)] tdp-footmark`}
         >
-          {[<BrandMark mono={true} className="tdp-footicon" />, <span>The Devpers</span>]}
+          <BrandMark mono={true} className="tdp-footicon" />
+          <span>The Devpers</span>
         </div>
       </div>
       <div className="border-t border-white/5">

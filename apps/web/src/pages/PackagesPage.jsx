@@ -1,178 +1,96 @@
-import { useState } from "react";
-import { ArrowRightIcon, CheckIcon, PlusIcon } from "lucide-react";
-import { BrandMark } from "../components/brand/BrandMark.jsx";
-import { Eyebrow } from "../components/ui/Eyebrow.jsx";
-import { TiltCard } from "../components/ui/TiltCard.jsx";
-import { PACKAGES, PACKAGE_EXTRAS } from "../data/packages.js";
-import { BTN, CONTAINER, FONT_DISPLAY, GRADIENT_BG, GRADIENT_TEXT } from "../lib/theme.js";
-export function PackagesPage({ go, contactWith }) {
-  const [a, o] = useState([]);
-  const r = (l) => o((s) => (s.includes(l) ? s.filter((u) => u !== l) : [...s, l]));
+import { useEffect, useRef } from "react";
+import { ArrowDownIcon } from "lucide-react";
+import { FONT_MONO } from "../lib/theme.js";
+import { PriceBuilder } from "../sections/packages/PriceBuilder.jsx";
+
+const PROMISES = [
+  ["No hidden fees", "The price you see is the price we start from."],
+  ["You own everything", "Code, design and content are yours."],
+  ["Fixed quote", "We confirm one clear price before we start."],
+];
+
+/**
+ * Packages: a calm hero (headline rises in, then drifts up and fades as you scroll),
+ * followed by the step-by-step price builder.
+ */
+export function PackagesPage({ contactWith }) {
+  const hero = useRef(null);
+  const inner = useRef(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      const h = hero.current;
+      const el = inner.current;
+      if (!h || !el) {
+        return;
+      }
+      const p = Math.min(1, Math.max(0, -h.getBoundingClientRect().top / h.offsetHeight));
+      el.style.transform = `translateY(${p * -60}px)`;
+      el.style.opacity = String(1 - p * 1.1);
+    };
+    const on = () => {
+      raf ||= requestAnimationFrame(frame);
+    };
+    frame();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+    };
+  }, []);
+
   return (
-    <div className="text-[#F4F4F5]">
-      <section className="relative overflow-hidden pb-16 pt-36 lg:pt-44">
-        <div className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-2`}>
-          <div>
-            <Eyebrow light={true}>Packages</Eyebrow>
-            <h1
-              className={`${FONT_DISPLAY} mt-5 text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl`}
-            >
-              Pick a starting point. <span className={GRADIENT_TEXT}>We'll shape it</span> around you.
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-[#A1A1AA]">
-              Every business is different, so we don't do one-size-fits-all pricing. Choose what fits best and
-              we'll send you a custom quote.
-            </p>
-          </div>
-          <div className="group relative mx-auto h-72 w-56 sm:h-80 sm:w-64">
-            {[
-              {
-                cls: "bg-white/[0.05] border border-white/10",
-                anim: "motion-safe:animate-[tdp-fan-l_1s_cubic-bezier(.2,.8,.2,1)_.3s_both]",
-                label: "Starter",
-                text: "text-[#F4F4F5]",
-              },
-              {
-                cls: "bg-[#0B0A09]",
-                anim: "motion-safe:animate-[tdp-fan-r_1s_cubic-bezier(.2,.8,.2,1)_.3s_both]",
-                label: "Enterprise",
-                text: "text-white",
-              },
-              {
-                cls: `${GRADIENT_BG}`,
-                anim: "",
-                label: "Growth",
-                text: "text-black",
-              },
-            ].map((l) => (
-              <div className={`absolute inset-0 origin-bottom ${l.anim}`} key={l.label}>
-                <div
-                  className={`flex h-full flex-col justify-between rounded-3xl p-6 shadow-2xl shadow-zinc-900/20 transition-transform duration-500 group-hover:-translate-y-3 ${l.cls}`}
-                >
-                  <BrandMark mono={true} className={`h-8 w-auto self-start ${l.text} opacity-80`} />
-                  {l.label === "Growth" && (
-                    <span className={`${FONT_DISPLAY} text-3xl font-semibold ${l.text}`}>{l.label}</span>
-                  )}
-                </div>
+    <div className="text-[#121214]">
+      <section ref={hero} data-light="" className="relative overflow-hidden bg-white">
+        <div
+          ref={inner}
+          className="mx-auto flex min-h-[92svh] w-full max-w-7xl flex-col justify-center px-4 pb-16 pt-32 sm:px-6 lg:px-8"
+        >
+          <p
+            className={`${FONT_MONO} flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-[#c2520b]`}
+          >
+            <span className="h-px w-8 bg-[#ff7a1a]" />
+            Packages & pricing
+          </p>
+          <h1 className="mt-6 text-[clamp(2.8rem,8vw,7.4rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
+            <span className="tdp-pk-hero-line">
+              <span>What will it cost?</span>
+            </span>
+            <span className="tdp-pk-hero-line">
+              <span style={{ animationDelay: "0.12s" }}>
+                Build your{" "}
+                <span className="font-['Instrument_Serif',serif] font-normal italic tracking-[-0.02em] text-[#ff7a1a]">
+                  price.
+                </span>
+              </span>
+            </span>
+          </h1>
+          <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-[#52525b] motion-safe:animate-[tdp-blur-in_.9s_.35s_cubic-bezier(.2,.8,.2,1)_both]">
+            Websites and software, digital marketing or cyber security: pick what you need, add the features
+            you want and see an estimate straight away.
+          </p>
+          <div className="mt-12 grid max-w-4xl gap-6 border-t border-black/10 pt-7 sm:grid-cols-3">
+            {PROMISES.map(([t, d], i) => (
+              <div
+                key={t}
+                className="motion-safe:animate-[tdp-blur-in_.8s_cubic-bezier(.2,.8,.2,1)_both]"
+                style={{ animationDelay: `${0.5 + i * 0.1}s` }}
+              >
+                <p className="text-[15px] font-semibold">{t}</p>
+                <p className="mt-1 text-[14px] leading-snug text-[#6f6f76]">{d}</p>
               </div>
             ))}
           </div>
+          <span
+            className={`${FONT_MONO} mt-14 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#8a8a90]`}
+          >
+            <ArrowDownIcon className="h-3.5 w-3.5 motion-safe:animate-bounce" /> Start below
+          </span>
         </div>
       </section>
-      <section className="pb-24 pt-8">
-        <div className={`${CONTAINER} grid gap-6 lg:grid-cols-3`}>
-          {PACKAGES.map((l) => {
-            const s =
-              l.tone === "brand"
-                ? "bg-[#0B1012] border border-[#CFE7EA]/40 text-white shadow-[0_0_60px_-20px_rgba(207,231,234,0.5)]"
-                : l.tone === "dark"
-                  ? "bg-[#0B0A09] border border-white/10 text-white"
-                  : "bg-white/[0.04] border border-white/10 text-white";
-            const u = l.tone === "light" ? "text-[#A1A1AA]" : "text-white/80";
-            return (
-              <TiltCard key={l.name}>
-                <div
-                  className={`relative flex h-full flex-col overflow-hidden rounded-3xl p-8 shadow-xl shadow-zinc-900/10 ${s}`}
-                >
-                  {l.badge && (
-                    <span className="absolute right-6 top-6 rounded-full bg-white px-3 py-1 text-xs font-semibold text-black">
-                      {l.badge}
-                    </span>
-                  )}
-                  <h2 className={`${FONT_DISPLAY} text-3xl font-semibold [transform:translateZ(30px)]`}>
-                    {l.name}
-                  </h2>
-                  <p className={`mt-2 ${u}`}>{l.for}</p>
-                  <ul className="mt-8 flex-1 space-y-3">
-                    {l.includes.map((i) => (
-                      <li className="flex items-center gap-3" key={i}>
-                        <span
-                          className={`flex h-5 w-5 items-center justify-center rounded-full ${l.tone === "light" ? GRADIENT_BG : "bg-white/[0.05]"}`}
-                        >
-                          <CheckIcon className="h-3 w-3 text-white" strokeWidth={3} />
-                        </span>
-                        {i}
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      contactWith({
-                        needs: [],
-                        message: `I'm interested in the ${l.name} package.`,
-                      })
-                    }
-                    className={`${l.tone === "light" ? BTN.dark : BTN.light} mt-10 w-full`}
-                  >
-                    Get a quote{" "}
-                    <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </button>
-                </div>
-              </TiltCard>
-            );
-          })}
-        </div>
-      </section>
-      <section className="pb-28">
-        <div className={CONTAINER}>
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 backdrop-blur-md sm:p-12">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div>
-                <h2 className={`${FONT_DISPLAY} text-3xl font-semibold tracking-tight sm:text-4xl`}>
-                  Or build your own.
-                </h2>
-                <p className="mt-2 text-[#A1A1AA]">
-                  Tap everything you need. We'll put together a package just for you.
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <span
-                  className={`${FONT_DISPLAY} flex h-12 w-12 items-center justify-center rounded-full text-lg font-semibold text-black ${GRADIENT_BG} motion-safe:animate-[tdp-bump_.45s_ease-out]`}
-                  key={a.length}
-                >
-                  {a.length}
-                </span>
-                <span className="text-sm text-[#A1A1AA]">selected</span>
-              </div>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              {PACKAGE_EXTRAS.map((l) => {
-                const s = a.includes(l);
-                return (
-                  <button
-                    type="button"
-                    aria-pressed={s}
-                    onClick={() => r(l)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium transition-colors ${s ? "border-transparent bg-white text-black motion-safe:animate-[tdp-pop_.35s_ease-out]" : "border-white/20 text-[#D4D4D8] hover:border-white"}`}
-                    key={l}
-                  >
-                    {s ? <CheckIcon className="h-4 w-4 text-[#CFE7EA]" /> : <PlusIcon className="h-4 w-4" />}
-                    {l}
-                  </button>
-                );
-              })}
-            </div>
-            <button
-              type="button"
-              disabled={!a.length}
-              onClick={() =>
-                contactWith({
-                  needs: a,
-                  message: `I'd like a quote for: ${a.join(", ")}.`,
-                })
-              }
-              className={`${BTN.brand} mt-10 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none`}
-            >
-              {a.length ? "Send me a quote" : "Pick at least one"}{" "}
-              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-          </div>
-          <p className="mt-10 text-center text-sm text-[#A1A1AA]">
-            No hidden fees. No lock-in. You own everything we build.
-          </p>
-        </div>
-      </section>
+      <PriceBuilder contactWith={contactWith} />
     </div>
   );
 }

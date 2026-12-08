@@ -1,0 +1,646 @@
+/* Services page: white card -> photo grid ("Every service, one team"). */
+
+.tdp-touch {
+  background: #f4f1ee;
+}
+.tdp-touch-sky {
+  /* brand orange fading down into the light page */
+  background: linear-gradient(
+    180deg,
+    #e2591a 0%,
+    #f07a2e 26%,
+    #f6a066 52%,
+    #fac9a5 74%,
+    #f8e6d9 88%,
+    #f4f1ee 100%
+  );
+}
+.tdp-touch-head {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.6rem, 7.2vw, 8.6rem);
+  text-wrap: balance;
+}
+@media (max-width: 699px) {
+  .tdp-touch-head {
+    font-size: 12.5vw;
+    line-height: 0.92;
+  }
+}
+
+/* the white card */
+.tdp-touch-card {
+  --k: 0; /* 0 = full screen, 1 = landed in the grid */
+  color: #121214;
+}
+.tdp-touch-a {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(clamp(1.3rem, 2.4vw, 2.5rem) * (1 - var(--k)) + clamp(0.82rem, 1vw, 1.05rem) * var(--k));
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.tdp-touch-b {
+  margin: 0.15em 0 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: calc(clamp(2.8rem, 7.4vw, 7.6rem) * (1 - var(--k)) + clamp(1.25rem, 2vw, 2.15rem) * var(--k));
+  line-height: 1;
+  letter-spacing: -0.015em;
+  transition: opacity 0.5s ease;
+}
+.tdp-touch-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: #121214;
+  animation: tdp-touch-blink 1s steps(1) infinite;
+}
+@keyframes tdp-touch-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* small real photos that settle around the card's edges once it lands */
+.tdp-touch-chip {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.35);
+}
+.tdp-touch-chip.c0 {
+  left: 0;
+  top: 0;
+  width: 13%;
+  height: 26%;
+}
+.tdp-touch-chip.c1 {
+  left: 43%;
+  top: 0;
+  width: 14%;
+  height: 9%;
+}
+.tdp-touch-chip.c2 {
+  right: 0;
+  top: 0;
+  width: 13%;
+  height: 22%;
+}
+.tdp-touch-chip.c3 {
+  left: 0;
+  bottom: 0;
+  width: 21%;
+  height: 16%;
+  border-radius: 3px 3px 3px 12px;
+}
+.tdp-touch-chip.c4 {
+  left: 44%;
+  bottom: 0;
+  width: 12%;
+  height: 8%;
+}
+.tdp-touch-chip.c5 {
+  right: 0;
+  bottom: 0;
+  width: 7%;
+  height: 17%;
+  border-radius: 3px 3px 12px 3px;
+}
+
+/* tiles */
+.tdp-st {
+  background: #1c1c20;
+  box-shadow: 0 24px 60px -36px rgba(20, 40, 50, 0.55);
+  outline: none;
+}
+.tdp-st:focus-visible {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #ff7a1a;
+}
+.tdp-st-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 34%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 40%);
+  transition: opacity 0.5s ease;
+}
+.tdp-st-more {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-st:hover .tdp-st-more,
+.tdp-st:focus-visible .tdp-st-more {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .tdp-st-more {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdp-touch-caret {
+    animation: none;
+  }
+}
+
+/* client strip: endless, slow scroll; pauses on hover */
+.tdp-marquee-track {
+  animation: tdp-marquee 38s linear infinite;
+}
+.tdp-marquee:hover .tdp-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes tdp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-marquee-track {
+    animation: none;
+  }
+}
+
+/* phones: tiles show title, one short line and the arrow - nothing crowded */
+@media (max-width: 699px) {
+  .tdp-st-code {
+    display: none;
+  }
+  .tdp-st-more {
+    padding: 12px;
+    align-items: flex-end;
+  }
+  .tdp-st-sub {
+    font-size: 12px;
+    line-height: 1.3;
+    max-width: 13ch;
+  }
+  .tdp-st-go {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ---------- Intro film inside the white card (real photos only) ---------- */
+/* the film is laid out at full-card size and scaled as one picture, so the small card
+   shows exactly the same film as the full screen */
+.tdp-film {
+  --k: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--fw, 100%);
+  height: var(--fh, 100%);
+  transform: translate(-50%, -50%) scale(var(--fs, 1));
+}
+.tdp-film-hands,
+.tdp-film-type,
+.tdp-film-white,
+.tdp-film-final {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.tdp-film-hands {
+  background: #fff; /* white background, black hands */
+}
+.tdp-film-type {
+  background: #0b0b0c;
+}
+.tdp-film-white {
+  background: #fff;
+}
+.tdp-film-hands.on,
+.tdp-film-type.on,
+.tdp-film-white.on,
+.tdp-film-final.on {
+  opacity: 1;
+}
+/* scene A */
+.tdp-film-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tdp-film-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tdp-film-draw 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s forwards;
+}
+@keyframes tdp-film-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.tdp-film-quote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+  margin: 0;
+  color: #121214;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.5vw, 1.55rem);
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  animation: tdp-film-fade 1s ease 1.1s forwards;
+}
+.tdp-film-hand-dots {
+  position: absolute;
+  left: 0;
+  top: 24%;
+  width: 47%;
+  height: 52%;
+}
+.tdp-film-hand-dots.right {
+  left: auto;
+  right: 0;
+  top: 27%;
+}
+/* the bold closing statement */
+.tdp-film-bold {
+  max-width: 9.8em;
+  margin: 0.25em 0 0;
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: calc(clamp(2.1rem, 5.6vw, 6rem) * (1 - var(--k)) + clamp(1.05rem, 1.5vw, 1.6rem) * var(--k));
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: #121214;
+  transition: opacity 0.5s ease;
+}
+.tdp-film-spark {
+  position: absolute;
+  left: 49.2%;
+  top: 41%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff7a1a;
+  box-shadow:
+    0 0 14px 4px rgba(255, 122, 26, 0.75),
+    0 0 40px 12px rgba(255, 122, 26, 0.35);
+  transform: scale(0);
+  animation: tdp-film-spark 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) 3.5s forwards;
+}
+@keyframes tdp-film-spark {
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes tdp-film-fade {
+  to {
+    opacity: 1;
+  }
+}
+/* scene B: real photo cards orbiting in 3D */
+.tdp-film-ring-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  --tx: 0deg;
+  --ty: 0deg;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.tdp-film-ring-wrap.on {
+  opacity: 1;
+}
+.tdp-film-ring-wrap.out {
+  opacity: 0;
+  transform: scale(1.7);
+}
+.tdp-film-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx)) rotateY(var(--ty));
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-film-ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-14deg) rotateY(40deg);
+}
+.tdp-film-ring-wrap.on .tdp-film-ring {
+  animation: tdp-film-spin 6.5s cubic-bezier(0.3, 0, 0.3, 1) var(--spin-delay, 0ms) both;
+}
+@keyframes tdp-film-spin {
+  from {
+    transform: rotateX(-14deg) rotateY(40deg);
+  }
+  to {
+    transform: rotateX(-10deg) rotateY(-230deg);
+  }
+}
+.tdp-film-card {
+  --w: clamp(64px, 8.5vw, 150px);
+  --r: clamp(130px, 21vw, 380px);
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) * -0.62);
+  width: var(--w);
+  max-width: none; /* the ring itself is 0px wide */
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.45);
+  transform: rotateY(var(--a)) translateZ(var(--r)) translateY(var(--y));
+  translate: var(--fx, 0) var(--fy, 0);
+  rotate: var(--fr, 0deg);
+  scale: 0.55;
+  opacity: 0;
+}
+.tdp-film-ring-wrap.on .tdp-film-card {
+  animation: tdp-film-card-in 1s cubic-bezier(0.16, 0.9, 0.3, 1.05) var(--d) forwards;
+}
+@keyframes tdp-film-card-in {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+}
+.tdp-film-turns {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  padding: 0.5em 1.1em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transform: translate(-50%, -50%);
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 2.1rem);
+  color: #121214;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tdp-film-turns.on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-film-ring,
+  .tdp-film-draw,
+  .tdp-film-quote,
+  .tdp-film-spark {
+    animation: none;
+  }
+}
+
+/* moving tiles: three real photos per tile, slow drift + crossfade (13.5s loop) */
+.tdp-st-img {
+  opacity: 0;
+  animation: tdp-st-cycle 13.5s linear infinite;
+}
+@keyframes tdp-st-cycle {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) translateX(var(--px, 3%));
+  }
+  6% {
+    opacity: 1;
+  }
+  33.3% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+    transform: scale(1.02) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02) translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-st-img {
+    animation: none;
+  }
+  .tdp-st-img:first-child {
+    opacity: 1;
+  }
+}
+
+/* ---------- Service case-study page ---------- */
+.tdp-cs {
+  animation: tdp-cs-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: opacity 0.38s ease;
+}
+.tdp-cs.out {
+  opacity: 0;
+}
+/* opacity only: a transform here would unpin the fixed back button + pill */
+@keyframes tdp-cs-in {
+  from {
+    opacity: 0;
+  }
+}
+.tdp-cs-hero {
+  animation: tdp-cs-zoom 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tdp-cs-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+.tdp-cs-title {
+  animation: tdp-cs-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+}
+@keyframes tdp-cs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.tdp-cs-rv {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.9s ease,
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-cs-rv.in {
+  opacity: 1;
+  transform: none;
+}
+.tdp-cs-pill {
+  animation: tdp-cs-pill 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.1) 0.8s both;
+}
+@keyframes tdp-cs-pill {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-cs,
+  .tdp-cs-hero,
+  .tdp-cs-title,
+  .tdp-cs-pill {
+    animation: none;
+  }
+  .tdp-cs-rv {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* scene 2: kinetic typography on black */
+.tdp-kt {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+}
+.tdp-kt-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: clamp(3rem, 10vw, 9.5rem);
+  transform: translateY(-62%);
+}
+.tdp-kt-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.tdp-kt-word {
+  display: block;
+  font-family: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 8.6vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  transform: translateY(115%);
+  animation: tdp-kt-word 1s cubic-bezier(0.75, 0, 0.2, 1) calc(0.3s + var(--i) * 0.82s) both;
+}
+.tdp-kt-word.last {
+  color: #ff7a1a;
+  animation: tdp-kt-last 1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(0.3s + var(--i) * 0.82s) both;
+}
+@keyframes tdp-kt-word {
+  0% {
+    transform: translateY(115%) skewY(7deg);
+  }
+  24% {
+    transform: none;
+  }
+  76% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-118%) skewY(-5deg);
+  }
+}
+@keyframes tdp-kt-last {
+  0% {
+    transform: translateY(115%) skewY(7deg);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+.tdp-kt-sweep {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 60%;
+  height: 2px;
+  background: #ff7a1a;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: tdp-kt-sweep 4.1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+}
+@keyframes tdp-kt-sweep {
+  to {
+    transform: scaleX(1);
+  }
+}
+.tdp-kt-count {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.tdp-kt-count i {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  animation: tdp-kt-tick 0.3s ease calc(0.5s + var(--i) * 0.82s) forwards;
+}
+@keyframes tdp-kt-tick {
+  to {
+    background: #ff7a1a;
+  }
+}
+.tdp-kt-tail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66%;
+  margin: 0;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1rem, 1.9vw, 1.9rem);
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: tdp-kt-tail 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 4.1s forwards;
+}
+@keyframes tdp-kt-tail {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-kt-word,
+  .tdp-kt-sweep,
+  .tdp-kt-count i,
+  .tdp-kt-tail {
+    animation-duration: 0.01s;
+  }
+}

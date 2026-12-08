@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useRef, useState } from "react";
+import { EMAIL, PHONE, PHONE_TEL } from "../../data/contact.js";
 import { ArrowRightIcon } from "lucide-react";
 import { RECENT_WORKS, RECENT_WORK_IMAGES } from "../../data/projects.js";
 /**
- * "Our recent works": typed title, 4-column project grid (hover dims the others, orange
+ * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others, orange
  * "Open" circle follows the cursor), "See it all" button and the scattering "Curious to see more?" text.
  */
 export function RecentWorks({ go }) {
@@ -16,6 +17,34 @@ export function RecentWorks({ go }) {
   const trail = useRef(null);
   const [hov, setHov] = useState(-1);
   const [seen, setSeen] = useState([]);
+  const pin = useRef(null);
+  const head = useRef(null);
+  // Fade the pinned title out as the last row of tiles reaches it, so it never
+  // gets pushed up under the fixed logo / Menu button on the way to Contact.
+  useEffect(() => {
+    const p = pin.current;
+    const h = head.current;
+    if (!p || !h) {
+      return;
+    }
+    const upd = () => {
+      const vh = window.innerHeight;
+      // Distance left before the title would be pushed up by the end of the tiles...
+      const room = p.getBoundingClientRect().bottom - h.offsetHeight;
+      // ...or before this section stops and Contact starts sliding over it.
+      const left = sec.current ? sec.current.getBoundingClientRect().bottom - vh : room;
+      const fade = Math.min(1, Math.max(0, Math.min(room, left) / (vh * 0.35)));
+      h.style.opacity = String(fade);
+      h.style.visibility = fade === 0 ? "hidden" : "";
+    };
+    upd();
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    return () => {
+      window.removeEventListener("scroll", upd);
+      window.removeEventListener("resize", upd);
+    };
+  }, []);
   useEffect(() => {
     const el = ttl.current;
     if (!el) {
@@ -41,7 +70,8 @@ export function RecentWorks({ go }) {
             }
           }, 85);
         } else {
-          setTn(0);
+          // Leave the full title in place, so a pinned/fading title is never blank.
+          setTn(N);
         }
       },
       {
@@ -213,76 +243,79 @@ export function RecentWorks({ go }) {
       <div
         className="pb-24"
         style={{
-          paddingTop: "clamp(1.5rem,3vw,2.5rem)",
           paddingLeft: "max(16px,1.35vw)",
           paddingRight: "max(16px,1.35vw)",
         }}
       >
-        <h2 ref={ttl} className="tdp-rwh" aria-label="Our recent works">
-          {"Our recent works".split("").map((ch, i) => (
-            <span
-              aria-hidden="true"
-              className={
-                (i < tn ? "tdp-rwch on" : "tdp-rwch") +
-                (i === Math.min(tn, 16) - 1 || (tn === 0 && i === 0) ? " cur" : "")
-              }
-              key={i}
-            >
-              {ch}
-            </span>
-          ))}
-        </h2>
-        <div className="tdp-rwg" onMouseLeave={() => setHov(-1)}>
-          {RECENT_WORKS.map(([t, cat, kind], i) => (
-            <a
-              ref={(el) => (cards.current[i] = el)}
-              data-i={i}
-              href="#portfolio"
-              aria-label={`${t}, ${cat}: open project`}
-              onClick={(ev) => {
-                ev.preventDefault();
-                go?.("portfolio");
-              }}
-              onMouseEnter={() => setHov(i)}
-              onFocus={() => setHov(i)}
-              onBlur={() => setHov(-1)}
-              className={
-                "tdp-rwc" +
-                (hov === i ? " on" : "") +
-                (hov >= 0 && hov !== i ? " off" : "") +
-                (seen.includes(i) ? " in" : "")
-              }
-              style={{
-                transitionDelay: seen.includes(i) ? `${(i % 4) * 0.08}s` : "0s",
-              }}
-              key={t}
-            >
-              <div className="tdp-rwi">
-                {RECENT_WORK_IMAGES[i] ? (
-                  <img src={RECENT_WORK_IMAGES[i]} alt="" loading="lazy" draggable={false} />
-                ) : (
-                  <div className="tdp-rwph">
-                    <span>Image</span>
-                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                )}
-                <span className="tdp-rwsh" />
-                <span className="tdp-rwgh" aria-hidden="true">
-                  {t}
+        <div ref={pin} className="tdp-rwpin">
+          <div ref={head} className="tdp-rwhead">
+            <h2 ref={ttl} className="tdp-rwh" aria-label="Our recent works">
+              {"Our recent works".split("").map((ch, i) => (
+                <span
+                  aria-hidden="true"
+                  className={
+                    (i < tn ? "tdp-rwch on" : "tdp-rwch") +
+                    (i === Math.min(tn, 16) - 1 || (tn === 0 && i === 0) ? " cur" : "")
+                  }
+                  key={i}
+                >
+                  {ch}
                 </span>
-              </div>
-              <div className="tdp-rwt">
-                <div className="a">{t}</div>
-                <div className="b">
-                  {cat} · {kind}
+              ))}
+            </h2>
+          </div>
+          <div className="tdp-rwg" onMouseLeave={() => setHov(-1)}>
+            {RECENT_WORKS.map(([t, cat, kind], i) => (
+              <a
+                ref={(el) => (cards.current[i] = el)}
+                data-i={i}
+                href="#works"
+                aria-label={`${t}, ${cat}: open project`}
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  go?.("works");
+                }}
+                onMouseEnter={() => setHov(i)}
+                onFocus={() => setHov(i)}
+                onBlur={() => setHov(-1)}
+                className={
+                  "tdp-rwc" +
+                  (hov === i ? " on" : "") +
+                  (hov >= 0 && hov !== i ? " off" : "") +
+                  (seen.includes(i) ? " in" : "")
+                }
+                style={{
+                  transitionDelay: seen.includes(i) ? `${(i % 4) * 0.08}s` : "0s",
+                }}
+                key={t}
+              >
+                <div className="tdp-rwi">
+                  {RECENT_WORK_IMAGES[i] ? (
+                    <img src={RECENT_WORK_IMAGES[i]} alt="" loading="lazy" draggable={false} />
+                  ) : (
+                    <div className="tdp-rwph">
+                      <span>Image</span>
+                      <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                    </div>
+                  )}
+                  <span className="tdp-rwsh" />
+                  <span className="tdp-rwgh" aria-hidden="true">
+                    {t}
+                  </span>
                 </div>
-              </div>
-            </a>
-          ))}
+                <div className="tdp-rwt">
+                  <div className="a">{t}</div>
+                  <div className="b">
+                    {cat} · {kind}
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
         <div ref={cta} className="tdp-rwcta">
           <canvas ref={trail} aria-hidden="true" className="tdp-rwtrail" />
-          <button type="button" data-no-burst="" onClick={() => go?.("portfolio")} className="tdp-rwall">
+          <button type="button" data-no-burst="" onClick={() => go?.("works")} className="tdp-rwall">
             See it all{" "}
             <ArrowRightIcon
               style={{
@@ -298,8 +331,12 @@ export function RecentWorks({ go }) {
             <br />
             {W_("Say hello at:")}
             <br />
-            <a href="mailto:hello@thedevpers.com" className="tdp-rwmail">
-              {W_("hello@thedevpers.com")}
+            <a href={`mailto:${EMAIL}`} className="tdp-rwmail">
+              {W_(EMAIL)}
+            </a>
+            <br />
+            <a href={PHONE_TEL} className="tdp-rwmail">
+              {W_(PHONE)}
             </a>
           </p>
         </div>

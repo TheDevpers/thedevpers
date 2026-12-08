@@ -52,3 +52,10 @@
   filter: grayscale(1) contrast(1.15) brightness(0.92);
   transform: scale(1.04);
 }
+
+/* Touch screens can't hover: type each card's details in as it scrolls into view. */
+@media (hover: none) {
+  .on .tdp-inf .tdp-tc {
+    animation: tdp-tc 0.5s linear both !important;
+  }
+}

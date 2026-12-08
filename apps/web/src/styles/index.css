@@ -4,6 +4,11 @@
 @import "./layout/footer.css";
 @import "./layout/scroll-cue.css";
 @import "./sections/about.css";
+@import "./sections/about-values.css";
 @import "./sections/what-we-do.css";
 @import "./sections/recent-works.css";
 @import "./sections/contact.css";
+@import "./sections/services-touch.css";
+@import "./sections/price-builder.css";
+@import "./sections/process-cards.css";
+@import "./sections/intro.css";

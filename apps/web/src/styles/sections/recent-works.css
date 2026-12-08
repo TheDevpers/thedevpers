@@ -315,3 +315,72 @@
     animation: none;
   }
 }
+
+/* Pinned title: stays at the top while the project tiles scroll beneath it,
+   then leaves with the last row. Top padding clears the fixed logo and Menu button. */
+.tdp-rwhead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: clamp(5rem, 7vw, 6.5rem);
+  padding-bottom: clamp(1.75rem, 3vw, 2.8rem);
+  background: linear-gradient(#121214 calc(100% - 1.5rem), rgba(18, 18, 20, 0));
+}
+.tdp-rwpin .tdp-rwg {
+  margin-top: 0;
+}
+
+/* the e-mail / phone lines in "Curious to see more?" never overflow a phone screen */
+.tdp-rwmail {
+  font-size: min(1em, 5.4vw);
+}
+
+/* Phones: two columns of compact project cards with even spacing. */
+@media (max-width: 639px) {
+  .tdp-rwg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    row-gap: 26px;
+  }
+  .tdp-rwi {
+    aspect-ratio: 1 / 1.12;
+    border-radius: 10px;
+  }
+  .tdp-rwt {
+    margin-top: 0.65rem;
+  }
+  .tdp-rwt .a {
+    font-size: 0.98rem;
+    line-height: 1.2;
+    color: #e4e4e7;
+  }
+  .tdp-rwt .b {
+    margin-top: 0.2rem;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: #8a8a90;
+  }
+  .tdp-rwgh {
+    font-size: 0.85rem;
+    padding: 0 8px;
+  }
+  .tdp-rwph {
+    padding: 10px;
+  }
+  .tdp-rwhead {
+    padding-top: 5.4rem;
+    padding-bottom: 1.4rem;
+  }
+  .tdp-rwh {
+    font-size: 2.35rem;
+  }
+  .tdp-rwcta {
+    margin-top: 3.5rem;
+    padding: 1.5rem 0 2.5rem;
+  }
+  .tdp-rwq {
+    margin-top: 1.6rem;
+    font-size: 1.45rem;
+    line-height: 1.25;
+  }
+}

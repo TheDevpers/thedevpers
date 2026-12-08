@@ -11,7 +11,7 @@
 ```
 main.jsx                 entry: mounts <App/>, loads styles, starts the scroll cue
 App.jsx                  page state, hash routing, page transition, footer
-pages/                   one file per page (Home, Services, Portfolio, Process, Packages, TechStack)
+pages/                   one file per page (Home, Services, Works, Process, Packages — Tech Stack now lives inside Packages)
 sections/
   home/                  HeroJourney (intro → rectangle → About us → What we do → zoom),
                          RecentWorks, serviceCards (layout + photos for the What we do cards)
@@ -21,7 +21,7 @@ components/
   layout/                MenuNav, MenuItem, PageCurtain, Footer
   contact/               ContactSheet (used on Home and as the Contact page)
   brand/                 BrandMark + brand PNG assets
-  canvas/                TechBubbles (physics bubbles on Tech Stack)
+  (packages UI lives in sections/packages: service cards, type pop-up, slingshot tech stack)
   mockups/               Laptop / phone / tablet screen mockups used by Portfolio
   ui/                    NavLink, Eyebrow, CtaBanner, TiltCard
 hooks/                   useInView, useMediaQuery, useScrollProgress, useScrambleText,

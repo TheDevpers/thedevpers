@@ -29,7 +29,8 @@ export function useStackedSections(e) {
           const h = Math.max(1, Math.min(i, v.bottom) - Math.max(0, v.top));
           x = Math.min(1, Math.max(0, (Math.min(i, v.bottom) - c.getBoundingClientRect().top) / h));
         }
-        d.style.opacity = x > 0 ? String(Math.max(0, 1 - x * 1.35)) : "";
+        // Light (white) sections don't fade: fading would let the dark page show through.
+        d.style.opacity = x > 0 && !d.hasAttribute("data-light") ? String(Math.max(0, 1 - x * 1.35)) : "";
         d.style.visibility = x >= 0.99 ? "hidden" : "";
       });
     };

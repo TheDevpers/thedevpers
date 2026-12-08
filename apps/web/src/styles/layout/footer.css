@@ -37,3 +37,11 @@
   color: #ff7a1a;
   filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.55)) drop-shadow(0 0 28px rgba(255, 122, 26, 0.3));
 }
+
+/* Phones: the big outlined wordmark fits the screen width. */
+@media (max-width: 699px) {
+  .tdp-footmark {
+    font-size: 10.4vw !important;
+    gap: 0.22em;
+  }
+}

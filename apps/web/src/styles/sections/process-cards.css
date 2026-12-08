@@ -1,0 +1,168 @@
+/* Process: photo cards */
+
+.tdp-pc {
+  opacity: 0.32;
+  transform: scale(0.965);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-pc.on {
+  opacity: 1;
+  transform: none;
+}
+.tdp-pc-card {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.9s ease;
+}
+.tdp-pc.on .tdp-pc-card {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 50px 120px -40px rgba(255, 140, 50, 0.45);
+}
+
+/* curtain: the photo is uncovered from the bottom up the first time the card scrolls in */
+.tdp-pc-photo {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.3s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.tdp-pc.seen .tdp-pc-photo {
+  clip-path: inset(0 0 0 0);
+}
+
+/* develop: dark grey at rest, full colour in the headlight; drifts with the pointer */
+.tdp-pc-img {
+  filter: grayscale(1) brightness(0.45) contrast(1.05);
+  transform: translate(var(--mx, 0), var(--my, 0)) scale(1.14);
+  transition:
+    filter 1.2s ease,
+    transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-pc.on .tdp-pc-img {
+  filter: none;
+  transform: translate(var(--mx, 0), var(--my, 0)) scale(1.05);
+}
+
+/* a beam of light sweeps across when the card lights up */
+.tdp-pc-beam {
+  pointer-events: none;
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 220, 180, 0.28) 48%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 220, 180, 0.28) 52%,
+    transparent 60%
+  );
+  transform: translateX(-70%);
+  opacity: 0;
+}
+.tdp-pc.on .tdp-pc-beam {
+  animation: tdp-pc-beam 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+}
+@keyframes tdp-pc-beam {
+  0% {
+    transform: translateX(-70%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(70%);
+    opacity: 1;
+  }
+}
+
+/* step number: outlined at rest, solid orange when lit */
+.tdp-pc-num {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+  transition:
+    color 0.8s ease,
+    -webkit-text-stroke-color 0.8s ease;
+}
+.tdp-pc.on .tdp-pc-num {
+  color: #ff7a1a;
+  -webkit-text-stroke-color: #ff7a1a;
+}
+
+/* text rises in line by line when lit */
+.tdp-pc-text > * {
+  opacity: 0.55;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-pc.on .tdp-pc-text > * {
+  opacity: 1;
+  transform: none;
+}
+.tdp-pc.on .tdp-pc-text > :nth-child(2) {
+  transition-delay: 0.08s;
+}
+.tdp-pc.on .tdp-pc-text > :nth-child(3) {
+  transition-delay: 0.16s;
+}
+.tdp-pc.on .tdp-pc-text > :nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+/* orange line fills when lit */
+.tdp-pc-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ff7a1a;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
+}
+.tdp-pc.on .tdp-pc-bar::after {
+  transform: scaleX(1);
+}
+
+/* "what you get" panel */
+.tdp-pc-more {
+  opacity: 0;
+  transform: translateY(30px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-pc.open .tdp-pc-more {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.tdp-pc.open .tdp-pc-text {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdp-pc,
+  .tdp-pc-photo,
+  .tdp-pc-img,
+  .tdp-pc-text > *,
+  .tdp-pc-more {
+    transition: none !important;
+  }
+  .tdp-pc-photo {
+    clip-path: none;
+  }
+  .tdp-pc-beam {
+    display: none;
+  }
+}
+
+/* phones: no hover, so resting cards stay a little brighter */
+@media (hover: none) {
+  .tdp-pc {
+    opacity: 0.55;
+  }
+  .tdp-pc-img {
+    filter: grayscale(1) brightness(0.6) contrast(1.05);
+  }
+}
