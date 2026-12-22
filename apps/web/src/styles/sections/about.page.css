@@ -1,12 +1,10 @@
-/* About us page: black paper texture; a list of titles on the left; who we are, the team,
+/* About us page: plain black; a list of titles on the left; who we are, the team,
    our stories, client testimonials and Q&A. */
 
 .tdp-abx {
   position: relative;
   color: #fff;
-  background-color: #2c2d31;
-  background-image: url("../../assets/images/texture/black-paper.webp");
-  background-size: 420px 420px;
+  background: #040506;
 }
 @media (min-width: 1024px) {
   .tdp-abx {
@@ -90,7 +88,7 @@
     top: 72px;
     margin-bottom: -52px;
     height: 52px;
-    background: rgba(28, 29, 32, 0.88);
+    background: rgba(4, 5, 6, 0.88);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -391,7 +389,7 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #2c2d31;
+  background: #040506;
   border: 2px solid #ff6b35;
   color: #ff7a45;
   font-size: 15px;
@@ -703,7 +701,7 @@
   }
 }
 
-/* ---------- the team diagram on the black texture ---------- */
+/* ---------- the team diagram on black ---------- */
 .tdp-abx .tdp-tl {
   color: #fff;
 }

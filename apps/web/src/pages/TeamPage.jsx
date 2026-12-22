@@ -24,7 +24,7 @@ export const OPEN_TESTIMONIAL_KEY = "tdp-open-testimonial";
 
 /**
  * About us: a list of titles on the left (a bar along the top on smaller screens) and,
- * on a black paper texture, who we are, the team, our stories, client testimonials and Q&A.
+ * on plain black, who we are, the team, our stories, client testimonials and Q&A.
  */
 export function TeamPage({ go, contactWith }) {
   const [here, setHere] = useState(PARTS[0].id);
