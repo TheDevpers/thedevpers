@@ -1,0 +1,418 @@
+/* Team page: growing tree. Fonts: Archivo (headlines) + Plus Jakarta Sans (text). */
+
+.tdp-tt {
+  background: radial-gradient(ellipse at 50% 30%, #fffdf8 0%, #f6f1e8 60%, #ede5d7 100%);
+  color: #101828;
+  font-family: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+}
+.tdp-tt-eyebrow {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ff6b35;
+}
+.tdp-tt-eyebrow.light {
+  color: #ff8a5c;
+}
+.tdp-tt-title,
+.tdp-tt-h2 {
+  margin: 0.4rem 0 0;
+  font-family: "Archivo", "Bricolage Grotesque", system-ui, sans-serif;
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.tdp-tt-title {
+  font-size: clamp(1.9rem, 4.6vw, 4rem);
+}
+.tdp-tt-h2 {
+  font-size: clamp(2rem, 5vw, 4.4rem);
+}
+.tdp-tt-title span,
+.tdp-tt-h2 span {
+  color: #ff6b35;
+}
+
+/* wood: grows by its dash offset (set from scroll) */
+.tdp-tt-wood {
+  fill: none;
+  stroke: #4a3324;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.tdp-tt-wood.mid {
+  stroke: #6b4a33;
+}
+.tdp-tt-wood.twig {
+  stroke: #5a3e2b;
+}
+.tdp-tt-bark {
+  fill: none;
+  stroke: #8a6446;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0.7;
+}
+.tdp-tt-ground {
+  fill: rgba(74, 51, 36, 0.12);
+  transform-origin: center;
+  transform-box: fill-box;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-tt-ground.on {
+  transform: none;
+}
+
+/* leaves unfold from their stem, then sway in the breeze */
+.tdp-tt-leaf {
+  transform: scale(0);
+  transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.tdp-tt-leaf.on {
+  transform: scale(1);
+  animation: tdp-tt-sway 4.5s ease-in-out var(--sway, 0s) infinite alternate;
+}
+@keyframes tdp-tt-sway {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+/* stage */
+.tdp-tt-stage {
+  max-height: 100%;
+}
+
+/* a head: medallion pops out at the end of its branch */
+.tdp-tt-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.4s ease;
+  cursor: pointer;
+  outline: none;
+}
+.tdp-tt-node.on {
+  transform: translate(-50%, -32%) scale(1);
+  opacity: 1;
+}
+.tdp-tt-node:hover .tdp-tt-medal,
+.tdp-tt-node:focus-visible .tdp-tt-medal {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 7px var(--accent),
+    0 18px 40px -12px rgba(16, 24, 40, 0.45);
+}
+.tdp-tt-medal {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #101828;
+  color: #fff;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px var(--accent),
+    0 14px 30px -12px rgba(16, 24, 40, 0.5);
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.35s ease;
+}
+.tdp-tt-medal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* name + role together on one white label, readable over branches and leaves */
+.tdp-tt-label {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 4px 11px 5px;
+  box-shadow: 0 8px 22px -12px rgba(16, 24, 40, 0.55);
+}
+.tdp-tt-name {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  color: #101828;
+}
+.tdp-tt-role {
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+/* a team: a tag hanging at the end of its twig */
+.tdp-tt-team {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  border-radius: 999px;
+  background: #fff;
+  padding: 5px 11px 5px 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #101828;
+  box-shadow:
+    inset 0 0 0 1px rgba(16, 24, 40, 0.08),
+    0 8px 20px -12px rgba(16, 24, 40, 0.45);
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.4s ease;
+}
+.tdp-tt-team::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.tdp-tt-team.on {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+.tdp-tt-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(16, 24, 40, 0.55);
+  opacity: calc((var(--p, 0) - 0.6) * 3);
+}
+@media (max-width: 759px) {
+  .tdp-tt-name {
+    max-width: 108px;
+    white-space: normal;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .tdp-tt-label {
+    padding: 3px 8px 4px;
+    border-radius: 10px;
+  }
+  .tdp-tt-role {
+    font-size: 10px;
+  }
+  .tdp-tt-team {
+    white-space: normal;
+    max-width: 112px;
+    font-size: 10.5px;
+    padding: 4px 8px 4px 6px;
+    gap: 4px;
+  }
+  .tdp-tt-team::before {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* profile pop-up */
+.tdp-tt-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.tdp-tt-pop-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.5);
+  backdrop-filter: blur(6px);
+  cursor: default;
+  animation: tdp-tt-fadein 0.3s ease both;
+}
+.tdp-tt-pop-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 22px;
+  background: #fff;
+  padding: 2rem 1.8rem 1.8rem;
+  color: #101828;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.55);
+  animation: tdp-tt-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.tdp-tt-pop-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  border-radius: 22px 22px 0 0;
+  background: var(--accent);
+}
+.tdp-tt-pop-x {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  display: flex;
+  width: 2.2rem;
+  height: 2.2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #eef1f5;
+}
+.tdp-tt-pop-name,
+.tdp-tt-card-name {
+  margin: 0.2rem 0 0;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-stretch: 108%;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tdp-tt-pop-name {
+  font-size: 1.9rem;
+}
+.tdp-tt-card-name {
+  font-size: 1.6rem;
+  color: #fff;
+}
+.tdp-tt-chip {
+  border-radius: 999px;
+  background: #eef1f5;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #344054;
+}
+.tdp-tt-chip.dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+.tdp-tt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(16, 24, 40, 0.14);
+  background: #fff;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #101828;
+  transition:
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.tdp-tt-btn:hover {
+  border-color: #ff6b35;
+  color: #c2410c;
+}
+.tdp-tt-btn.wa {
+  border-color: transparent;
+  background: #25d366;
+  color: #0b2e17;
+}
+.tdp-tt-btn.wa:hover {
+  background: #1fb457;
+  color: #0b2e17;
+}
+.tdp-tt-btn.dark {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: #fff;
+}
+.tdp-tt-btn.dark:hover {
+  border-color: #ff6b35;
+  color: #ffb08f;
+}
+.tdp-tt-btn.dark.wa {
+  border-color: transparent;
+  background: #25d366;
+  color: #0b2e17;
+}
+
+/* meet the heads */
+.tdp-tt-meet {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.tdp-tt-card {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1.6rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.tdp-tt-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+@keyframes tdp-tt-fadein {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tdp-tt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-tt-leaf.on {
+    animation: none;
+  }
+  .tdp-tt-leaf,
+  .tdp-tt-node,
+  .tdp-tt-team,
+  .tdp-tt-ground {
+    transition: none;
+  }
+}

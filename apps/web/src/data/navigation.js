@@ -1,4 +1,4 @@
-export const PAGES = ["home", "services", "works", "process", "packages", "contact"];
+export const PAGES = ["home", "services", "works", "process", "team", "packages", "contact"];
 export const NAV_LINKS = [
   {
     label: "Services",
@@ -46,6 +46,13 @@ export const MENU_ITEMS = [
     blurb: "Four simple steps, start to finish.",
   },
   {
+    label: "Team",
+    to: "team",
+    count: "03",
+    photo: "05c",
+    blurb: "The three heads and the teams behind them.",
+  },
+  {
     label: "Packages",
     to: "packages",
     count: "03",
@@ -61,6 +68,7 @@ export const FOOTER_LINKS = [
   { label: "Services", to: "services" },
   { label: "Works", to: "works" },
   { label: "Processes", to: "process" },
+  { label: "Team", to: "team" },
   { label: "Packages", to: "packages" },
   { label: "Contact", to: "contact" },
 ];

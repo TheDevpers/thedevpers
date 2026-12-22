@@ -10,6 +10,7 @@ import { HomePage } from "./pages/HomePage.jsx";
 import { PackagesPage } from "./pages/PackagesPage.jsx";
 import { PortfolioPage } from "./pages/PortfolioPage.jsx";
 import { ProcessPage } from "./pages/ProcessPage.jsx";
+import { TeamPage } from "./pages/TeamPage.jsx";
 import { ServicesPage } from "./pages/ServicesPage.jsx";
 /**
  * Root component: hash-based page switching with the curtain transition, menu, footer.
@@ -100,6 +101,7 @@ export function App() {
             works: <PortfolioPage go={g} contactWith={c} />,
             process: <ProcessPage go={g} />,
             packages: <PackagesPage go={g} contactWith={c} />,
+            team: <TeamPage />,
             contact: <ContactSheet go={g} full={true} prefill={u} />,
           }[e]
         }
