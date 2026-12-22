@@ -99,9 +99,6 @@ export function MenuNav({ page, go, hidden = false }) {
                     <span className="tdp-mn-word">
                       {item.label}
                     </span>
-                    {item.count && (
-                      <span className={`${FONT_MONO} mt-1 text-[11px] text-[#FFB27A]`}>({item.count})</span>
-                    )}
                   </button>
                 </li>
               );
