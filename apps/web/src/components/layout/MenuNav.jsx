@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useState } from "react";
-import { InstagramIcon, XIcon } from "lucide-react";
+import { ArrowRightIcon, ChevronDownIcon, InstagramIcon, XIcon } from "lucide-react";
 import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { MENU_ITEMS } from "../../data/navigation.js";
 import { pageHref } from "../../lib/router.js";
+import { photo } from "../../sections/services/servicePhotos.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 
@@ -13,7 +14,38 @@ import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
  */
 export function MenuNav({ page, go, hidden = false }) {
   const [open, setOpen] = useState(false);
+  const [more, setMore] = useState(null); // the page whose dropdown is open
   useEffect(() => setOpen(false), [page]);
+  useEffect(() => {
+    if (!open) {
+      setMore(null);
+    }
+  }, [open]);
+  // on small screens the dropdown may open below the fold: bring it into view
+  useEffect(() => {
+    if (!more) {
+      return;
+    }
+    const el = document.getElementById("tdp-mn-more");
+    const box = el?.closest(".tdp-mn");
+    if (!el || !box) {
+      return;
+    }
+    const reveal = () => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > window.innerHeight) {
+        box.scrollTo({ top: box.scrollTop + Math.min(r.top - 70, r.bottom - window.innerHeight + 12), behavior: "smooth" });
+      }
+    };
+    // once the strip has finished opening (with a timer as a fallback)
+    const onEnd = (ev) => ev.target === el && reveal();
+    el.addEventListener("transitionend", onEnd);
+    const id = setTimeout(reveal, 900);
+    return () => {
+      clearTimeout(id);
+      el.removeEventListener("transitionend", onEnd);
+    };
+  }, [more]);
   useEffect(() => {
     const html = document.documentElement;
     html.classList.toggle("tdp-menu-open", open);
@@ -66,7 +98,7 @@ export function MenuNav({ page, go, hidden = false }) {
         className={`tdp-mn fixed inset-x-0 top-0 z-[90] flex max-h-[100svh] flex-col overflow-y-auto bg-[#0c0c0e] text-white ${open ? "on" : ""}`}
       >
         {/* top row: room for the TD logo on the left, close on the right */}
-        <div className="flex items-center justify-between gap-4 py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#0c0c0e] py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
           <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.26em] text-white/45`}>Menu</span>
           <button
             type="button"
@@ -88,7 +120,7 @@ export function MenuNav({ page, go, hidden = false }) {
             {MENU_ITEMS.map((item, i) => {
               const here = page === item.to;
               return (
-                <li key={item.to} className="tdp-mn-item" style={{ "--i": i }}>
+                <li key={item.to} className="tdp-mn-item flex items-start gap-2" style={{ "--i": i }}>
                   <a
                     href={pageHref(item.to)}
                     tabIndex={t}
@@ -104,11 +136,60 @@ export function MenuNav({ page, go, hidden = false }) {
                       {item.label}
                     </span>
                   </a>
+                  {item.more && (
+                    <button
+                      type="button"
+                      tabIndex={t}
+                      onClick={() => setMore((m) => (m === item.to ? null : item.to))}
+                      aria-expanded={more === item.to}
+                      aria-controls="tdp-mn-more"
+                      aria-label={`More about ${item.label}`}
+                      className={`tdp-mn-drop ${more === item.to ? "on" : ""}`}
+                    >
+                      <ChevronDownIcon strokeWidth={2.5} />
+                    </button>
+                  )}
                 </li>
               );
             })}
           </ul>
         </nav>
+
+        {/* dropdown: a second strip with two photos and what the page is about */}
+        <div id="tdp-mn-more" className={`tdp-mn-more ${more ? "on" : ""}`} aria-hidden={!more}>
+          <div className="tdp-mn-more-in">
+            {MENU_ITEMS.filter((m) => m.more).map((m) => (
+              <div key={m.to} className={`tdp-mn-panel ${more === m.to ? "on" : ""}`} aria-hidden={more !== m.to}>
+                <img src={photo(m.more.photos[0])} alt="" className="tdp-mn-ph l" loading="lazy" draggable={false} />
+                <div className="tdp-mn-copy">
+                  <p className="tdp-mn-eyebrow">{m.label}</p>
+                  <p className="tdp-mn-title">{m.more.title}</p>
+                  <p className="tdp-mn-text">{m.more.text}</p>
+                  <ul className="tdp-mn-points">
+                    {m.more.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href={pageHref(m.to)}
+                    tabIndex={more === m.to ? 0 : -1}
+                    onClick={(ev) => {
+                      ev.preventDefault();
+                      pick(m.to);
+                    }}
+                    className="tdp-mn-go"
+                  >
+                    Go to {m.label}
+                    <span>
+                      <ArrowRightIcon strokeWidth={2.5} />
+                    </span>
+                  </a>
+                </div>
+                <img src={photo(m.more.photos[1])} alt="" className="tdp-mn-ph r" loading="lazy" draggable={false} />
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* contacts */}
         <div className="tdp-mn-foot flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 px-4 py-3.5 text-[13.5px] sm:px-6 sm:py-4">

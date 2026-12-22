@@ -166,3 +166,198 @@ html.tdp-menu-open .tdp-homelogo {
     transition: none !important;
   }
 }
+
+/* ---------- dropdown arrow next to each page name ---------- */
+.tdp-mn-drop {
+  flex: none;
+  margin-top: 0.35em;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.8);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+.tdp-mn-drop svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-mn-drop:hover {
+  border-color: #ff7a1a;
+  color: #ffb27a;
+}
+.tdp-mn-drop.on {
+  background: #ff7a1a;
+  border-color: #ff7a1a;
+  color: #fff;
+}
+.tdp-mn-drop.on svg {
+  transform: rotate(180deg);
+}
+.tdp-mn-drop:focus-visible {
+  outline: 2px solid #ff7a1a;
+  outline-offset: 3px;
+}
+
+/* ---------- the dropdown strip ---------- */
+.tdp-mn-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.tdp-mn-more.on {
+  grid-template-rows: 1fr;
+}
+.tdp-mn-more-in {
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+}
+.tdp-mn-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+  align-items: stretch;
+  padding: 22px clamp(16px, 2vw, 24px) 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #121215;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+.tdp-mn-panel.on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s ease 0.1s,
+    visibility 0s;
+}
+.tdp-mn-ph {
+  width: 100%;
+  height: clamp(170px, 26svh, 270px);
+  object-fit: cover;
+  border-radius: 16px;
+  transform: scale(0.94);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-mn-panel.on .tdp-mn-ph {
+  transform: none;
+}
+.tdp-mn-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+}
+.tdp-mn-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ff7a1a;
+}
+.tdp-mn-title {
+  margin-top: 8px;
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.tdp-mn-text {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.68);
+}
+.tdp-mn-points {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tdp-mn-points li {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.tdp-mn-go {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 999px;
+  background: #fff;
+  color: #121214;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+.tdp-mn-go span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ff7a1a;
+  color: #fff;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tdp-mn-go span svg {
+  width: 16px;
+  height: 16px;
+}
+.tdp-mn-go:hover {
+  background: #ffe3cf;
+}
+.tdp-mn-go:hover span {
+  transform: translateX(4px);
+}
+.tdp-mn-go:focus-visible {
+  outline: 2px solid #ff7a1a;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .tdp-mn-drop {
+    width: 32px;
+    height: 32px;
+    margin-top: 0.2em;
+  }
+  .tdp-mn-drop svg {
+    width: 16px;
+    height: 16px;
+  }
+  /* phones: the two photos side by side on top, the words below */
+  .tdp-mn-panel {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .tdp-mn-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .tdp-mn-ph {
+    height: 120px;
+    border-radius: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-mn-more,
+  .tdp-mn-panel,
+  .tdp-mn-ph {
+    transition: none !important;
+  }
+}

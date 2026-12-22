@@ -109,7 +109,7 @@ export function App() {
       <BrandCursor />
       <main data-stack="" className="relative z-[1]" key={e}>
         {/* pages whose design has no visible main heading still get one for search engines and screen readers */}
-        {(e === "team" || e === "contact") && <h1 className="sr-only">{SEO[e].heading}</h1>}
+        {(e === "about" || e === "contact") && <h1 className="sr-only">{SEO[e].heading}</h1>}
         {
           {
             home: <HomePage go={g} contactWith={c} playIntro={!a} onIntroDone={r} />,
@@ -117,7 +117,7 @@ export function App() {
             works: <PortfolioPage go={g} contactWith={c} />,
             process: <ProcessPage go={g} />,
             packages: <PackagesPage go={g} contactWith={c} />,
-            team: <TeamPage />,
+            about: <TeamPage />,
             contact: <ContactSheet go={g} full={true} prefill={u} />,
           }[e]
         }

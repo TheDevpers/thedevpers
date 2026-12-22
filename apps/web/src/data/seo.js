@@ -33,11 +33,11 @@ export const SEO = {
       "From the first call to launch and support: how The Devpers plans, designs, builds, tests and looks after your website or app.",
     heading: "How we design and build your website",
   },
-  team: {
-    title: "Our Team — The People Behind The Devpers",
+  about: {
+    title: "About Us — The Team Behind The Devpers",
     description:
       "Meet the heads of The Devpers — CEO Saugat Rasaily, CMO Bishal Poudel Khatri and CTO Kridish Basnet — and the specialist teams they lead.",
-    heading: "Our team",
+    heading: "About us: our team"
   },
   packages: {
     title: "Packages & Pricing — Website, Marketing & Security Plans in Nepal | The Devpers",
