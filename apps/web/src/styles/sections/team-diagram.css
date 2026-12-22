@@ -102,6 +102,8 @@
 }
 .tdp-tl-node img {
   border-radius: 50%;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.5s ease;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -109,6 +111,11 @@
 .tdp-tl-node:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 6px;
+}
+
+.tdp-tl-node.lit img,
+.tdp-tl-node.here img {
+  filter: none;
 }
 
 /* name + role above each node */

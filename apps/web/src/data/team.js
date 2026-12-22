@@ -6,6 +6,10 @@
  * e.g. import saugat from "../assets/images/team/saugat.jpg"; then photo: saugat.
  * Until then the initials are shown. Give each head a personal e-mail here if they have one.
  */
+import saugat from "../assets/images/team/saugat.webp";
+import bishal from "../assets/images/team/bishal.webp";
+import kridish from "../assets/images/team/kridish.webp";
+
 export const HEADS = [
   {
     id: "ceo",
@@ -16,7 +20,7 @@ export const HEADS = [
     line: "Leads The Devpers and looks after every client relationship.",
     email: "thedevpersofficial@gmail.com",
     phone: "9818070497",
-    photo: null,
+    photo: saugat,
     accent: "#FF6B35",
     teams: ["Client success", "Projects & delivery", "Partnerships"],
   },
@@ -29,7 +33,7 @@ export const HEADS = [
     line: "Leads branding, content and everything that brings customers in.",
     email: "thedevpersofficial@gmail.com",
     phone: "9741669109",
-    photo: null,
+    photo: bishal,
     accent: "#E8A317",
     teams: ["Social media", "SEO & ads", "Content & video", "Branding & design"],
   },
@@ -42,7 +46,7 @@ export const HEADS = [
     line: "Leads the build: websites, apps, security and the cloud behind them.",
     email: "thedevpersofficial@gmail.com",
     phone: "9768583690",
-    photo: null,
+    photo: kridish,
     accent: "#14B8A6",
     teams: ["Web development", "Apps & software", "Cyber security", "Cloud & hosting"],
   },
