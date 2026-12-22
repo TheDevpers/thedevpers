@@ -76,7 +76,8 @@ function layout(W, H) {
   const LABEL = phone ? 64 : 84;
   const DROP = phone ? 34 : 48;
   const block = LABEL + 2 * R + DROP + 4 * CH + 3 * GAP;
-  const BAR = phone ? 70 : 80;
+  // room at the top: the logo + menu, and on smaller screens the About page's bar of titles too
+  const BAR = window.innerWidth < 1024 ? 132 : phone ? 70 : 80;
   const lineY = Math.round(BAR + Math.max(0, (H - BAR - block) / 2) + LABEL + R);
   const cx = Math.round(W / 2);
   const top = lineY + R + DROP;
@@ -109,6 +110,8 @@ function layout(W, H) {
 export function TeamDiagram() {
   const sec = useRef(null);
   const [L, setL] = useState(() => layout(window.innerWidth, window.innerHeight));
+  // the diagram sizes itself to its own column (the About page has a list of titles beside it)
+  const width = () => sec.current?.clientWidth || window.innerWidth;
   const [p, setP] = useState(0);
 
   useEffect(() => {
@@ -126,16 +129,19 @@ export function TeamDiagram() {
       raf ||= requestAnimationFrame(frame);
     };
     const size = () => {
-      setL(layout(window.innerWidth, window.innerHeight));
+      setL(layout(width(), window.innerHeight));
       on();
     };
-    frame();
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(sec.current);
     window.addEventListener("scroll", on, { passive: true });
     window.addEventListener("resize", size);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", on);
       window.removeEventListener("resize", size);
+      ro.disconnect();
     };
   }, []);
 
@@ -154,7 +160,7 @@ export function TeamDiagram() {
   };
 
   return (
-    <section ref={sec} data-light="" className="tdp-tl relative" style={{ height: "620vh" }} aria-label="Our team">
+    <section ref={sec} className="tdp-tl relative" style={{ height: "620vh" }} aria-label="Our team">
       <div
         className="tdp-tl-stage sticky top-0 h-[100svh] overflow-hidden"
         style={{ "--accent": accent, backgroundPositionX: `${-cam * L.S * 0.25}px` }}

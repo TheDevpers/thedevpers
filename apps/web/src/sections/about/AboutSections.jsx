@@ -1,13 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
+  PlusIcon,
   Code2,
   Megaphone,
   Palette,
   ShieldCheck,
 } from "lucide-react";
 import { VALUES } from "../../data/home.js";
+import { FAQ } from "../../data/faq.js";
 import { TESTIMONIALS } from "../../data/testimonials.js";
 import { pageHref } from "../../lib/router.js";
 
@@ -52,7 +54,7 @@ function PageLink({ to, go, className, children }) {
 export function AboutIntro() {
   const ref = useReveal();
   return (
-    <section ref={ref} data-light="" className="tdp-ab tdp-ab-intro" aria-labelledby="tdp-ab-h1">
+    <section ref={ref} className="tdp-ab tdp-ab-intro" aria-labelledby="tdp-ab-h1">
       <div className="tdp-ab-wrap">
         <p className="tdp-ab-eyebrow" data-rv="">
           About us · Who we are
@@ -109,7 +111,7 @@ const PILLARS = [
 export function AboutWhatWeDo({ go }) {
   const ref = useReveal();
   return (
-    <section ref={ref} data-light="" className="tdp-ab tdp-ab-do" aria-labelledby="tdp-ab-do">
+    <section ref={ref} className="tdp-ab tdp-ab-do" aria-labelledby="tdp-ab-do">
       <div className="tdp-ab-wrap">
         <div className="tdp-ab-head">
           <p className="tdp-ab-eyebrow" data-rv="">
@@ -206,7 +208,7 @@ export function AboutStories({ go }) {
   const ref = useReveal();
   const stories = STORY_PICK.map((n) => TESTIMONIALS.find((t) => t.name === n)).filter(Boolean);
   return (
-    <section ref={ref} data-light="" className="tdp-ab tdp-ab-stories" aria-labelledby="tdp-ab-stories">
+    <section ref={ref} className="tdp-ab tdp-ab-stories" aria-labelledby="tdp-ab-stories">
       <div className="tdp-ab-wrap">
         <div className="tdp-ab-head">
           <p className="tdp-ab-eyebrow" data-rv="">
@@ -234,6 +236,55 @@ export function AboutStories({ go }) {
             </PageLink>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Q&A: what clients usually ask, one open at a time. */
+export function AboutFAQ({ go }) {
+  const ref = useReveal();
+  const [open, setOpen] = useState(0);
+  return (
+    <section ref={ref} className="tdp-ab tdp-ab-faq" aria-labelledby="tdp-ab-faq">
+      <div className="tdp-ab-wrap">
+        <div className="tdp-ab-head">
+          <p className="tdp-ab-eyebrow" data-rv="">
+            Q&amp;A
+          </p>
+          <h2 id="tdp-ab-faq" className="tdp-ab-h2" data-rv="">
+            Questions clients ask us <span>before they start.</span>
+          </h2>
+        </div>
+        <ul className="tdp-ab-faqlist">
+          {FAQ.map((f, i) => {
+            const on = open === i;
+            return (
+              <li key={f.q} className={on ? "on" : ""} data-rv="" style={{ "--d": `${Math.min(i, 5) * 0.06}s` }}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={on}
+                    aria-controls={`tdp-faq-${i}`}
+                    id={`tdp-faqq-${i}`}
+                    onClick={() => setOpen(on ? -1 : i)}
+                  >
+                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="q">{f.q}</span>
+                    <span className="i" aria-hidden="true">
+                      <PlusIcon strokeWidth={2.5} />
+                    </span>
+                  </button>
+                </h3>
+                <div id={`tdp-faq-${i}`} role="region" aria-labelledby={`tdp-faqq-${i}`} className="tdp-ab-ans">
+                  <div>
+                    <p>{f.a}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
         <div className="tdp-ab-cta" data-rv="">
           <p>
             Have a story to tell? <span>Let's build your brand.</span>

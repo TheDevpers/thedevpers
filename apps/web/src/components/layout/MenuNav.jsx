@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ChevronDownIcon, InstagramIcon, XIcon } from "lucide-react";
 import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { MENU_ITEMS } from "../../data/navigation.js";
@@ -15,6 +15,17 @@ import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 export function MenuNav({ page, go, hidden = false }) {
   const [open, setOpen] = useState(false);
   const [more, setMore] = useState(null); // the page whose dropdown is open
+  // mouse/trackpad: resting on a page name opens its dropdown (a short wait avoids flicker)
+  const hoverT = useRef(0);
+  const canHover = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const hoverTo = (to) => {
+    if (!canHover) {
+      return;
+    }
+    clearTimeout(hoverT.current);
+    hoverT.current = setTimeout(() => setMore(to), 160);
+  };
+  useEffect(() => () => clearTimeout(hoverT.current), []);
   useEffect(() => setOpen(false), [page]);
   useEffect(() => {
     if (!open) {
@@ -120,7 +131,13 @@ export function MenuNav({ page, go, hidden = false }) {
             {MENU_ITEMS.map((item, i) => {
               const here = page === item.to;
               return (
-                <li key={item.to} className="tdp-mn-item flex items-start gap-2" style={{ "--i": i }}>
+                <li
+                  key={item.to}
+                  className="tdp-mn-item flex items-start gap-2"
+                  style={{ "--i": i }}
+                  onMouseEnter={() => hoverTo(item.more ? item.to : null)}
+                  onMouseLeave={() => clearTimeout(hoverT.current)}
+                >
                   <a
                     href={pageHref(item.to)}
                     tabIndex={t}

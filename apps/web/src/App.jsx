@@ -117,7 +117,7 @@ export function App() {
             works: <PortfolioPage go={g} contactWith={c} />,
             process: <ProcessPage go={g} />,
             packages: <PackagesPage go={g} contactWith={c} />,
-            about: <TeamPage go={g} />,
+            about: <TeamPage go={g} contactWith={c} />,
             contact: <ContactSheet go={g} full={true} prefill={u} />,
           }[e]
         }

@@ -24,7 +24,7 @@ export const SEO = {
   works: {
     title: "Our Work — Websites, UI/UX, Logos & Branding Projects | The Devpers",
     description:
-      "See websites, UI/UX designs, logos and branding we have made for businesses in Nepal, and hear from our clients.",
+      "See websites, UI/UX designs, logos and branding we have made for businesses in Nepal.",
     heading: "Our work: websites, UI/UX, logos & branding",
   },
   process: {
@@ -36,7 +36,7 @@ export const SEO = {
   about: {
     title: "About Us — The Team Behind The Devpers",
     description:
-      "Who we are: The Devpers is a web and digital agency in Nepal. Meet our team, see what we do — websites, apps, branding, marketing and cyber security — and how we build brands.",
+      "Who we are: The Devpers is a web and digital agency in Nepal. Meet our team, read our clients' stories and testimonials, and get answers to common questions about websites, SEO and branding.",
     heading: "We are The Devpers. One team for everything tech."
   },
   packages: {

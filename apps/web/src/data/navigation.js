@@ -34,7 +34,7 @@ export const MENU_ITEMS = [
     more: {
       title: "One team for everything tech",
       text: "Three heads lead specialist teams for websites, apps, marketing and security, all working together for your business.",
-      points: ["CEO, CMO & CTO", "11 specialist teams", "Based in Nepal"],
+      points: ["The team", "Our stories", "Client testimonials", "Q&A"],
       photos: ["x5-team", "05c"],
     },
   },
@@ -52,10 +52,10 @@ export const MENU_ITEMS = [
   {
     label: "Works",
     to: "works",
-    blurb: "Our projects and what our clients say.",
+    blurb: "Our projects: websites, UI/UX, logos and branding.",
     more: {
       title: "Work we are proud of",
-      text: "Websites, UI/UX designs, logos and branding for businesses in Nepal, and what our clients say about it.",
+      text: "Websites, UI/UX designs, logos and branding we have made for businesses in Nepal.",
       points: ["Websites", "UI/UX", "Logos", "Branding"],
       photos: ["03-online-stores", "05-ui-ux-design"],
     },

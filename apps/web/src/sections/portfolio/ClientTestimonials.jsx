@@ -63,12 +63,16 @@ function Box({ t, i, onOpen }) {
 }
 
 /** Works page: "Client testimonials", one box per client; a click opens the pop-up. */
-export function ClientTestimonials({ onOpen }) {
+export function ClientTestimonials({
+  onOpen,
+  eyebrow = "Works",
+  className = "relative z-[2] bg-[#040506] pb-28 pt-24 text-white sm:pt-32",
+}) {
   return (
-    <section className="relative z-[2] bg-[#040506] pb-28 pt-24 text-white sm:pt-32">
+    <section className={className}>
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <span className={`${FONT_MONO} text-[11px] font-medium uppercase tracking-[0.24em] text-[#A1A1AA]`}>
-          Works
+          {eyebrow}
         </span>
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="text-balance text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">

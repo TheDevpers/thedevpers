@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { PAGES } from "./src/data/navigation.js";
 import { SEO, SITE_NAME, SITE_URL, pageUrl } from "./src/data/seo.js";
 import { EMAIL, INSTAGRAM, PHONE } from "./src/data/contact.js";
+import { FAQ } from "./src/data/faq.js";
 
 /** What we offer, for Google's business details. */
 const SERVICES = [
@@ -56,6 +57,16 @@ function schema() {
   return `<script type="application/ld+json">${JSON.stringify(org).replace(/</g, "\\u003c")}</script>`;
 }
 
+/** The About page's Q&A, for Google. */
+function faqSchema() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
+
 /** Links to every page, for crawlers that don't run the app (and anyone without JavaScript). */
 function fallback(page) {
   const links = PAGES.map((p) => `<li><a href="${pageUrl(p)}">${esc(SEO[p].heading)}</a></li>`).join("");
@@ -82,6 +93,7 @@ function head(page, { index = true } = {}) {
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
     `<meta name="twitter:image" content="${SITE_URL}og-image.png" />`,
     page === "home" ? schema() : "",
+    page === "about" ? faqSchema() : "",
   ].join("\n    ");
 }
 

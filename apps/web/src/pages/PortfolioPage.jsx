@@ -1,25 +1,21 @@
-import { Fragment, useState } from "react";
-import { ClientTestimonials } from "../sections/portfolio/ClientTestimonials.jsx";
+import { Fragment } from "react";
 import { PortfolioRing } from "../sections/portfolio/PortfolioRing.jsx";
-import { TestimonialModal } from "../sections/portfolio/TestimonialModal.jsx";
 import { WorksGallery } from "../sections/portfolio/WorksGallery.jsx";
+import { OPEN_TESTIMONIAL_KEY } from "./TeamPage.jsx";
 
-/** Works: the 3D client ring, the project gallery (filter by kind), then client testimonials; any client opens the same pop-up. */
-export function PortfolioPage({ go, contactWith }) {
-  const [open, setOpen] = useState(null);
+/**
+ * Works: the 3D client ring, then the project gallery (filter by kind of work).
+ * Client testimonials live on the About page: a click on a client in the ring opens theirs there.
+ */
+export function PortfolioPage({ go }) {
+  const openTestimonial = (i) => {
+    sessionStorage.setItem(OPEN_TESTIMONIAL_KEY, String(i));
+    go("about");
+  };
   return (
     <Fragment>
-      <PortfolioRing go={go} onOpen={setOpen} />
+      <PortfolioRing go={go} onOpen={openTestimonial} />
       <WorksGallery />
-      <ClientTestimonials onOpen={setOpen} />
-      {open !== null && (
-        <TestimonialModal
-          index={open}
-          onClose={() => setOpen(null)}
-          onPick={setOpen}
-          contactWith={contactWith}
-        />
-      )}
     </Fragment>
   );
 }
