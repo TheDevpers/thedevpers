@@ -36,8 +36,8 @@ export const SEO = {
   about: {
     title: "About Us — The Team Behind The Devpers",
     description:
-      "Meet the heads of The Devpers — CEO Saugat Rasaily, CMO Bishal Poudel Khatri and CTO Kridish Basnet — and the specialist teams they lead.",
-    heading: "About us: our team"
+      "Who we are: The Devpers is a web and digital agency in Nepal. Meet our team, see what we do — websites, apps, branding, marketing and cyber security — and how we build brands.",
+    heading: "We are The Devpers. One team for everything tech."
   },
   packages: {
     title: "Packages & Pricing — Website, Marketing & Security Plans in Nepal | The Devpers",
