@@ -554,10 +554,10 @@
 .tdp-ab-faqlist button:hover .q {
   color: #ff7a45;
 }
-.tdp-ab-faqlist li.on .n {
+.tdp-ab-faqlist li[data-open="true"] .n {
   color: #ff7a45;
 }
-.tdp-ab-faqlist li.on .i {
+.tdp-ab-faqlist li[data-open="true"] .i {
   background: #ff6b35;
   border-color: #ff6b35;
   transform: rotate(45deg);
@@ -576,7 +576,7 @@
   overflow: hidden;
   min-height: 0;
 }
-.tdp-ab-faqlist li.on .tdp-ab-ans {
+.tdp-ab-faqlist li[data-open="true"] .tdp-ab-ans {
   grid-template-rows: 1fr;
 }
 .tdp-ab-ans p {

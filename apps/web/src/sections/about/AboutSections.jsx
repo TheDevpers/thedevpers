@@ -260,7 +260,8 @@ export function AboutFAQ({ go }) {
           {FAQ.map((f, i) => {
             const on = open === i;
             return (
-              <li key={f.q} className={on ? "on" : ""} data-rv="" style={{ "--d": `${Math.min(i, 5) * 0.06}s` }}>
+              // open/closed is an attribute, not a class: the class list also holds the scroll fade-in ("in")
+              <li key={f.q} data-open={on ? "true" : "false"} data-rv="" style={{ "--d": `${Math.min(i, 5) * 0.06}s` }}>
                 <h3>
                   <button
                     type="button"
