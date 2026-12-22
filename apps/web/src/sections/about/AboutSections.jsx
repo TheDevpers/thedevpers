@@ -241,10 +241,10 @@ export function AboutStories({ go }) {
   );
 }
 
-/** Q&A: what clients usually ask, one open at a time. */
+/** Q&A: what clients usually ask; an answer opens only when its question is clicked (one at a time). */
 export function AboutFAQ({ go }) {
   const ref = useReveal();
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1); // all closed until a question is clicked
   return (
     <section ref={ref} className="tdp-ab tdp-ab-faq" aria-labelledby="tdp-ab-faq">
       <div className="tdp-ab-wrap">
