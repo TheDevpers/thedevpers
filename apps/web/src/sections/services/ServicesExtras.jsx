@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { ArrowRightIcon } from "lucide-react";
-import { RECENT_WORKS } from "../../data/projects.js";
+import { CLIENTS, RECENT_WORKS } from "../../data/projects.js";
 import { useInView } from "../../hooks/useInView.js";
 import { FONT_MONO } from "../../lib/theme.js";
 
@@ -62,7 +62,7 @@ function Reveal({ children, delay = 0, className = "" }) {
  * and "Why businesses choose us".
  */
 export function ServicesExtras({ go, contactWith }) {
-  const names = RECENT_WORKS.map((w) => w[0]);
+  const names = CLIENTS;
   const works = RECENT_WORKS.slice(0, 4);
   return (
     <section data-light="" className="relative bg-[#f2f5f6] pb-24 text-[#121214]">

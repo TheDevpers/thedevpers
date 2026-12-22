@@ -22,7 +22,16 @@
 }
 @media (min-width: 1024px) {
   .tdp-rwg {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+/* tablets and phones (2 columns): the 5th project spans the full width */
+@media (max-width: 1023px) {
+  .tdp-rwg > .tdp-rwc:nth-child(5):last-child {
+    grid-column: 1 / -1;
+  }
+  .tdp-rwg > .tdp-rwc:nth-child(5):last-child .tdp-rwi {
+    aspect-ratio: 16 / 8 !important;
   }
 }
 .tdp-rwc {
