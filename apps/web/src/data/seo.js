@@ -1,0 +1,57 @@
+/**
+ * Search engine details for every page: the title and description Google shows, and the
+ * site's public address. Used by the app (while browsing) and by the build (vite.config.js),
+ * which writes a real page for each address with these tags already in it.
+ *
+ * If the site moves to its own domain (e.g. https://thedevpers.com/), change SITE_URL only.
+ */
+export const SITE_URL = "https://thedevpers.github.io/thedevpers/";
+export const SITE_NAME = "The Devpers";
+
+export const SEO = {
+  home: {
+    title: "The Devpers — Website Development, Branding & Cyber Security in Nepal",
+    description:
+      "The Devpers is a web and digital agency in Nepal: website and app development, UI/UX design, branding, digital marketing and cyber security for growing businesses.",
+    heading: "Website development, branding & cyber security in Nepal",
+  },
+  services: {
+    title: "Services — Website & App Development, Digital Marketing, Cyber Security | The Devpers",
+    description:
+      "Business websites, web apps, online stores, mobile apps, UI/UX design, cloud hosting, digital marketing and cyber security — everything tech for your business, from one team in Nepal.",
+    heading: "Our services: websites, apps, marketing & cyber security",
+  },
+  works: {
+    title: "Our Work — Websites, UI/UX, Logos & Branding Projects | The Devpers",
+    description:
+      "See websites, UI/UX designs, logos and branding we have made for businesses in Nepal, and hear from our clients.",
+    heading: "Our work: websites, UI/UX, logos & branding",
+  },
+  process: {
+    title: "How We Work — Our Website Design & Development Process | The Devpers",
+    description:
+      "From the first call to launch and support: how The Devpers plans, designs, builds, tests and looks after your website or app.",
+    heading: "How we design and build your website",
+  },
+  team: {
+    title: "Our Team — The People Behind The Devpers",
+    description:
+      "Meet the heads of The Devpers — CEO Saugat Rasaily, CMO Bishal Poudel Khatri and CTO Kridish Basnet — and the specialist teams they lead.",
+    heading: "Our team",
+  },
+  packages: {
+    title: "Packages & Pricing — Website, Marketing & Security Plans in Nepal | The Devpers",
+    description:
+      "Clear prices for websites, apps, digital marketing and cyber security in Nepal. Build your own package and see the cost straight away.",
+    heading: "Packages and pricing",
+  },
+  contact: {
+    title: "Contact The Devpers — Get a Free Quote for Your Website",
+    description:
+      "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or email thedevpersofficial@gmail.com.",
+    heading: "Contact us",
+  },
+};
+
+/** The public address of a page (home is the site root). */
+export const pageUrl = (page) => SITE_URL + (page === "home" ? "" : `${page}/`);

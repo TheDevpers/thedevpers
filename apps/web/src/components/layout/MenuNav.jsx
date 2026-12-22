@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from "react";
 import { InstagramIcon, XIcon } from "lucide-react";
 import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { MENU_ITEMS } from "../../data/navigation.js";
+import { pageHref } from "../../lib/router.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 
@@ -88,10 +89,13 @@ export function MenuNav({ page, go, hidden = false }) {
               const here = page === item.to;
               return (
                 <li key={item.to} className="tdp-mn-item" style={{ "--i": i }}>
-                  <button
-                    type="button"
+                  <a
+                    href={pageHref(item.to)}
                     tabIndex={t}
-                    onClick={() => pick(item.to)}
+                    onClick={(ev) => {
+                      ev.preventDefault();
+                      pick(item.to);
+                    }}
                     aria-current={here ? "page" : undefined}
                     title={item.blurb}
                     className={`tdp-mn-link group relative flex items-start gap-1 text-left outline-none ${here ? "here" : ""}`}
@@ -99,7 +103,7 @@ export function MenuNav({ page, go, hidden = false }) {
                     <span className="tdp-mn-word">
                       {item.label}
                     </span>
-                  </button>
+                  </a>
                 </li>
               );
             })}

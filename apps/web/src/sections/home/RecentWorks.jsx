@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { EMAIL, PHONE, PHONE_TEL } from "../../data/contact.js";
 import { ArrowRightIcon } from "lucide-react";
+import { pageHref } from "../../lib/router.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 /**
  * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others, orange
@@ -271,7 +272,7 @@ export function RecentWorks({ go }) {
                 <a
                   ref={(el) => (cards.current[i] = el)}
                   data-i={i}
-                  href={live || "#works"}
+                  href={live || pageHref("works")}
                   {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-label={
                     live

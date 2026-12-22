@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BrandMark } from "../brand/BrandMark.jsx";
+import { pageHref } from "../../lib/router.js";
 
 /**
  * Plain TD logo fixed in the top-left corner of every page; clicking it goes home.
@@ -36,7 +37,7 @@ export function HomeLogo({ go, hidden = false }) {
   const off = hidden || overFooter;
   return (
     <a
-      href="#home"
+      href={pageHref("home")}
       data-menu-ui=""
       aria-label="The Devpers — go to home page"
       aria-hidden={overFooter || undefined}

@@ -6,7 +6,8 @@ import { MenuNav } from "./components/layout/MenuNav.jsx";
 import { BrandCursor } from "./components/ui/BrandCursor.jsx";
 import { PageCurtain } from "./components/layout/PageCurtain.jsx";
 import { useStackedSections } from "./hooks/useStackedSections.js";
-import { getPageFromHash } from "./lib/router.js";
+import { getPage as getPageFromHash, pageHref } from "./lib/router.js";
+import { SEO, pageUrl } from "./data/seo.js";
 import { HomePage } from "./pages/HomePage.jsx";
 import { PackagesPage } from "./pages/PackagesPage.jsx";
 import { PortfolioPage } from "./pages/PortfolioPage.jsx";
@@ -14,7 +15,7 @@ import { ProcessPage } from "./pages/ProcessPage.jsx";
 import { TeamPage } from "./pages/TeamPage.jsx";
 import { ServicesPage } from "./pages/ServicesPage.jsx";
 /**
- * Root component: hash-based page switching with the curtain transition, menu, footer.
+ * Root component: page switching (real addresses like /services/; #services from disk) with the curtain transition, menu, footer.
  * The home intro plays only on a fresh visit to the home page.
  */
 export function App() {
@@ -30,6 +31,17 @@ export function App() {
     }
   }, [e]);
   useStackedSections(e);
+  // each page's own title, description and canonical address (for search engines and tabs)
+  useEffect(() => {
+    const m = SEO[e] ?? SEO.home;
+    document.title = m.title;
+    const set = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
+    set('meta[name="description"]', "content", m.description);
+    set('link[rel="canonical"]', "href", pageUrl(e));
+    set('meta[property="og:title"]', "content", m.title);
+    set('meta[property="og:description"]', "content", m.description);
+    set('meta[property="og:url"]', "content", pageUrl(e));
+  }, [e]);
   const [l, s] = useState(null);
   const [u, i] = useState(null);
   const d = useRef(false);
@@ -57,7 +69,7 @@ export function App() {
       const h = () => {
         t(v);
         try {
-          window.history.pushState(null, "", `#${v}`);
+          window.history.pushState(null, "", pageHref(v));
         } catch {}
         window.scrollTo(0, 0);
       };
@@ -96,6 +108,8 @@ export function App() {
       <MenuNav page={e} go={g} hidden={!a} />
       <BrandCursor />
       <main data-stack="" className="relative z-[1]" key={e}>
+        {/* pages whose design has no visible main heading still get one for search engines and screen readers */}
+        {(e === "team" || e === "contact") && <h1 className="sr-only">{SEO[e].heading}</h1>}
         {
           {
             home: <HomePage go={g} contactWith={c} playIntro={!a} onIntroDone={r} />,

@@ -51,9 +51,9 @@ export function WorksGallery() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="tdp-wg-eyebrow">Our work</p>
         <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 id="tdp-wg-title" className="tdp-wg-title">
+          <h1 id="tdp-wg-title" className="tdp-wg-title">
             Websites, UI/UX, logos <span>&amp; branding.</span>
-          </h2>
+          </h1>
           <div className="tdp-wg-tabs" role="tablist" aria-label="Kind of work">
             {tabs.map((t) => {
               const n = t.id === "all" ? WORKS.length : WORKS.filter((w) => w.category === t.id).length;

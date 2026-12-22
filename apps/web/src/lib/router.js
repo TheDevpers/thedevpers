@@ -2,12 +2,52 @@ import { PAGES } from "../data/navigation.js";
 
 /** Old page addresses that now live under a new name (keeps shared links working). */
 const ALIASES = { portfolio: "works", stack: "packages" };
+const canon = (v) => {
+  const p = ALIASES[v] ?? v;
+  return PAGES.includes(p) ? p : null;
+};
 
-export function getPageFromHash() {
-  const raw = typeof window !== "undefined" ? window.location.hash.replace("#", "") : "";
-  const e = ALIASES[raw] ?? raw;
-  if (e !== raw && typeof window !== "undefined") {
-    window.history.replaceState(null, "", `#${e}`);
+/**
+ * Pages have real addresses (/services/, /works/ …) on the web. Opened straight from disk
+ * (the zip), the browser can't serve those, so there the pages use #services etc. instead.
+ */
+const usePaths = typeof window !== "undefined" && window.location.protocol !== "file:";
+
+/** Where the site starts, e.g. "/thedevpers/" — found from where our own script is served. */
+const ROOT = (() => {
+  if (typeof document === "undefined") {
+    return "/";
   }
-  return PAGES.includes(e) ? e : "home";
+  const s = document.querySelector('script[type="module"][src]');
+  const path = s ? new URL(s.getAttribute("src"), window.location.href).pathname : "/";
+  const k = path.lastIndexOf("/assets/");
+  return k >= 0 ? path.slice(0, k + 1) : "/";
+})();
+
+/** The link for a page: /thedevpers/services/ (or #services when opened from disk). */
+export function pageHref(page) {
+  if (!usePaths) {
+    return `#${page}`;
+  }
+  return page === "home" ? ROOT : `${ROOT}${page}/`;
 }
+
+/** Which page the address points at. Old #page links are moved to the real address. */
+export function getPage() {
+  if (typeof window === "undefined") {
+    return "home";
+  }
+  const fromHash = canon(window.location.hash.replace("#", ""));
+  if (!usePaths) {
+    return fromHash ?? "home";
+  }
+  if (fromHash) {
+    window.history.replaceState(null, "", pageHref(fromHash));
+    return fromHash;
+  }
+  const rest = window.location.pathname.startsWith(ROOT) ? window.location.pathname.slice(ROOT.length) : "";
+  return canon(rest.split("/")[0]) ?? "home";
+}
+
+/** Kept for older imports. */
+export const getPageFromHash = getPage;

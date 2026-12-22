@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { seoPages } from "./seo-pages.js";
 
 /**
  * Content-Security-Policy: what the browser is allowed to load or send.
@@ -44,7 +45,7 @@ const securityMeta = {
 // base "./" so the production build also works when opened from disk or a sub-folder.
 export default defineConfig({
   base: "./",
-  plugins: [react(), securityMeta],
+  plugins: [react(), securityMeta, seoPages],
   server: { port: 5173, open: false },
   build: { outDir: "dist", assetsInlineLimit: 0, sourcemap: false },
 });
