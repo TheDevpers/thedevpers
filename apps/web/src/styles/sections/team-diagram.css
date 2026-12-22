@@ -1,0 +1,416 @@
+/* Team page: a clean architecture-style diagram (root -> three heads -> specialist teams). */
+
+.tdp-td {
+  color: #101828;
+}
+.tdp-td-stage {
+  background-color: #f5f4f0;
+  background-image: radial-gradient(rgba(16, 24, 40, 0.13) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* heading */
+.tdp-td-head {
+  padding: clamp(84px, 11svh, 112px) 20px 0;
+  text-align: center;
+}
+.tdp-td-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ff6b35;
+}
+.tdp-td-title {
+  margin-top: 8px;
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.tdp-td-title span {
+  color: #ff6b35;
+}
+.tdp-td-steps {
+  margin-top: 16px;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(16, 24, 40, 0.1);
+}
+.tdp-td-steps button {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(16, 24, 40, 0.55);
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+.tdp-td-steps button i {
+  font-style: normal;
+  font-size: 11px;
+  opacity: 0.6;
+  margin-right: 2px;
+}
+.tdp-td-steps button.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* the board: everything the wires connect */
+.tdp-td-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 20px 44px;
+}
+.tdp-td-board {
+  position: relative;
+  width: min(1080px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tdp-td-wires {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.tdp-td-wire {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.tdp-td-wire.top {
+  stroke: rgba(16, 24, 40, 0.38);
+  stroke-width: 1.5;
+}
+.tdp-td-wire.lane {
+  stroke: var(--accent);
+  stroke-width: 2;
+  transition: stroke-dashoffset 0.35s ease;
+}
+.tdp-td-wire.lane.on {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--j) * 70ms);
+}
+.tdp-td-port {
+  fill: #f5f4f0;
+  stroke: rgba(16, 24, 40, 0.3);
+  stroke-width: 1.5;
+  transition:
+    fill 0.3s ease,
+    stroke 0.3s ease;
+}
+.tdp-td-port.on {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+/* root */
+.tdp-td-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #101828;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px -14px rgba(16, 24, 40, 0.6);
+}
+.tdp-td-rootdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff6b35;
+}
+
+/* the three head cards */
+.tdp-td-cards {
+  position: relative;
+  margin-top: clamp(30px, 5svh, 52px);
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2.2vw, 28px);
+}
+.tdp-td-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 18px 18px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1.5px solid rgba(16, 24, 40, 0.1);
+  box-shadow: 0 14px 34px -24px rgba(16, 24, 40, 0.45);
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.5s ease,
+    translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.tdp-td-card.on {
+  opacity: 1;
+  translate: 0 0;
+}
+.tdp-td-board.focused .tdp-td-card.on:not(.here) {
+  opacity: 0.48;
+}
+.tdp-td-card.here {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 18px 40px -22px rgba(16, 24, 40, 0.5);
+}
+.tdp-td-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.tdp-td-role {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.tdp-td-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--accent);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tdp-td-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tdp-td-name {
+  margin-top: 12px;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.tdp-td-jobtitle {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(16, 24, 40, 0.55);
+}
+.tdp-td-line {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(16, 24, 40, 0.72);
+  max-width: 30ch;
+}
+
+/* specialist teams: one group per head, stacked in the same spot */
+.tdp-td-lane {
+  margin-top: clamp(44px, 7svh, 72px);
+  width: 100%;
+  display: grid;
+}
+.tdp-td-group {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.tdp-td-group.on {
+  pointer-events: auto;
+}
+.tdp-td-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.tdp-td-node {
+  width: clamp(150px, 17vw, 200px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 10px 24px -18px rgba(16, 24, 40, 0.5);
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease;
+}
+.tdp-td-group.on .tdp-td-node {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.45s ease calc(0.35s + var(--j) * 80ms),
+    translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.35s + var(--j) * 80ms);
+}
+.tdp-td-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.tdp-td-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.tdp-td-caption {
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: rgba(16, 24, 40, 0.6);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.tdp-td-caption b {
+  color: var(--accent);
+  font-weight: 700;
+}
+.tdp-td-captionline {
+  display: none;
+}
+.tdp-td-group.on .tdp-td-caption {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.7s;
+}
+
+.tdp-td-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(16, 24, 40, 0.45);
+  transition: opacity 0.4s ease;
+}
+.tdp-td-hint.gone {
+  opacity: 0;
+}
+
+/* phones: compact cards, teams as a list with a spine */
+@media (max-width: 639px) {
+  .tdp-td-head {
+    padding-top: 78px;
+  }
+  .tdp-td-steps {
+    margin-top: 12px;
+  }
+  .tdp-td-steps button {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+  .tdp-td-wrap {
+    align-items: flex-start;
+    padding: 18px 12px 40px;
+  }
+  .tdp-td-cards {
+    margin-top: 26px;
+    gap: 8px;
+  }
+  .tdp-td-card {
+    padding: 26px 6px 12px;
+    border-radius: 16px;
+  }
+  .tdp-td-role {
+    top: 7px;
+    right: 50%;
+    translate: 50% 0;
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+  .tdp-td-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .tdp-td-name {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .tdp-td-jobtitle,
+  .tdp-td-line {
+    display: none;
+  }
+  .tdp-td-lane {
+    margin-top: 34px;
+  }
+  .tdp-td-nodes {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-left: 28px;
+  }
+  .tdp-td-node {
+    width: min(250px, 70vw);
+    padding: 9px 12px;
+    font-size: 13.5px;
+  }
+  .tdp-td-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .tdp-td-caption {
+    margin-top: 12px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+  .tdp-td-captionline {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdp-td-card,
+  .tdp-td-node,
+  .tdp-td-wire,
+  .tdp-td-caption {
+    transition: none !important;
+  }
+}

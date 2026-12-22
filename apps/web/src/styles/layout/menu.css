@@ -97,36 +97,23 @@ html.tdp-light3 .tdp-homelogo:hover {
   transition-delay: 0.75s;
 }
 
-/* the word: heavy letters with a photo showing through them */
+/* the word: big, heavy, plain letters */
 .tdp-mn-word {
   display: block;
-  font-family: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(2.6rem, 6.6vw, 6.8rem);
   line-height: 0.9;
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: transparent;
-  background-size: 115% auto;
-  background-position: 40% 50%;
-  /* brighter, richer photo so every letter reads clearly */
-  filter: brightness(1.18) saturate(1.2) contrast(1.05);
-  -webkit-background-clip: text;
-  background-clip: text;
-  /* a thin light edge keeps every letter easy to read */
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.7);
+  color: #fff;
   transition:
-    background-position 1.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-size 1.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-    -webkit-text-stroke-color 0.4s ease,
+    color 0.35s ease,
     opacity 0.4s ease;
 }
-/* hover: the photo inside drifts and zooms, the edge turns orange */
+/* hover: the word turns orange */
 .tdp-mn-link:hover .tdp-mn-word,
 .tdp-mn-link:focus-visible .tdp-mn-word {
-  background-size: 140% auto;
-  background-position: 65% 40%;
-  -webkit-text-stroke-color: #ff9a4d;
+  color: #ff7a1a;
 }
 /* the other names dim while one is hovered */
 .tdp-mn-row:has(.tdp-mn-link:hover) .tdp-mn-link:not(:hover) .tdp-mn-word {
@@ -134,7 +121,7 @@ html.tdp-light3 .tdp-homelogo:hover {
 }
 /* the page you're on: orange edge and an orange line under it */
 .tdp-mn-link.here .tdp-mn-word {
-  -webkit-text-stroke-color: #ff7a1a;
+  color: #ffb27a;
 }
 .tdp-mn-link::after {
   content: "";

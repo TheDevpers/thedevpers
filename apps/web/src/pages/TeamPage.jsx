@@ -1,6 +1,6 @@
-import { TeamTree } from "../sections/team/TeamTree.jsx";
+import { TeamDiagram } from "../sections/team/TeamDiagram.jsx";
 
-/** Team: the growing tree with the three heads and their teams. */
+/** Team page: the three heads and the specialist teams they lead. */
 export function TeamPage() {
-  return <TeamTree />;
+  return <TeamDiagram />;
 }

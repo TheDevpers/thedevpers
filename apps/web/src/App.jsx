@@ -3,6 +3,7 @@ import { ContactSheet } from "./components/contact/ContactSheet.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { HomeLogo } from "./components/layout/HomeLogo.jsx";
 import { MenuNav } from "./components/layout/MenuNav.jsx";
+import { BrandCursor } from "./components/ui/BrandCursor.jsx";
 import { PageCurtain } from "./components/layout/PageCurtain.jsx";
 import { useStackedSections } from "./hooks/useStackedSections.js";
 import { getPageFromHash } from "./lib/router.js";
@@ -93,6 +94,7 @@ export function App() {
       <div aria-hidden="true" className="tdp-topfade" />
       <HomeLogo go={g} hidden={!a} />
       <MenuNav page={e} go={g} hidden={!a} />
+      <BrandCursor />
       <main data-stack="" className="relative z-[1]" key={e}>
         {
           {

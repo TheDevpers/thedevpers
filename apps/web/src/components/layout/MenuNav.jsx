@@ -3,13 +3,11 @@ import { InstagramIcon, XIcon } from "lucide-react";
 import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { MENU_ITEMS } from "../../data/navigation.js";
 import { FONT_MONO } from "../../lib/theme.js";
-import { photo } from "../../sections/services/servicePhotos.js";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 
 /**
  * "Menu" button and the menu: a strip across the top of the screen that slides in from the
- * right. Each page name is set in big letters filled with a photo (the picture shows through
- * the letters). The page below is blurred and dimmed (click it to close). The TD logo stays
+ * right. Each page name is set in big, plain letters (orange on hover). The page below is blurred and dimmed (click it to close). The TD logo stays
  * in its corner above the strip, with room kept for it.
  */
 export function MenuNav({ page, go, hidden = false }) {
@@ -83,7 +81,7 @@ export function MenuNav({ page, go, hidden = false }) {
           </button>
         </div>
 
-        {/* pages: big letters filled with a photo */}
+        {/* pages: big plain letters */}
         <nav className="px-4 pb-6 sm:px-6 sm:pb-8">
           <ul className="tdp-mn-row flex flex-wrap items-end gap-x-[clamp(1.2rem,2.6vw,3rem)] gap-y-3">
             {MENU_ITEMS.map((item, i) => {
@@ -98,7 +96,7 @@ export function MenuNav({ page, go, hidden = false }) {
                     title={item.blurb}
                     className={`tdp-mn-link group relative flex items-start gap-1 text-left outline-none ${here ? "here" : ""}`}
                   >
-                    <span className="tdp-mn-word" style={{ backgroundImage: `url(${photo(item.photo)})` }}>
+                    <span className="tdp-mn-word">
                       {item.label}
                     </span>
                     {item.count && (

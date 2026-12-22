@@ -370,3 +370,70 @@
     transform: none;
   }
 }
+
+/* One typeface everywhere: the home page's Bricolage Grotesque (menu, logo and every page). */
+body,
+body *,
+body *::before,
+body *::after {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif !important;
+}
+body .italic,
+body em,
+body i {
+  font-style: normal !important;
+}
+
+/* The Devpers cursor (mouse/trackpad only): an orange dot with a "The Devpers" tag. */
+html.tdp-brandcursor,
+html.tdp-brandcursor * {
+  cursor: none !important;
+}
+.tdp-brandcur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.tdp-brandcur.on {
+  opacity: 1;
+}
+.tdp-brandcur-dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6b35;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.25s ease;
+}
+.tdp-brandcur.hot .tdp-brandcur-dot {
+  transform: scale(2.6);
+  background: rgba(255, 107, 53, 0.35);
+  box-shadow: 0 0 0 1px #ff6b35;
+}
+.tdp-brandcur.down .tdp-brandcur-dot {
+  transform: scale(0.7);
+}
+.tdp-brandcur-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  white-space: nowrap;
+  padding: 4px 10px 5px;
+  border-radius: 999px;
+  background: #ff6b35;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  box-shadow: 0 6px 16px -6px rgba(16, 24, 40, 0.45);
+}
