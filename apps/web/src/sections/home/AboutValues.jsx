@@ -5,7 +5,7 @@ import { ABOUT_VALUES } from "../../data/home.js";
 
 /** The three card colours inside every pocket. Cards show a number and a clear label only. */
 const CARD_LOOK = [
-  { bg: "linear-gradient(155deg, #B8154A 0%, #7E082D 100%)", ink: "#ffffff", sub: "rgba(255,255,255,0.7)" },
+  { bg: "var(--burg-fill)", ink: "#ffffff", sub: "rgba(255,255,255,0.7)" },
   { bg: "linear-gradient(160deg, #26262c 0%, #0e0e10 100%)", ink: "#ffffff", sub: "rgba(255,255,255,0.55)" },
   { bg: "linear-gradient(160deg, #ffffff 0%, #EEF4F7 100%)", ink: "#1c1a17", sub: "rgba(28,26,23,0.5)" },
 ];
@@ -124,7 +124,7 @@ export function AboutValues({ show, compact = false }) {
                     <span className="tdp-pk-idx">{String(i + 1).padStart(2, "0")}</span>
                     <span className="tdp-pk-badges">
                       <span className="tdp-pk-badge dark">
-                        <BrandMark mono={true} className="h-[11px] w-auto text-[#EA4C78]" />
+                        <BrandMark mono={true} className="h-[11px] w-auto text-[#9B0B38]" />
                       </span>
                       <span className="tdp-pk-badge light">
                         {[ShieldCheckIcon, TimerIcon, RepeatIcon].map((Ic, k) =>
@@ -136,13 +136,13 @@ export function AboutValues({ show, compact = false }) {
                   {open && (
                     // a small node network that pops out of the pocket
                     <svg key={burst[i]} className="tdp-pk-pop" viewBox="0 0 48 40" aria-hidden="true">
-                      <g stroke="#C2184C" strokeWidth="1.6" strokeLinecap="round" opacity="0.9">
+                      <g stroke="#9B0B38" strokeWidth="1.6" strokeLinecap="round" opacity="0.9">
                         <line x1="8" y1="28" x2="22" y2="12" />
                         <line x1="22" y1="12" x2="40" y2="18" />
                         <line x1="22" y1="12" x2="28" y2="32" />
                         <line x1="8" y1="28" x2="28" y2="32" />
                       </g>
-                      <circle cx="22" cy="12" r="5" fill="#C2184C" />
+                      <circle cx="22" cy="12" r="5" fill="#9B0B38" />
                       <circle cx="8" cy="28" r="3.6" fill="#121214" />
                       <circle cx="40" cy="18" r="3.6" fill="#121214" />
                       <circle cx="28" cy="32" r="4.2" fill="#ffffff" stroke="#121214" strokeWidth="1.4" />

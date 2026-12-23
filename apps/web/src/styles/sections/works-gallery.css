@@ -14,7 +14,7 @@
   max-width: 13ch;
 }
 .tdp-wg-title span {
-  color: #EA4C78;
+  color: #F6ECE7;
 }
 .tdp-wg-tabs {
   display: flex;
@@ -49,19 +49,19 @@
   background: rgba(255, 255, 255, 0.1);
 }
 .tdp-wg-tabs button:hover {
-  border-color: #C2184C;
+  border-color: #9B0B38;
   color: #fff;
 }
 .tdp-wg-tabs button.on {
   background: var(--burg-fill);
-  border-color: #C2184C;
+  border-color: #9B0B38;
   color: #fff;
 }
 .tdp-wg-tabs button.on i {
   background: rgba(0, 0, 0, 0.2);
 }
 .tdp-wg-tabs button:focus-visible {
-  outline: 2px solid #C2184C;
+  outline: 2px solid #F6ECE7;
   outline-offset: 3px;
 }
 
@@ -128,7 +128,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   background:
-    radial-gradient(circle at 30% 20%, rgba(194, 24, 76, 0.1), transparent 55%),
+    radial-gradient(circle at 30% 20%, rgba(155, 11, 56, 0.1), transparent 55%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 12px, transparent 12px 24px);
   transition: color 0.4s ease;
 }
@@ -138,7 +138,7 @@
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .tdp-wg-card:hover .tdp-wg-ph {
-  color: #F2A0B8;
+  color: #F6ECE7;
 }
 .tdp-wg-card:hover .tdp-wg-ph svg {
   transform: scale(1.12) rotate(-4deg);
@@ -160,9 +160,9 @@
 }
 .tdp-wg-concept {
   right: 14px;
-  background: rgba(194, 24, 76, 0.18);
-  color: #F2A0B8;
-  border: 1px solid rgba(194, 24, 76, 0.4);
+  background: rgba(155, 11, 56, 0.18);
+  color: #F6ECE7;
+  border: 1px solid rgba(155, 11, 56, 0.4);
 }
 .tdp-wg-meta {
   margin-top: 14px;
@@ -204,7 +204,7 @@
 }
 .tdp-wg-card:hover .tdp-wg-go {
   background: var(--burg-fill);
-  border-color: #C2184C;
+  border-color: #9B0B38;
 }
 @media (prefers-reduced-motion: reduce) {
   .tdp-wg-cell {

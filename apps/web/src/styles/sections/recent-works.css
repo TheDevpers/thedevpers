@@ -107,7 +107,7 @@
   filter: saturate(0.55);
 }
 .tdp-rwc:focus-visible .tdp-rwi {
-  outline: 2px solid #C2184C;
+  outline: 2px solid #F6ECE7;
   outline-offset: 4px;
 }
 .tdp-rwt {
@@ -203,9 +203,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 1.2rem;
-  border: 1px solid #C2184C;
+  border: 1px solid #9B0B38;
   border-radius: 999px;
-  color: #EA4C78;
+  color: #F6ECE7;
   font:
     500 0.9rem "Bricolage Grotesque",
     sans-serif;
@@ -241,7 +241,7 @@
 }
 .tdp-rwmail:hover,
 .tdp-rwmail:focus-visible {
-  color: #EA4C78;
+  color: #F6ECE7;
   outline: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -269,7 +269,7 @@
 }
 @keyframes tdp-rwch {
   0% {
-    color: #EA4C78;
+    color: #9B0B38;
   }
   100% {
     color: #fff;
@@ -398,6 +398,6 @@
 
 /* live website link on a recent-work card */
 .tdp-rwlink {
-  color: #EA4C78;
+  color: #F6ECE7;
   white-space: nowrap;
 }

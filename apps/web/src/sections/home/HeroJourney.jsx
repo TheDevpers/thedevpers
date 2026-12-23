@@ -376,7 +376,6 @@ export function HeroJourney({ playIntro, onDone, go }) {
       if (grain.current) {
         grain.current.style.opacity = String(lt * (1 - wq));
       }
-      nm.current.style.setProperty("--tdp-pc", `rgb(${mx(214, 155)},${mx(38, 11)},${mx(90, 56)})`);
       nm.current.style.setProperty("--tdp-nc", `rgb(${mx(255, 18)},${mx(255, 18)},${mx(255, 20)})`);
       frame.current.style.borderColor = `rgba(${mx(255, 0)},${mx(255, 0)},${mx(255, 0)},${0.35 - lt * 0.2})`;
       document.documentElement.classList.toggle(
@@ -645,12 +644,12 @@ export function HeroJourney({ playIntro, onDone, go }) {
         {ch}
       </span>
     ));
-  const chars = (txt, start, color, on = shown, base = 0.3) =>
+  const chars = (txt, start, color, on = shown, base = 0.3, cls = "") =>
     txt.split("").map((c, i) => {
       const d = base + (start + i) * 0.07;
       return (
         <span
-          className="inline-block"
+          className={`inline-block ${cls}`}
           style={{
             color,
             opacity: on ? 1 : 0,
@@ -1095,7 +1094,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
               }}
             >
               {chars("Dev", 0, "var(--tdp-nc,#FFFFFF)", ph >= 5, 0)}
-              {chars("pers", 3, "var(--tdp-pc,#D6265A)", ph >= 5, 0)}
+              {chars("pers", 3, undefined, ph >= 5, 0, "tdp-cloth")}
             </span>
           </h1>
         </div>
@@ -1113,7 +1112,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
             className="absolute"
             style={{
               border: "1.5px solid rgba(255,255,255,0.35)",
-              boxShadow: "0 0 40px -18px rgba(194, 24, 76,0.55)",
+              boxShadow: "0 0 40px -18px rgba(155, 11, 56,0.55)",
             }}
           />
         </div>
@@ -1209,7 +1208,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                         width: "1px",
                         height: i % 5 === 0 ? "14px" : "6px",
                         marginLeft: "-0.5px",
-                        background: i / 5 <= cnt ? "#C2184C" : "rgba(255,255,255,0.22)",
+                        background: i / 5 <= cnt ? "#9B0B38" : "rgba(255,255,255,0.22)",
                         transition: "background .25s",
                       }}
                       key={i}
@@ -1250,8 +1249,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
                   style={{
                     height: "2px",
                     width: ph >= 1 ? "100%" : "0%",
-                    background: "#C2184C",
-                    boxShadow: "0 0 12px rgba(194, 24, 76,0.7)",
+                    background: "#9B0B38",
+                    boxShadow: "0 0 12px rgba(155, 11, 56,0.7)",
                     transition: "width 3s linear",
                   }}
                 />

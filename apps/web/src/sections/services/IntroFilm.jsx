@@ -232,7 +232,7 @@ export function IntroFilm({ onDone }) {
           </p>
           <p className="tdp-film-bold" style={{ opacity: bDone ? 1 : 0 }}>
             {LINE_B.slice(0, Math.min(typed[2], LINE_B.length - ACCENT.length))}
-            <span className="text-[#EA4C78]">
+            <span className="tdp-cloth">
               {LINE_B.slice(LINE_B.length - ACCENT.length, Math.max(typed[2], LINE_B.length - ACCENT.length))}
             </span>
             {bDone && <span className="tdp-touch-caret" />}

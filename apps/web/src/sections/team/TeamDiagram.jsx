@@ -175,7 +175,7 @@ export function TeamDiagram() {
             style={{
               top: L.lineY,
               color: h.accent,
-              opacity: m === 0 ? 0.09 * clamp01(1 - Math.abs(i + 1 - cam) * 2) : 0,
+              opacity: m === 0 ? 0.26 * clamp01(1 - Math.abs(i + 1 - cam) * 2) : 0,
               transform: `translate(-50%, -50%) translateX(${(i + 1 - cam) * L.S * 0.5}px)`,
             }}
           >

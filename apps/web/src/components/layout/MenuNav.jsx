@@ -86,7 +86,7 @@ export function MenuNav({ page, go, hidden = false }) {
         onClick={() => setOpen(true)}
         aria-label="Open menu"
         aria-expanded={open}
-        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#C2184C]/60 hover:bg-[#C2184C]/15 hover:text-[#F2A0B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2184C] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
+        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#9B0B38] hover:bg-[#9B0B38] hover:bg-fabric hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6ECE7] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
       >
         Menu
       </button>
@@ -115,7 +115,7 @@ export function MenuNav({ page, go, hidden = false }) {
             type="button"
             tabIndex={t}
             onClick={() => setOpen(false)}
-            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#C2184C] hover:text-[#F2A0B8]"
+            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#9B0B38] hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
           >
             <XIcon
               className="h-4 w-4 transition-transform duration-500 group-hover:rotate-90"
@@ -211,10 +211,10 @@ export function MenuNav({ page, go, hidden = false }) {
         {/* contacts */}
         <div className="tdp-mn-foot flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 px-4 py-3.5 text-[13.5px] sm:px-6 sm:py-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-white/75">
-            <a href={`mailto:${EMAIL}`} tabIndex={t} className="hover:text-[#EA4C78]">
+            <a href={`mailto:${EMAIL}`} tabIndex={t} className="tdp-hovercloth">
               {EMAIL}
             </a>
-            <a href={PHONE_TEL} tabIndex={t} className="hover:text-[#EA4C78]">
+            <a href={PHONE_TEL} tabIndex={t} className="tdp-hovercloth">
               {PHONE}
             </a>
           </div>

@@ -14,7 +14,7 @@ const TILE = [
     sub: "text-[#A1A1AA]",
     icon: "bg-[#9B0B38] bg-fabric text-white",
   },
-  { box: "bg-[#9B0B38] bg-fabric text-white", sub: "text-[#F6CBD7]", icon: "bg-[#121214] text-[#EA4C78]" },
+  { box: "bg-[#9B0B38] bg-fabric text-white", sub: "text-white/85", icon: "bg-[#121214] text-white" },
   {
     box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
@@ -48,7 +48,7 @@ export function ProcessPage({ go }) {
       <section className="tdp-glow relative overflow-hidden pb-20 pt-36 lg:pt-44">
         <div className={`${CONTAINER} text-center`}>
           <p
-            className={`${FONT_MONO} flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#F2A0B8]`}
+            className={`${FONT_MONO} flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#F6ECE7]`}
           >
             <span className="h-px w-8 bg-[#9B0B38] bg-fabric" />
             Process
@@ -59,7 +59,7 @@ export function ProcessPage({ go }) {
             aria-label="How we work"
           >
             {t.split("").map((l, s) => (
-              <span className={s >= 7 ? "text-[#EA4C78]" : ""} key={s}>
+              <span className={s >= 7 ? "tdp-cloth" : ""} key={s}>
                 {l}
               </span>
             ))}
@@ -73,13 +73,13 @@ export function ProcessPage({ go }) {
                 <span
                   className={`${FONT_MONO} rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-white/85`}
                 >
-                  <span className="text-[#EA4C78]">{String(s + 1).padStart(2, "0")}</span> {l.tag}
+                  <span className="text-[#F6ECE7]">{String(s + 1).padStart(2, "0")}</span> {l.tag}
                 </span>
                 {s < PROCESS_STEPS.length - 1 && <span className="hidden h-px w-6 bg-white/20 sm:block" />}
               </Fragment>
             ))}
           </div>
-          <p className={`${FONT_SCRIPT} mt-8 -rotate-2 text-2xl text-[#F2A0B8]`}>
+          <p className={`${FONT_SCRIPT} mt-8 -rotate-2 text-2xl text-[#F6ECE7]`}>
             scroll down &amp; ride along ↓
           </p>
         </div>
@@ -87,7 +87,7 @@ export function ProcessPage({ go }) {
       <ProcessRoad steps={PROCESS_STEPS} />
       <section className="relative tdp-glow py-28">
         <div className={CONTAINER}>
-          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.24em] text-[#F2A0B8]`}>
+          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.24em] text-[#F6ECE7]`}>
             Our promises
           </p>
           <TypedHeading

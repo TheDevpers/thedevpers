@@ -167,7 +167,7 @@
 .tdp-cf textarea:focus {
   outline: none;
   border-color: #111;
-  box-shadow: 0 0 0 3px rgba(194, 24, 76, 0.25);
+  box-shadow: 0 0 0 3px rgba(155, 11, 56, 0.25);
 }
 .tdp-ctfs {
   border: 0;
@@ -217,7 +217,7 @@
   box-shadow: inset 0 0 0 3px #fff;
 }
 .tdp-ctyn input:focus-visible + .box {
-  outline: 2px solid #C2184C;
+  outline: 2px solid #9B0B38;
   outline-offset: 2px;
 }
 .tdp-ctchips {
@@ -252,7 +252,7 @@
   border-color: #111;
 }
 .tdp-ctchip:focus-visible {
-  outline: 2px solid #C2184C;
+  outline: 2px solid #9B0B38;
   outline-offset: 2px;
 }
 .tdp-ctsend {
@@ -301,7 +301,7 @@
   color: #111;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(194, 24, 76, 0.6);
+  text-decoration-color: rgba(155, 11, 56, 0.6);
   text-underline-offset: 3px;
   transition: color 0.25s;
 }
@@ -378,8 +378,8 @@
   border: 1px solid #bfe6c9;
 }
 .tdp-ctfail {
-  background: #FBF0F3;
-  border: 1px solid #EBC3CE;
+  background: #F8F2EE;
+  border: 1px solid #E2D2CA;
 }
 .tdp-ctdone b,
 .tdp-ctfail b {
@@ -426,7 +426,7 @@
   font-size: 0.88rem;
 }
 .tdp-ctquote button {
-  color: #F2A0B8;
+  color: #F6ECE7;
   font-size: 0.8rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -472,8 +472,8 @@
 .tdp-ctwait {
   margin: 1.6rem 0 0;
   padding: 0.9rem 1.1rem;
-  background: #FBF0F3;
-  border: 1px solid #EBC3CE;
+  background: #F8F2EE;
+  border: 1px solid #E2D2CA;
   font-size: 0.88rem;
   color: #3f3f46;
 }

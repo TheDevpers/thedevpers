@@ -3,7 +3,7 @@ import { useMediaQuery } from "../../hooks/useMediaQuery.js";
 import { CONTAINER } from "../../lib/theme.js";
 import { ProcessCard } from "./ProcessCard.jsx";
 
-const ACCENT = "#D42A60";
+const ACCENT = "#9B0B38";
 const DEG = 180 / Math.PI;
 
 /** Shortest signed difference between two angles in degrees. */
@@ -231,12 +231,12 @@ export function ProcessRoad({ steps }) {
                 y2="1"
               >
                 <stop offset="0" stopColor="#FFF1C9" stopOpacity="0.75" />
-                <stop offset="0.35" stopColor="#F4B6C7" stopOpacity="0.32" />
-                <stop offset="1" stopColor="#EA4C78" stopOpacity="0" />
+                <stop offset="0.35" stopColor="#FFE2CC" stopOpacity="0.32" />
+                <stop offset="1" stopColor="#9B0B38" stopOpacity="0" />
               </linearGradient>
               <radialGradient id="tdp-pool">
-                <stop offset="0" stopColor="#F4B6C7" stopOpacity="0.22" />
-                <stop offset="1" stopColor="#F4B6C7" stopOpacity="0" />
+                <stop offset="0" stopColor="#FFE2CC" stopOpacity="0.22" />
+                <stop offset="1" stopColor="#FFE2CC" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -245,7 +245,7 @@ export function ProcessRoad({ steps }) {
               <path
                 d={geo.d}
                 fill="none"
-                stroke="rgba(194, 24, 76,0.05)"
+                stroke="rgba(155, 11, 56,0.05)"
                 strokeWidth={RW + 70}
                 strokeLinecap="round"
               />
@@ -264,7 +264,7 @@ export function ProcessRoad({ steps }) {
               <path
                 d={geo.d}
                 fill="none"
-                stroke="#F2A0B8"
+                stroke="#FFE2CC"
                 strokeOpacity="0.55"
                 strokeWidth={lg ? 5 : 3}
                 strokeLinecap="round"
@@ -296,7 +296,7 @@ export function ProcessRoad({ steps }) {
                   <circle
                     r={lg ? 17 : 11}
                     fill={i === lit ? ACCENT : "#121214"}
-                    stroke={i === lit ? "#F4B6C7" : "rgba(255,255,255,0.3)"}
+                    stroke={i === lit ? "#FFE2CC" : "rgba(255,255,255,0.3)"}
                     strokeWidth="2"
                     style={{ transition: "fill .5s, stroke .5s" }}
                   />
@@ -348,7 +348,7 @@ export function ProcessRoad({ steps }) {
               <rect x="-1" y="-13" width="2" height="9" rx="1" fill={ACCENT} />
               {/* teardrop tank */}
               <path d="M0 4 C9 4 10 12 8 20 C6 25 -6 25 -8 20 C-10 12 -9 4 0 4 Z" fill={ACCENT} />
-              <path d="M-3 8 C-1 7 1 7 3 8" stroke="#F8DEE6" strokeWidth="1.2" fill="none" />
+              <path d="M-3 8 C-1 7 1 7 3 8" stroke="#FFFFFF" strokeWidth="1.2" fill="none" />
               {/* handlebar, grips, mirrors */}
               <path
                 d="M-21 20 Q0 15 21 20"

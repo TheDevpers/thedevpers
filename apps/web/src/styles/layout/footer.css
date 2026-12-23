@@ -1,7 +1,7 @@
 /* Full-height footer + outlined wordmark with burgundy hover glow. */
 .group:hover .tdp-footmark {
-  -webkit-text-stroke: 1px rgba(194, 24, 76, 0.9);
-  filter: drop-shadow(0 0 10px rgba(194, 24, 76, 0.55)) drop-shadow(0 0 28px rgba(194, 24, 76, 0.3));
+  -webkit-text-stroke: 1px rgba(155, 11, 56, 0.9);
+  filter: drop-shadow(0 0 10px rgba(155, 11, 56, 0.55)) drop-shadow(0 0 28px rgba(155, 11, 56, 0.3));
 }
 .tdp-foot {
   min-height: 100svh;
@@ -30,11 +30,11 @@
   flex: none;
 }
 .group:hover .tdp-footmark {
-  -webkit-text-stroke: 1.2px rgba(194, 24, 76, 0.95) !important;
+  -webkit-text-stroke: 1.2px rgba(155, 11, 56, 0.95) !important;
 }
 .group:hover .tdp-footicon {
-  color: #EA4C78;
-  filter: drop-shadow(0 0 10px rgba(194, 24, 76, 0.55)) drop-shadow(0 0 28px rgba(194, 24, 76, 0.3));
+  color: #F6ECE7;
+  filter: drop-shadow(0 0 10px rgba(155, 11, 56, 0.55)) drop-shadow(0 0 28px rgba(155, 11, 56, 0.3));
 }
 
 /* Phones: the big outlined wordmark fits the screen width. */

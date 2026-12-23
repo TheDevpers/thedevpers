@@ -18,7 +18,7 @@
 .tdp-pc.on .tdp-pc-card {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 50px 120px -40px rgba(194, 24, 76, 0.45);
+    0 50px 120px -40px rgba(155, 11, 56, 0.45);
 }
 
 /* curtain: the photo is uncovered from the bottom up the first time the card scrolls in */
@@ -82,8 +82,8 @@
     -webkit-text-stroke-color 0.8s ease;
 }
 .tdp-pc.on .tdp-pc-num {
-  color: #EA4C78;
-  -webkit-text-stroke-color: #C2184C;
+  color: #F6ECE7;
+  -webkit-text-stroke-color: #9B0B38;
 }
 
 /* text rises in line by line when lit */

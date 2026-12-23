@@ -33,7 +33,7 @@ const COVER = [
     font: "font-['Playfair_Display',serif] italic",
   },
   {
-    bg: "linear-gradient(160deg,#EA4C78 0%,#C2184C 100%)",
+    bg: "var(--burg-fill)",
     ink: "#121214",
     font: "font-['Bricolage_Grotesque',sans-serif] font-extrabold uppercase tracking-[-0.02em]",
   },

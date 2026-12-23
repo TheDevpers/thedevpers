@@ -416,8 +416,8 @@ html.tdp-brandcursor * {
 }
 .tdp-brandcur.hot .tdp-brandcur-dot {
   transform: scale(2.6);
-  background: rgba(194, 24, 76, 0.35);
-  box-shadow: 0 0 0 1px #C2184C;
+  background: rgba(155, 11, 56, 0.35);
+  box-shadow: 0 0 0 1px #9B0B38;
 }
 .tdp-brandcur.down .tdp-brandcur-dot {
   transform: scale(0.7);

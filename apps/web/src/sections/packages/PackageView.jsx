@@ -56,7 +56,7 @@ async function drawPackage(track, est, ref) {
   g.fillRect(0, 0, W, H);
   g.fillStyle = "#121214";
   g.fillRect(0, 0, W, 300);
-  g.fillStyle = "#C2184C";
+  g.fillStyle = "#9B0B38";
   g.fillRect(0, 296, W, 8);
 
   g.fillStyle = "#ffffff";
@@ -309,7 +309,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
           )}
 
           {/* if e-mail fails */}
-          <div className="mt-6 rounded-[14px] border border-[#EBC3CE] bg-[#FBF0F3] p-4">
+          <div className="mt-6 rounded-[14px] border border-[#E2D2CA] bg-[#F8F2EE] p-4">
             <p className="text-[14px] font-semibold">In case our e-mail form doesn't work</p>
             <p className="mt-1 text-[13.5px] leading-snug text-[#52525b]">
               Save the picture and send it to us on WhatsApp, Instagram or e-mail, with your name and number.

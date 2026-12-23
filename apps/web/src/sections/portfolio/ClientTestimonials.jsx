@@ -53,7 +53,7 @@ function Box({ t, i, onOpen }) {
           <span className={`${FONT_MONO} block text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]`}>
             {t.service}
           </span>
-          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#C2184C] group-hover:bg-[#9B0B38] group-hover:bg-fabric">
+          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#9B0B38] group-hover:bg-[#9B0B38] group-hover:bg-fabric">
             <ArrowUpRightIcon className="h-4 w-4" />
           </span>
         </span>

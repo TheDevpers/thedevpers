@@ -85,7 +85,7 @@ function Choice({ on, onClick, title, hint, right }) {
         <span className="text-[16px] font-semibold tracking-[-0.01em]">{title}</span>
         <span
           className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border transition-colors ${
-            on ? "border-[#C2184C] bg-[#9B0B38] bg-fabric text-white" : "border-black/20"
+            on ? "border-[#9B0B38] bg-[#9B0B38] bg-fabric text-white" : "border-black/20"
           }`}
         >
           {on && <CheckIcon className="h-3 w-3" strokeWidth={3} />}
@@ -98,7 +98,7 @@ function Choice({ on, onClick, title, hint, right }) {
       )}
       {right && (
         <span
-          className={`${FONT_MONO} mt-4 text-[12px] tracking-[0.04em] ${on ? "text-[#F2A0B8]" : "text-[#8F0B36]"}`}
+          className={`${FONT_MONO} mt-4 text-[12px] tracking-[0.04em] ${on ? "text-[#F6ECE7]" : "text-[#8F0B36]"}`}
         >
           {right}
         </span>
@@ -119,13 +119,13 @@ function Toggle({ on, included, onClick, title, hint, price }) {
         included
           ? "cursor-default border-transparent bg-[#f2f0ec] text-[#8a8a90]"
           : on
-            ? "border-[#C2184C] bg-[#FBF0F3] text-[#121214]"
+            ? "border-[#9B0B38] bg-[#F8F2EE] text-[#121214]"
             : "border-black/10 bg-white text-[#121214] hover:border-black/30"
       }`}
     >
       <span
         className={`flex h-5 w-5 flex-none items-center justify-center rounded-[6px] border transition-colors ${
-          on || included ? "border-[#C2184C] bg-[#9B0B38] bg-fabric text-white" : "border-black/25"
+          on || included ? "border-[#9B0B38] bg-[#9B0B38] bg-fabric text-white" : "border-black/25"
         } ${included ? "opacity-50" : ""}`}
       >
         {(on || included) && <CheckIcon className="h-3 w-3" strokeWidth={3} />}
@@ -198,7 +198,7 @@ function Receipt({ est, note, onSend, onReset, onView, waText }) {
           {money(est.total || !est.monthTotal ? total : monthly)}
         </div>
         {est.monthTotal > 0 && est.total > 0 && (
-          <div className="mt-2 text-[14px] text-[#F2A0B8] tabular-nums">+ {money(monthly)} / month</div>
+          <div className="mt-2 text-[14px] text-[#F6ECE7] tabular-nums">+ {money(monthly)} / month</div>
         )}
         {est.monthTotal > 0 && !est.total && <div className="mt-2 text-[14px] text-white/55">per month</div>}
       </div>
@@ -252,7 +252,7 @@ function PhotoCard({ on, onClick, img, title, hint, price }) {
       onClick={onClick}
       aria-pressed={on}
       className={`group relative block aspect-[16/9] overflow-hidden rounded-[18px] text-left ring-offset-2 ring-offset-[#f6f3ef] transition-[box-shadow] duration-300 sm:aspect-[4/3] ${
-        on ? "ring-2 ring-[#C2184C]" : "ring-0"
+        on ? "ring-2 ring-[#9B0B38]" : "ring-0"
       }`}
     >
       <img
@@ -273,7 +273,7 @@ function PhotoCard({ on, onClick, img, title, hint, price }) {
       <span className="absolute inset-x-0 bottom-0 p-4 text-white">
         <span className="block text-[17px] font-semibold tracking-[-0.01em]">{title}</span>
         <span className="mt-0.5 block text-[12.5px] leading-snug text-white/75">{hint}</span>
-        {price && <span className={`${FONT_MONO} mt-2 block text-[11px] text-[#F2A0B8]`}>{price}</span>}
+        {price && <span className={`${FONT_MONO} mt-2 block text-[11px] text-[#F6ECE7]`}>{price}</span>}
       </span>
     </button>
   );
@@ -597,7 +597,7 @@ export function PriceBuilder({ contactWith }) {
               <span className="block text-[18px] font-semibold tabular-nums">
                 {est.total > 0 && money(est.total)}
                 {est.monthTotal > 0 && (
-                  <span className={est.total > 0 ? "text-[13px] font-normal text-[#F2A0B8]" : ""}>
+                  <span className={est.total > 0 ? "text-[13px] font-normal text-[#F6ECE7]" : ""}>
                     {est.total > 0 ? " + " : ""}
                     {money(est.monthTotal)}/mo
                   </span>

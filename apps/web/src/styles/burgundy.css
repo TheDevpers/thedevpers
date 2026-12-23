@@ -1,15 +1,23 @@
 /*
- * The Devpers burgundy: a woven-fabric colour for the logo, buttons and big accent words,
- * and the burgundy glow behind every black section. Both textures are cut from the brand images.
- *   fill            var(--burg-fill)   buttons, badges, dots (white text on it)
- *   text on black   #EA4C78            the same burgundy, brighter, so small text stays readable
- *   text on white   #8F0B36
+ * The Devpers burgundy: a dark woven-fabric colour for the logo, buttons, hovers and big accent
+ * words, and the burgundy glow behind every black section. No light/pink burgundy anywhere.
+ * A faint white and orange sheen sits on the fabric (--sheen); keep it subtle.
+ *   fill, tag, hover   var(--burg-fill)   always with white text
+ *   big words          .tdp-cloth
+ *   small text         warm white #F6ECE7 on black, #8F0B36 on white (dark burgundy is unreadable
+ *                      at small sizes on black, so small labels sit on a fabric tag instead)
  */
 :root {
-  --fabric: url("../assets/images/brand/fabric.webp");
-  --fabric-light: url("../assets/images/brand/fabric-light.webp");
-  --burg-fill: #9b0b38 var(--fabric);
-  --glow: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)), url("../assets/images/brand/glow.webp");
+  --weave: url("../assets/images/brand/fabric.webp");
+  --sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 34%),
+    linear-gradient(345deg, rgba(255, 122, 26, 0.15), rgba(255, 122, 26, 0) 42%);
+  --fabric: var(--sheen), var(--weave);
+  --burg-fill: var(--sheen), var(--weave) #9b0b38;
+  --burg-text: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 14%, rgba(255, 255, 255, 0) 42%),
+    linear-gradient(0deg, rgba(255, 122, 26, 0.18) 14%, rgba(255, 122, 26, 0) 46%), var(--weave) #9b0b38;
+  --glow: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)),
+    radial-gradient(46% 34% at 74% 104%, rgba(255, 122, 26, 0.09), rgba(255, 122, 26, 0)),
+    url("../assets/images/brand/glow.webp");
 }
 
 /* ---------- the glow ---------- */
@@ -71,13 +79,16 @@
   background: var(--burg-fill);
 }
 .tdp-homelogo:hover > span {
-  background: #c2184c var(--fabric-light);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.18), rgba(255, 122, 26, 0.28)), var(--weave) #9b0b38;
+}
+html.tdp-onsky .tdp-homelogo > span {
+  background: #fff;
 }
 html.tdp-menu-open .tdp-homelogo > span {
   background: var(--burg-fill);
 }
 .tdp-wordmark {
-  color: #ea4c78;
+  color: #f6ece7;
 }
 .tdp-tl-brandmark > span {
   background: var(--burg-fill);
@@ -90,9 +101,15 @@ html.tdp-menu-open .tdp-homelogo > span {
 .tdp-wg-title span,
 .tdp-kt-word.last,
 .tdp-cloth,
+.tdp-rwmail:hover,
+.tdp-rwmail:focus-visible,
+.tdp-pc.on .tdp-pc-num,
+.tdp-mn-link:hover .tdp-mn-word,
+.tdp-mn-link:focus-visible .tdp-mn-word,
+.tdp-mn-link.here .tdp-mn-word,
 .tdp-wordmark > span:nth-child(3) > span:first-child {
   color: transparent;
-  background: #c01a4e var(--fabric-light);
+  background: var(--burg-text);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-box-decoration-break: clone;
@@ -106,4 +123,71 @@ html.tdp-menu-open .tdp-homelogo > span {
   background-clip: text;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* ---------- small labels: white on a fabric tag ---------- */
+.tdp-ab-eyebrow,
+.tdp-mn-eyebrow,
+.tdp-tl-label span,
+.tdp-wg-concept {
+  width: fit-content;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--burg-fill);
+  color: #fff;
+}
+.tdp-tl-label span {
+  margin: 8px auto 0;
+  padding: 3px 10px;
+}
+.tdp-tl-icon {
+  background: var(--burg-fill);
+  color: #fff;
+}
+.tdp-tl-wire {
+  stroke-width: 3;
+}
+
+/* ---------- hovers: the fabric, never a lighter colour ---------- */
+.tdp-hovercloth {
+  border-radius: 5px;
+  transition: box-shadow 0.25s ease;
+}
+.tdp-hovercloth:hover,
+.tdp-hovercloth:focus-visible {
+  color: #fff;
+  background: var(--burg-fill);
+  box-shadow: 0 0 0 5px #9b0b38;
+}
+.tdp-ab-btn:hover,
+.tdp-ab-btn.ghost:hover {
+  background: var(--burg-fill);
+  border-color: #9b0b38;
+  color: #fff;
+}
+.tdp-ab-btn:hover span,
+.tdp-mn-go:hover span {
+  background: #fff;
+  color: #9b0b38;
+}
+.tdp-mn-drop:hover {
+  background: var(--burg-fill);
+  color: #fff;
+}
+.tdp-ab-faqlist button:hover .i,
+.tdp-wg-tabs button:hover {
+  background: var(--burg-fill);
+  border-color: #9b0b38;
+}
+.tdp-ab-faqlist button:hover .q {
+  text-decoration: underline #9b0b38 3px;
+  text-underline-offset: 6px;
+}
+.tdp-brandcur.hot .tdp-brandcur-dot {
+  background: rgba(155, 11, 56, 0.55);
+  box-shadow: 0 0 0 1px #fff;
+}
+.tdp-pc.on .tdp-pc-num {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.28);
 }

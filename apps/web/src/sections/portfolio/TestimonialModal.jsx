@@ -101,7 +101,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
             {t.name}
           </h3>
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-[#C2184C]/[0.12] px-3 py-1 text-[12px] font-medium text-[#8F0B36]">
+            <span className="rounded-full bg-[#9B0B38]/[0.12] px-3 py-1 text-[12px] font-medium text-[#8F0B36]">
               {t.service}
             </span>
             <span className="rounded-full bg-[#f2f0ec] px-3 py-1 text-[12px] font-medium text-[#52525b]">
@@ -109,7 +109,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
             </span>
           </div>
           {t.quote && (
-            <blockquote className="mt-7 border-l-2 border-[#C2184C] pl-4 font-['Instrument_Serif',serif] text-[1.5rem] leading-[1.2]">
+            <blockquote className="mt-7 border-l-2 border-[#9B0B38] pl-4 font-['Instrument_Serif',serif] text-[1.5rem] leading-[1.2]">
               “{t.quote}”
               {t.person && (
                 <footer className="mt-3 font-sans text-[13px] text-[#52525b]">
@@ -125,7 +125,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
               href={projectLink(t.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-[14px] font-medium text-[#121214] transition-colors hover:border-[#C2184C] hover:text-[#8F0B36]"
+              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-[14px] font-medium text-[#121214] transition-colors hover:border-[#9B0B38] hover:text-[#8F0B36]"
             >
               Visit {linkLabel(projectLink(t.name))}
               <ArrowUpRightIcon className="h-4 w-4" />

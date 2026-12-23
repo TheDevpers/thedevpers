@@ -21,12 +21,12 @@ export function Footer({ go }) {
             Websites, apps and IT support for businesses that want to grow.
           </p>
           <p className="mt-4 text-sm text-[#FFFFFF]">
-            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-[#EA4C78]">
+            <a href={`mailto:${EMAIL}`} className="tdp-hovercloth">
               {EMAIL}
             </a>
           </p>
           <p className="mt-1.5 text-sm text-[#FFFFFF]">
-            <a href={PHONE_TEL} className="transition-colors hover:text-[#EA4C78]">
+            <a href={PHONE_TEL} className="tdp-hovercloth">
               {PHONE}
             </a>
           </p>

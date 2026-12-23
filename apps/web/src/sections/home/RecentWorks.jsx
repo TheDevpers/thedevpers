@@ -196,7 +196,7 @@ export function RecentWorks({ go }) {
       for (let i = 1; i < pts.length; i++) {
         const p = pts[i];
         const o = pts[i - 1];
-        ctx.strokeStyle = `rgba(194, 24, 76,${p.a * 0.9})`;
+        ctx.strokeStyle = `rgba(155, 11, 56,${p.a * 0.9})`;
         ctx.lineWidth = p.a * 26 + 4;
         ctx.lineCap = "round";
         ctx.beginPath();

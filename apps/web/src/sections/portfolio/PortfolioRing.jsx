@@ -200,7 +200,7 @@ export function PortfolioRing({ go, onOpen }) {
     };
   }, [u]);
   const x =
-    "underline decoration-[#C2184C] decoration-2 underline-offset-[6px] transition-colors hover:text-[#EA4C78]";
+    "underline decoration-[#9B0B38] decoration-2 underline-offset-[6px] tdp-hovercloth";
   return (
     <section
       ref={t}
@@ -231,7 +231,7 @@ export function PortfolioRing({ go, onOpen }) {
                 }
                 onMouseEnter={() => (c.current = true)}
                 onMouseLeave={() => (c.current = false)}
-                className={`tdp-rc absolute left-0 top-0 outline-none [transform-style:preserve-3d] focus-visible:[&>div:first-child]:ring-4 focus-visible:[&>div:first-child]:ring-[#C2184C] ${v.t ? "cursor-pointer" : ""}`}
+                className={`tdp-rc absolute left-0 top-0 outline-none [transform-style:preserve-3d] focus-visible:[&>div:first-child]:ring-4 focus-visible:[&>div:first-child]:ring-[#9B0B38] ${v.t ? "cursor-pointer" : ""}`}
                 key={v.t ? v.t.name : v.word}
               >
                 <RingFace c={v} />
@@ -250,7 +250,7 @@ export function PortfolioRing({ go, onOpen }) {
             Scroll to explore
           </span>
           <span className="relative h-10 w-px overflow-hidden bg-white/10">
-            <span className="absolute inset-0 bg-gradient-to-b from-[#F2A0B8] to-[#C2184C] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
+            <span className="absolute inset-0 bg-gradient-to-b from-[#FFE2CC] to-[#9B0B38] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
           </span>
         </div>
         <div
