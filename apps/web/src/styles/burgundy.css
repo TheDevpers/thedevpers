@@ -295,6 +295,8 @@ main .tdp-glow :is(.tdp-ab-h1 > span, .tdp-ab-h2 span, .tdp-ab-cta p span, .tdp-
   -webkit-background-clip: text;
   background-clip: text;
 }
+/* "pers" in the name: burgundy into orange, the same everywhere */
+main .tdp-glow .tdp-name .tdp-name-tint.tdp-name-tint,
 .tdp-name-tint {
   background-image: linear-gradient(95deg, #c01c48, #ff5a1f);
 }
@@ -315,6 +317,10 @@ h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(2) {
 }
 h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(1) {
   --k: 3;
+}
+/* the name on the home screen: burgundy into orange across the four letters of "pers" */
+h1.tdp-name .tdp-cloth.tdp-cloth.tdp-cloth {
+  background-image: linear-gradient(95deg, #c01c48, #ff5a1f);
 }
 /* on the white part of Home the name goes back to burgundy fabric */
 html.tdp-light h1.tdp-name .tdp-cloth.tdp-cloth.tdp-cloth {
