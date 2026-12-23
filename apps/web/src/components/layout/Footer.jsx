@@ -115,7 +115,7 @@ export function Footer({ go }) {
           className={`${FONT_DISPLAY} whitespace-nowrap text-center text-[8.4vw] font-semibold leading-[1] tracking-[-0.05em] text-transparent transition-all duration-700 [-webkit-text-stroke:1px_rgba(255,255,255,0.18)] tdp-footmark`}
         >
           <BrandMark mono={true} className="tdp-footicon" />
-          <span>The Devpers</span>
+          <span className="tdp-name">The Devpers</span>
         </div>
       </div>
       <div className="border-t border-white/5">

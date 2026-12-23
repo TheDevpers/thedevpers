@@ -18,7 +18,7 @@ export function Wordmark({ size = 30, className = "", style }) {
       <span aria-hidden="true" className="h-[1.72em] w-px bg-current opacity-80" />
       <span aria-hidden="true" className="flex flex-col">
         <span
-          className="font-['Manrope',ui-sans-serif,system-ui,sans-serif] font-semibold"
+          className="tdp-name"
           style={{ fontSize: "1em", letterSpacing: "-0.01em", lineHeight: 1 }}
         >
           thedevpers

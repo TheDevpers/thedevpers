@@ -215,7 +215,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
         <div className="bg-[#121214] px-6 pb-6 pt-6 text-white sm:px-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[20px] font-bold tracking-[-0.02em]">thedevpers</p>
+              <p className="tdp-name text-[20px] font-bold tracking-[-0.02em]">thedevpers</p>
               <p className={`${FONT_MONO} text-[10px] tracking-[0.2em] text-white/50`}>
                 CODE • CREATE • ELEVATE
               </p>

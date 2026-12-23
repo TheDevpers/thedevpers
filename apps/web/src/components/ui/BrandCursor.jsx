@@ -73,7 +73,7 @@ export function BrandCursor() {
   return createPortal(
     <div ref={el} className="tdp-brandcur" aria-hidden="true">
       <span className="tdp-brandcur-dot" />
-      <span ref={tag} className="tdp-brandcur-tag">
+      <span ref={tag} className="tdp-brandcur-tag tdp-name">
         The Devpers
       </span>
     </div>,

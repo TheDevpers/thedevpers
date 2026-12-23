@@ -291,7 +291,7 @@ export function TeamDiagram() {
           <span className="tdp-tl-brandmark" style={{ width: L.R * 2.1, height: L.R * 2.1 }}>
             <BrandMark mono={true} className="h-[56%] w-auto" />
           </span>
-          <strong>The Devpers</strong>
+          <strong className="tdp-name">The Devpers</strong>
           <span className="tdp-tl-brandline">Three heads. One team.</span>
         </div>
 

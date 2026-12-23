@@ -1072,7 +1072,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
           <h1
             ref={nm}
             aria-label="The Devpers"
-            className={`${FONT_DISPLAY} ${HERO_NAME_CLASS} whitespace-nowrap font-bold text-[#FFFFFF]`}
+            className={`tdp-name ${FONT_DISPLAY} ${HERO_NAME_CLASS} whitespace-nowrap font-bold text-[#FFFFFF]`}
             style={{
               padding: "0.3em 0.4em",
               transformOrigin: "50% 50%",

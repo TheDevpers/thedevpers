@@ -222,10 +222,11 @@ html.tdp-menu-open .tdp-homelogo {
 .tdp-mn-panel {
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(14px, 2vw, 28px);
+  /* two square photos fill the box from top to bottom at each end, the words between them */
+  --ph: clamp(230px, 30svh, 340px);
+  grid-template-rows: minmax(var(--ph), auto);
+  grid-template-columns: var(--ph) minmax(0, 1fr) var(--ph);
   align-items: stretch;
-  padding: 22px clamp(16px, 2vw, 24px) 26px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   opacity: 0;
@@ -243,16 +244,13 @@ html.tdp-menu-open .tdp-homelogo {
 }
 .tdp-mn-ph {
   width: 100%;
-  height: clamp(170px, 26svh, 270px);
+  height: 0; /* the box sets the height, the photo only fills it */
+  min-height: 100%;
   object-fit: cover;
-  border-radius: 16px;
-  transform: scale(0.94);
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.tdp-mn-panel.on .tdp-mn-ph {
-  transform: none;
+  border-radius: 0;
 }
 .tdp-mn-copy {
+  padding: 14px clamp(20px, 3.4vw, 56px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -344,15 +342,17 @@ html.tdp-menu-open .tdp-homelogo {
   /* phones: the two photos side by side on top, the words below */
   .tdp-mn-panel {
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-rows: auto auto;
   }
   .tdp-mn-copy {
     grid-column: 1 / -1;
     grid-row: 2;
+    padding: 20px 16px 24px;
   }
   .tdp-mn-ph {
-    height: 120px;
-    border-radius: 12px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {

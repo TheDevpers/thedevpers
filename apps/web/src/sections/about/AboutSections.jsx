@@ -60,7 +60,7 @@ export function AboutIntro() {
           About us · Who we are
         </p>
         <h1 id="tdp-ab-h1" className="tdp-ab-h1" data-rv="">
-          We are The Devpers. <span>One team for everything tech.</span>
+          We are <b className="tdp-name">The Devpers.</b> <span>One team for everything tech.</span>
         </h1>
         <p className="tdp-ab-lead" data-rv="">
           A web and digital agency from Nepal. We design, build, market and protect businesses online, so

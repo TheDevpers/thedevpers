@@ -548,7 +548,7 @@ function ThanksPopup({ onClose }) {
         </span>
         <h3 id="tdp-thx-t">Thank you!!</h3>
         <p>We'll reply to you shortly.</p>
-        <p className="tdp-thx-sign">— The Devpers</p>
+        <p className="tdp-thx-sign">— <b className="tdp-name">The Devpers</b></p>
         <div className="tdp-thx-btns">
           <button type="button" className="tdp-thx-ok" onClick={onClose}>
             Done

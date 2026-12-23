@@ -48,7 +48,7 @@ export function initScrollCue() {
       var sky = document.querySelector(".tdp-touch-sky");
       if (!sky || !hit.closest(".tdp-touch") || hit.closest(".tdp-touch-card")) return false;
       var r = sky.getBoundingClientRect();
-      return y >= r.top && y < r.top + r.height * 0.6;
+      return y >= r.top && y < r.top + r.height * 0.28;
     }
     var at = document.elementsFromPoint(40, 40).find(function (n) {
       return !n.closest("[data-menu-ui]") && !n.closest("#tdp-gcue");

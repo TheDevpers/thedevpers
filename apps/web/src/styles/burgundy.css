@@ -16,8 +16,10 @@
   --burg-text: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 14%, rgba(255, 255, 255, 0) 42%),
     linear-gradient(0deg, rgba(255, 122, 26, 0.18) 14%, rgba(255, 122, 26, 0) 46%), var(--weave) #9b0b38;
   --glow: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)),
-    radial-gradient(46% 34% at 74% 104%, rgba(255, 122, 26, 0.09), rgba(255, 122, 26, 0)),
+    radial-gradient(26% 16% at 74% 103%, rgba(255, 122, 26, 0.09), rgba(255, 122, 26, 0)),
     url("../assets/images/brand/glow.webp");
+  /* the glow stays in the lower part of the screen; raise the 58% to let it climb higher */
+  --glow-size: cover, cover, 100% 58%;
 }
 
 /* ---------- the glow ---------- */
@@ -26,7 +28,7 @@
   background-color: #000;
   background-image: var(--glow);
   background-position: 50% 100%;
-  background-size: cover;
+  background-size: var(--glow-size);
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
@@ -35,12 +37,15 @@
   background-color: #000;
   background-image: var(--glow);
   background-position: 50% 100%;
-  background-size: cover;
+  background-size: var(--glow-size);
   background-repeat: no-repeat;
 }
 /* phones and tablets can't pin a background image, so there each black section is a window onto
    one full-screen glow that stays put (the section's own shape clips it) */
 @media (hover: none), (max-width: 767px) {
+  :root {
+    --glow-size: cover, cover, auto 58%;
+  }
   .tdp-glow {
     background-image: none;
     background-attachment: scroll;
@@ -67,7 +72,7 @@
     background-color: #000;
     background-image: var(--glow);
     background-position: 50% 100%;
-    background-size: cover;
+    background-size: var(--glow-size);
     background-repeat: no-repeat;
   }
 }
@@ -106,8 +111,7 @@ html.tdp-menu-open .tdp-homelogo > span {
 .tdp-pc.on .tdp-pc-num,
 .tdp-mn-link:hover .tdp-mn-word,
 .tdp-mn-link:focus-visible .tdp-mn-word,
-.tdp-mn-link.here .tdp-mn-word,
-.tdp-wordmark > span:nth-child(3) > span:first-child {
+.tdp-mn-link.here .tdp-mn-word {
   color: transparent;
   background: var(--burg-text);
   -webkit-background-clip: text;
@@ -190,4 +194,33 @@ html.tdp-menu-open .tdp-homelogo > span {
 }
 .tdp-pc.on .tdp-pc-num {
   -webkit-text-stroke-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- the name "The Devpers": bold serif, wherever it stands as a label ---------- */
+.tdp-name.tdp-name,
+.tdp-name.tdp-name * {
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif !important;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.tdp-brandcur-tag.tdp-name {
+  font-size: 15px;
+  letter-spacing: 0;
+  padding: 6px 13px 7px;
+}
+/* a hair-thin white halo lifts the burgundy letters of the name off the black */
+h1.tdp-name > span:nth-child(2) {
+  filter: drop-shadow(0 0 0.008em rgba(255, 255, 255, 0.95)) drop-shadow(0 0 0.008em rgba(255, 255, 255, 0.7));
+}
+/* small, in the footer: plain white next to the burgundy mark */
+.tdp-wordmark .tdp-name {
+  color: #fff;
+}
+html.tdp-light h1.tdp-name > span:nth-child(2) {
+  filter: none;
+}
+/* room for the foot of the serif "p", so the fabric fills all of it */
+h1.tdp-name .tdp-cloth {
+  padding-bottom: 0.3em;
+  margin-bottom: -0.3em;
 }
