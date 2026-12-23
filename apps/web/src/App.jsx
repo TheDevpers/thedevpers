@@ -101,7 +101,7 @@ export function App() {
     [g],
   );
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#040506] font-['Bricolage_Grotesque',ui-sans-serif,system-ui,sans-serif] text-[#F4F4F5] antialiased selection:bg-[#DDF0EF]/40 selection:text-white">
+    <div className="min-h-screen overflow-x-clip tdp-glow font-['Bricolage_Grotesque',ui-sans-serif,system-ui,sans-serif] text-[#F4F4F5] antialiased selection:bg-[#DDF0EF]/40 selection:text-white">
       {/* phones: soft blur behind the logo + menu so content never collides with them */}
       <div aria-hidden="true" className="tdp-topfade" />
       <HomeLogo go={g} hidden={!a} />

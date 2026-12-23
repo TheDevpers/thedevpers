@@ -41,7 +41,7 @@ function Box({ t, i, onOpen }) {
                 {t.name}
               </span>
             </span>
-            <span className="flex flex-none items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-3 text-[12px] font-medium text-[#121214] backdrop-blur transition-colors group-hover:bg-[#ff7a1a] group-hover:text-white">
+            <span className="flex flex-none items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-3 text-[12px] font-medium text-[#121214] backdrop-blur transition-colors group-hover:bg-[#9B0B38] group-hover:bg-fabric group-hover:text-white">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#121214] text-white">
                 <PlayIcon className="ml-[1px] h-3 w-3" />
               </span>
@@ -53,7 +53,7 @@ function Box({ t, i, onOpen }) {
           <span className={`${FONT_MONO} block text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]`}>
             {t.service}
           </span>
-          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#ff7a1a] group-hover:bg-[#ff7a1a]">
+          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#C2184C] group-hover:bg-[#9B0B38] group-hover:bg-fabric">
             <ArrowUpRightIcon className="h-4 w-4" />
           </span>
         </span>
@@ -66,7 +66,7 @@ function Box({ t, i, onOpen }) {
 export function ClientTestimonials({
   onOpen,
   eyebrow = "Works",
-  className = "relative z-[2] bg-[#040506] pb-28 pt-24 text-white sm:pt-32",
+  className = "relative z-[2] tdp-glow pb-28 pt-24 text-white sm:pt-32",
 }) {
   return (
     <section className={className}>
@@ -77,7 +77,7 @@ export function ClientTestimonials({
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="text-balance text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             Client{" "}
-            <span className="font-['Instrument_Serif',serif] font-normal italic text-[#ff7a1a]">
+            <span className="font-['Instrument_Serif',serif] font-normal italic tdp-cloth">
               testimonials
             </span>
           </h2>

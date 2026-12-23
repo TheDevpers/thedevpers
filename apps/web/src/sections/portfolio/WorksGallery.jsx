@@ -47,7 +47,7 @@ export function WorksGallery() {
   const tabs = [{ id: "all", label: "All" }, ...WORK_CATEGORIES];
   const list = cat === "all" ? WORKS : WORKS.filter((w) => w.category === cat);
   return (
-    <section className="tdp-wg relative z-[2] bg-[#040506] pt-24 text-white sm:pt-32" aria-labelledby="tdp-wg-title">
+    <section className="tdp-wg relative z-[2] tdp-glow pt-24 text-white sm:pt-32" aria-labelledby="tdp-wg-title">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="tdp-wg-eyebrow">Our work</p>
         <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

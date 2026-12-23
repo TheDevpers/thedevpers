@@ -2,7 +2,7 @@
    middle and bounces (squash & stretch, shadow grows on impact). "Devpers" then
    slides in from the right and knocks the icon to the left: it tilts, skids,
    overshoots and wobbles back upright. Finally the icon shrinks away while
-   "Devpers" glides to its place on the home page. The icon turns orange after
+   "Devpers" glides to its place on the home page. The icon turns burgundy after
    the bounce. */
 
 .tdp-ic {
@@ -36,8 +36,8 @@
   position: absolute;
   inset: 0;
   background: #fff;
-  /* turns orange once the bounce has settled */
-  animation: tdp-ic-orange 0.45s ease 1.15s both;
+  /* turns burgundy once the bounce has settled */
+  animation: tdp-ic-burgundy 0.45s ease 1.15s both;
   -webkit-mask: var(--tdp-mark) center / contain no-repeat;
   mask: var(--tdp-mark) center / contain no-repeat;
 }
@@ -111,12 +111,12 @@
   }
 }
 
-@keyframes tdp-ic-orange {
+@keyframes tdp-ic-burgundy {
   from {
     background: #fff;
   }
   to {
-    background: #ff7a1a;
+    background: #9B0B38;
   }
 }
 

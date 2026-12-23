@@ -9,7 +9,7 @@ import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 
 /**
  * "Menu" button and the menu: a strip across the top of the screen that slides in from the
- * right. Each page name is set in big, plain letters (orange on hover). The page below is blurred and dimmed (click it to close). The TD logo stays
+ * right. Each page name is set in big, plain letters (burgundy on hover). The page below is blurred and dimmed (click it to close). The TD logo stays
  * in its corner above the strip, with room kept for it.
  */
 export function MenuNav({ page, go, hidden = false }) {
@@ -86,7 +86,7 @@ export function MenuNav({ page, go, hidden = false }) {
         onClick={() => setOpen(true)}
         aria-label="Open menu"
         aria-expanded={open}
-        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#FF7A1A]/60 hover:bg-[#FF7A1A]/15 hover:text-[#FFB27A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
+        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#C2184C]/60 hover:bg-[#C2184C]/15 hover:text-[#F2A0B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2184C] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
       >
         Menu
       </button>
@@ -106,16 +106,16 @@ export function MenuNav({ page, go, hidden = false }) {
         aria-modal="true"
         aria-label="Site menu"
         aria-hidden={!open}
-        className={`tdp-mn fixed inset-x-0 top-0 z-[90] flex max-h-[100svh] flex-col overflow-y-auto bg-[#0c0c0e] text-white ${open ? "on" : ""}`}
+        className={`tdp-mn fixed inset-x-0 top-0 z-[90] flex max-h-[100svh] flex-col overflow-y-auto tdp-glow-still text-white ${open ? "on" : ""}`}
       >
         {/* top row: room for the TD logo on the left, close on the right */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-[#0c0c0e] py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-black py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
           <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.26em] text-white/45`}>Menu</span>
           <button
             type="button"
             tabIndex={t}
             onClick={() => setOpen(false)}
-            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#FF7A1A] hover:text-[#FFB27A]"
+            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#C2184C] hover:text-[#F2A0B8]"
           >
             <XIcon
               className="h-4 w-4 transition-transform duration-500 group-hover:rotate-90"
@@ -211,10 +211,10 @@ export function MenuNav({ page, go, hidden = false }) {
         {/* contacts */}
         <div className="tdp-mn-foot flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 px-4 py-3.5 text-[13.5px] sm:px-6 sm:py-4">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-white/75">
-            <a href={`mailto:${EMAIL}`} tabIndex={t} className="hover:text-[#FF7A1A]">
+            <a href={`mailto:${EMAIL}`} tabIndex={t} className="hover:text-[#EA4C78]">
               {EMAIL}
             </a>
-            <a href={PHONE_TEL} tabIndex={t} className="hover:text-[#FF7A1A]">
+            <a href={PHONE_TEL} tabIndex={t} className="hover:text-[#EA4C78]">
               {PHONE}
             </a>
           </div>
@@ -236,7 +236,7 @@ export function MenuNav({ page, go, hidden = false }) {
                 rel="noopener noreferrer"
                 tabIndex={t}
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[#FF7A1A] hover:text-[#121214]"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
               >
                 <InstagramIcon className="h-[18px] w-[18px]" />
               </a>

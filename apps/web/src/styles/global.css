@@ -179,7 +179,7 @@
     transform: none;
   }
 }
-/* page background: soft white centre with orange, peach and coral corners */
+/* page background: soft white centre with burgundy, peach and coral corners */
 .tdp-bg {
   background-color: #040506;
   background-image: radial-gradient(ellipse 55% 45% at 85% 10%, rgba(207, 231, 234, 0.22), transparent 70%),
@@ -384,7 +384,7 @@ body i {
   font-style: normal !important;
 }
 
-/* The Devpers cursor (mouse/trackpad only): an orange dot with a "The Devpers" tag. */
+/* The Devpers cursor (mouse/trackpad only): an burgundy dot with a "The Devpers" tag. */
 html.tdp-brandcursor,
 html.tdp-brandcursor * {
   cursor: none !important;
@@ -408,7 +408,7 @@ html.tdp-brandcursor * {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ff6b35;
+  background: var(--burg-fill);
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
   transition:
     transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -416,8 +416,8 @@ html.tdp-brandcursor * {
 }
 .tdp-brandcur.hot .tdp-brandcur-dot {
   transform: scale(2.6);
-  background: rgba(255, 107, 53, 0.35);
-  box-shadow: 0 0 0 1px #ff6b35;
+  background: rgba(194, 24, 76, 0.35);
+  box-shadow: 0 0 0 1px #C2184C;
 }
 .tdp-brandcur.down .tdp-brandcur-dot {
   transform: scale(0.7);
@@ -429,7 +429,7 @@ html.tdp-brandcursor * {
   white-space: nowrap;
   padding: 4px 10px 5px;
   border-radius: 999px;
-  background: #ff6b35;
+  background: var(--burg-fill);
   color: #fff;
   font-size: 12px;
   font-weight: 700;

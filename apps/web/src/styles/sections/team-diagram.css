@@ -209,7 +209,7 @@
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  border: 3px solid #ff6b35;
+  border: 3px solid #C2184C;
   pointer-events: none;
 }
 .tdp-tl-brand {
@@ -228,7 +228,7 @@
   background: #101828;
   color: #fff;
   box-shadow:
-    0 0 0 10px rgba(255, 107, 53, 0.18),
+    0 0 0 10px rgba(194, 24, 76, 0.18),
     0 30px 60px -28px rgba(16, 24, 40, 0.7);
 }
 .tdp-tl-brand strong {
@@ -242,7 +242,7 @@
   margin-top: 10px;
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 600;
-  color: #ff6b35;
+  color: #EA4C78;
 }
 .tdp-tl-hint {
   position: absolute;

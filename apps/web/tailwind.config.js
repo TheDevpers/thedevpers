@@ -3,6 +3,6 @@
 // shared class strings from src/lib/theme.js.
 export default {
   content: ["./index.html", "./src/**/*.{js,jsx}"],
-  theme: { extend: {} },
+  theme: { extend: { backgroundImage: { fabric: "var(--fabric)" } } }, // burgundy weave, see styles/burgundy.css
   plugins: [],
 };

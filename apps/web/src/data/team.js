@@ -21,7 +21,7 @@ export const HEADS = [
     email: "thedevpersofficial@gmail.com",
     phone: "9818070497",
     photo: saugat,
-    accent: "#FF6B35",
+    accent: "#D42A60",
     teams: ["Client success", "Projects & delivery", "Partnerships"],
   },
   {
@@ -34,7 +34,7 @@ export const HEADS = [
     email: "thedevpersofficial@gmail.com",
     phone: "9741669109",
     photo: bishal,
-    accent: "#E8A317",
+    accent: "#F08BA8",
     teams: ["Social media", "SEO & ads", "Content & video", "Branding & design"],
   },
   {

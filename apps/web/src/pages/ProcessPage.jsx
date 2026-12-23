@@ -7,18 +7,18 @@ import { ProcessRoad } from "../sections/process/ProcessRoad.jsx";
 import { TypedHeading } from "../sections/process/TypedHeading.jsx";
 import { CONTAINER, FONT_MONO, FONT_SCRIPT, FONT_SERIF } from "../lib/theme.js";
 
-/** Promise tiles: one calm dark style; the photo-free middle tile carries the orange. */
+/** Promise tiles: one calm dark style; the photo-free middle tile carries the burgundy. */
 const TILE = [
   {
     box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
-    icon: "bg-[#FF7A1A] text-[#121214]",
+    icon: "bg-[#9B0B38] bg-fabric text-white",
   },
-  { box: "bg-[#FF7A1A] text-[#121214]", sub: "text-[#3A1D08]", icon: "bg-[#121214] text-[#FF9A4D]" },
+  { box: "bg-[#9B0B38] bg-fabric text-white", sub: "text-[#F6CBD7]", icon: "bg-[#121214] text-[#EA4C78]" },
   {
     box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
-    icon: "bg-[#FF7A1A] text-[#121214]",
+    icon: "bg-[#9B0B38] bg-fabric text-white",
   },
 ];
 
@@ -45,21 +45,21 @@ export function ProcessPage({ go }) {
   const t = useScrambleText("HOW WE WORK", 250);
   return (
     <Fragment>
-      <section className="relative overflow-hidden pb-20 pt-36 lg:pt-44">
+      <section className="tdp-glow relative overflow-hidden pb-20 pt-36 lg:pt-44">
         <div className={`${CONTAINER} text-center`}>
           <p
-            className={`${FONT_MONO} flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#FFB27A]`}
+            className={`${FONT_MONO} flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#F2A0B8]`}
           >
-            <span className="h-px w-8 bg-[#FF7A1A]" />
+            <span className="h-px w-8 bg-[#9B0B38] bg-fabric" />
             Process
-            <span className="h-px w-8 bg-[#FF7A1A]" />
+            <span className="h-px w-8 bg-[#9B0B38] bg-fabric" />
           </p>
           <h1
             className={`${FONT_MONO} mt-6 text-[clamp(2.6rem,9vw,7rem)] font-medium leading-none tracking-tight text-[#FFFFFF]`}
             aria-label="How we work"
           >
             {t.split("").map((l, s) => (
-              <span className={s >= 7 ? "text-[#FF7A1A]" : ""} key={s}>
+              <span className={s >= 7 ? "text-[#EA4C78]" : ""} key={s}>
                 {l}
               </span>
             ))}
@@ -73,21 +73,21 @@ export function ProcessPage({ go }) {
                 <span
                   className={`${FONT_MONO} rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-white/85`}
                 >
-                  <span className="text-[#FF7A1A]">{String(s + 1).padStart(2, "0")}</span> {l.tag}
+                  <span className="text-[#EA4C78]">{String(s + 1).padStart(2, "0")}</span> {l.tag}
                 </span>
                 {s < PROCESS_STEPS.length - 1 && <span className="hidden h-px w-6 bg-white/20 sm:block" />}
               </Fragment>
             ))}
           </div>
-          <p className={`${FONT_SCRIPT} mt-8 -rotate-2 text-2xl text-[#FFB27A]`}>
+          <p className={`${FONT_SCRIPT} mt-8 -rotate-2 text-2xl text-[#F2A0B8]`}>
             scroll down &amp; ride along ↓
           </p>
         </div>
       </section>
       <ProcessRoad steps={PROCESS_STEPS} />
-      <section className="relative bg-[#040506] py-28">
+      <section className="relative tdp-glow py-28">
         <div className={CONTAINER}>
-          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.24em] text-[#FFB27A]`}>
+          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.24em] text-[#F2A0B8]`}>
             Our promises
           </p>
           <TypedHeading

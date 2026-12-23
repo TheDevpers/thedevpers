@@ -18,7 +18,7 @@
   }
   1% {
     opacity: 1;
-    color: #c9713a;
+    color: #8F0B36;
   }
   100% {
     opacity: 1;
@@ -26,7 +26,7 @@
   }
 }
 .tdp-svc:focus-visible {
-  outline: 2px solid #c9713a;
+  outline: 2px solid #8F0B36;
   outline-offset: 4px;
 }
 .tdp-blob {

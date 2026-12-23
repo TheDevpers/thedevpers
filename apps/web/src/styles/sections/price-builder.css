@@ -62,7 +62,7 @@
   transition-delay: 0.58s;
 }
 
-/* step number: turns orange once you reach it */
+/* step number: turns burgundy once you reach it */
 .tdp-pb-dot {
   z-index: 1;
   transition:
@@ -72,8 +72,8 @@
     transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .tdp-pb-step.lit .tdp-pb-dot {
-  background: #ff7a1a;
-  border-color: #ff7a1a;
+  background: var(--burg-fill);
+  border-color: #C2184C;
   color: #fff;
   transform: scale(1.08);
 }
@@ -83,7 +83,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #ff7a1a;
+  background: var(--burg-fill);
   transform-origin: top;
   transform: scaleY(var(--p, 0));
 }

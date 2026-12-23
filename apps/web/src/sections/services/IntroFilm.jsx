@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
  *                    black dots (traced from a real photo) assembles from the left, a second
  *                    dotted hand assembles from the right; a spark where they meet.
  *  2 type   (black)  kinetic typography: big words slam in one after another through masks,
- *                    an orange sweep line, ending on "One team, start to finish."
+ *                    an burgundy sweep line, ending on "One team, start to finish."
  *  3 cards  (white)  real photo cards fly in one by one from different directions, land in
  *                    a 3D ring and orbit under "comes together as".
  *  4 final  (white)  "why work with us?" / a bold promise types, holds, then the film loops.
@@ -36,7 +36,7 @@ const CARD_GAP = 330; // ms between cards arriving
 const LABEL = "comes together as";
 const LINE_A = "why work with us?";
 const LINE_B = "We build it like it's our own.";
-const ACCENT = "our own."; // the end of LINE_B is set in orange
+const ACCENT = "our own."; // the end of LINE_B is set in burgundy
 const T = { hands: 0, type: 5200, cards: 10200, ringOut: 17400, final: 17900 }; // ms
 
 /** Plays the film on a loop: when one run ends, a fresh run starts from the first scene. */
@@ -232,7 +232,7 @@ export function IntroFilm({ onDone }) {
           </p>
           <p className="tdp-film-bold" style={{ opacity: bDone ? 1 : 0 }}>
             {LINE_B.slice(0, Math.min(typed[2], LINE_B.length - ACCENT.length))}
-            <span className="text-[#ff7a1a]">
+            <span className="text-[#EA4C78]">
               {LINE_B.slice(LINE_B.length - ACCENT.length, Math.max(typed[2], LINE_B.length - ACCENT.length))}
             </span>
             {bDone && <span className="tdp-touch-caret" />}

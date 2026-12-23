@@ -49,9 +49,9 @@ export function PackagesPage({ contactWith }) {
           className="mx-auto flex min-h-[92svh] w-full max-w-7xl flex-col justify-center px-4 pb-16 pt-32 sm:px-6 lg:px-8"
         >
           <p
-            className={`${FONT_MONO} flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-[#c2520b]`}
+            className={`${FONT_MONO} flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-[#8F0B36]`}
           >
-            <span className="h-px w-8 bg-[#ff7a1a]" />
+            <span className="h-px w-8 bg-[#9B0B38] bg-fabric" />
             Packages & pricing
           </p>
           <h1 className="mt-6 text-[clamp(2.8rem,8vw,7.4rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
@@ -61,7 +61,7 @@ export function PackagesPage({ contactWith }) {
             <span className="tdp-pk-hero-line">
               <span style={{ animationDelay: "0.12s" }}>
                 Build your{" "}
-                <span className="font-['Instrument_Serif',serif] font-normal italic tracking-[-0.02em] text-[#ff7a1a]">
+                <span className="font-['Instrument_Serif',serif] font-normal italic tracking-[-0.02em] tdp-cloth-dark">
                   price.
                 </span>
               </span>

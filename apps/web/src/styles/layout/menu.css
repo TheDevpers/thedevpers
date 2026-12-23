@@ -21,7 +21,7 @@ html.tdp-light3 .tdp-homelogo {
 }
 html.tdp-light .tdp-homelogo:hover,
 html.tdp-light3 .tdp-homelogo:hover {
-  color: #ff7a1a;
+  color: #8F0B36;
 }
 
 /* Phones: a soft blur strip behind the fixed logo + Menu button, so text and photos
@@ -110,18 +110,18 @@ html.tdp-light3 .tdp-homelogo:hover {
     color 0.35s ease,
     opacity 0.4s ease;
 }
-/* hover: the word turns orange */
+/* hover: the word turns burgundy */
 .tdp-mn-link:hover .tdp-mn-word,
 .tdp-mn-link:focus-visible .tdp-mn-word {
-  color: #ff7a1a;
+  color: #EA4C78;
 }
 /* the other names dim while one is hovered */
 .tdp-mn-row:has(.tdp-mn-link:hover) .tdp-mn-link:not(:hover) .tdp-mn-word {
   opacity: 0.35;
 }
-/* the page you're on: orange edge and an orange line under it */
+/* the page you're on: burgundy edge and an burgundy line under it */
 .tdp-mn-link.here .tdp-mn-word {
-  color: #ffb27a;
+  color: #EA4C78;
 }
 .tdp-mn-link::after {
   content: "";
@@ -131,7 +131,7 @@ html.tdp-light3 .tdp-homelogo:hover {
   bottom: -8px;
   height: 3px;
   border-radius: 3px;
-  background: #ff7a1a;
+  background: var(--burg-fill);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -141,7 +141,7 @@ html.tdp-light3 .tdp-homelogo:hover {
   transform: scaleX(1);
 }
 .tdp-mn-link:focus-visible {
-  outline: 2px solid #ff7a1a;
+  outline: 2px solid #C2184C;
   outline-offset: 6px;
   border-radius: 6px;
 }
@@ -189,19 +189,19 @@ html.tdp-menu-open .tdp-homelogo {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .tdp-mn-drop:hover {
-  border-color: #ff7a1a;
-  color: #ffb27a;
+  border-color: #C2184C;
+  color: #F2A0B8;
 }
 .tdp-mn-drop.on {
-  background: #ff7a1a;
-  border-color: #ff7a1a;
+  background: var(--burg-fill);
+  border-color: #C2184C;
   color: #fff;
 }
 .tdp-mn-drop.on svg {
   transform: rotate(180deg);
 }
 .tdp-mn-drop:focus-visible {
-  outline: 2px solid #ff7a1a;
+  outline: 2px solid #C2184C;
   outline-offset: 3px;
 }
 
@@ -227,7 +227,7 @@ html.tdp-menu-open .tdp-homelogo {
   align-items: stretch;
   padding: 22px clamp(16px, 2vw, 24px) 26px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: #121215;
+  background: rgba(255, 255, 255, 0.03);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -264,7 +264,7 @@ html.tdp-menu-open .tdp-homelogo {
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #ff7a1a;
+  color: #EA4C78;
 }
 .tdp-mn-title {
   margin-top: 8px;
@@ -312,7 +312,7 @@ html.tdp-menu-open .tdp-homelogo {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #ff7a1a;
+  background: var(--burg-fill);
   color: #fff;
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -321,13 +321,13 @@ html.tdp-menu-open .tdp-homelogo {
   height: 16px;
 }
 .tdp-mn-go:hover {
-  background: #ffe3cf;
+  background: #F8DEE6;
 }
 .tdp-mn-go:hover span {
   transform: translateX(4px);
 }
 .tdp-mn-go:focus-visible {
-  outline: 2px solid #ff7a1a;
+  outline: 2px solid #C2184C;
   outline-offset: 3px;
 }
 @media (max-width: 767px) {

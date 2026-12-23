@@ -132,7 +132,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
           ].map(([v, l], i) => (
             <div key={l}>
               <div
-                className={`text-[clamp(1.9rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.04em] ${i === 3 ? "text-[#FF7A1A]" : ""}`}
+                className={`text-[clamp(1.9rem,3.6vw,3.2rem)] font-medium leading-none tracking-[-0.04em] ${i === 3 ? "text-[#8F0B36]" : ""}`}
               >
                 {v}
               </div>
@@ -177,7 +177,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
                 key={step}
                 className="flex items-baseline gap-4 border-b border-black/[0.06] pb-3 text-[15px]"
               >
-                <span className={`${FONT_MONO} w-7 text-[11px] text-[#FF7A1A]`}>
+                <span className={`${FONT_MONO} w-7 text-[11px] text-[#8F0B36]`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1 font-medium">{step}</span>
@@ -198,7 +198,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
       </div>
 
       {/* our approach (black band) */}
-      <div className="mt-20 bg-[#0b0b0c] text-white">
+      <div className="tdp-glow-still mt-20 text-white">
         <div className="mx-auto w-full px-5 sm:px-[6vw]" style={{ maxWidth: 1500 }}>
           <Row n={4} label="Our approach" dark>
             <h2 className="text-[clamp(1.6rem,2.6vw,2.3rem)] font-medium leading-[1.12] tracking-[-0.03em]">
@@ -212,7 +212,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
                 className="tdp-cs-rv border-t border-white/15 pt-6"
                 style={{ transitionDelay: `${i * 0.08}s` }}
               >
-                <div className={`${FONT_MONO} text-[10.5px] uppercase tracking-[0.2em] text-[#FF9A4D]`}>
+                <div className={`${FONT_MONO} text-[10.5px] uppercase tracking-[0.2em] text-[#8F0B36]`}>
                   0{i + 1}
                 </div>
                 <h3 className="mt-3 text-[1.35rem] font-medium tracking-[-0.02em]">{t}</h3>
@@ -255,7 +255,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
           onClick={ask}
           className="flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-[12.5px] font-medium hover:bg-white/70"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#121214] text-[#FF7A1A]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#121214] text-[#8F0B36]">
             <BrandMark mono={true} className="h-[11px] w-auto" />
           </span>
           <span className="whitespace-nowrap">

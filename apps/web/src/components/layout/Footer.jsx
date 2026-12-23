@@ -7,26 +7,26 @@ import { NavLink } from "../ui/NavLink.jsx";
 import { FOOTER_LINKS } from "../../data/navigation.js";
 import { CONTAINER, FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
 /**
- * Full-height site footer: links, contact e-mail, TD icon + outlined wordmark that glows orange on hover.
+ * Full-height site footer: links, contact e-mail, TD icon + outlined wordmark that glows burgundy on hover.
  */
 export function Footer({ go }) {
   return (
-    <footer className="tdp-foot relative overflow-hidden border-t border-white/10">
+    <footer className="tdp-foot tdp-glow relative overflow-hidden border-t border-white/10">
       <div className={`${CONTAINER} grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]`}>
         <div>
           <NavLink to="home" go={go} className="inline-block" aria-label="TheDevPers home">
-            <Wordmark size={27} className="text-white" />
+            <Wordmark size={27} className="tdp-wordmark" />
           </NavLink>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
             Websites, apps and IT support for businesses that want to grow.
           </p>
           <p className="mt-4 text-sm text-[#FFFFFF]">
-            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-[#FF7A1A]">
+            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-[#EA4C78]">
               {EMAIL}
             </a>
           </p>
           <p className="mt-1.5 text-sm text-[#FFFFFF]">
-            <a href={PHONE_TEL} className="transition-colors hover:text-[#FF7A1A]">
+            <a href={PHONE_TEL} className="transition-colors hover:text-[#EA4C78]">
               {PHONE}
             </a>
           </p>
@@ -46,7 +46,7 @@ export function Footer({ go }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#FF7A1A] hover:text-[#121214]"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
               >
                 <InstagramIcon className="h-[18px] w-[18px]" />
               </a>

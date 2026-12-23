@@ -92,7 +92,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2f0ec] transition-colors hover:bg-[#ff7a1a] hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2f0ec] transition-colors hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
             >
               <XIcon className="h-4 w-4" />
             </button>
@@ -101,7 +101,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
             {t.name}
           </h3>
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-[#ff7a1a]/[0.12] px-3 py-1 text-[12px] font-medium text-[#c2520b]">
+            <span className="rounded-full bg-[#C2184C]/[0.12] px-3 py-1 text-[12px] font-medium text-[#8F0B36]">
               {t.service}
             </span>
             <span className="rounded-full bg-[#f2f0ec] px-3 py-1 text-[12px] font-medium text-[#52525b]">
@@ -109,7 +109,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
             </span>
           </div>
           {t.quote && (
-            <blockquote className="mt-7 border-l-2 border-[#ff7a1a] pl-4 font-['Instrument_Serif',serif] text-[1.5rem] leading-[1.2]">
+            <blockquote className="mt-7 border-l-2 border-[#C2184C] pl-4 font-['Instrument_Serif',serif] text-[1.5rem] leading-[1.2]">
               “{t.quote}”
               {t.person && (
                 <footer className="mt-3 font-sans text-[13px] text-[#52525b]">
@@ -125,7 +125,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
               href={projectLink(t.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-[14px] font-medium text-[#121214] transition-colors hover:border-[#ff7a1a] hover:text-[#c2520b]"
+              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-[14px] font-medium text-[#121214] transition-colors hover:border-[#C2184C] hover:text-[#8F0B36]"
             >
               Visit {linkLabel(projectLink(t.name))}
               <ArrowUpRightIcon className="h-4 w-4" />
@@ -142,7 +142,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
                   message: `I'd like something like ${t.name}'s ${t.kind.toLowerCase()}.`,
                 });
               }}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#121214] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#ff7a1a]"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#121214] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#9B0B38] hover:bg-fabric"
             >
               Start a similar project
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -158,7 +158,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
               <button
                 type="button"
                 onClick={() => onPick(next)}
-                className="inline-flex items-center gap-1.5 font-medium text-[#121214] hover:text-[#ff7a1a]"
+                className="inline-flex items-center gap-1.5 font-medium text-[#121214] hover:text-[#8F0B36]"
               >
                 {TESTIMONIALS[next].name} <ArrowRightIcon className="h-3.5 w-3.5" />
               </button>

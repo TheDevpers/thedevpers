@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 const HOT = "a, button, [role='button'], [role='tab'], input, select, textarea, label, summary";
 
 /**
- * Site-wide cursor: an orange dot that follows the mouse exactly, with a "The Devpers" tag that
+ * Site-wide cursor: an burgundy dot that follows the mouse exactly, with a "The Devpers" tag that
  * trails just behind it. Grows over anything clickable. Only on devices with a real mouse.
  */
 export function BrandCursor() {

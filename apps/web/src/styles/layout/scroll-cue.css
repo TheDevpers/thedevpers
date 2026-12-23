@@ -46,7 +46,7 @@ html.tdp-light #tdp-gcue span.l {
   background: rgba(0, 0, 0, 0.1);
 }
 html.tdp-light #tdp-gcue span.l i {
-  background: linear-gradient(#c9713a, #1c1a17);
+  background: linear-gradient(#8F0B36, #1c1a17);
 }
 @media (prefers-reduced-motion: reduce) {
   #tdp-gcue span.l i {
@@ -60,5 +60,5 @@ html.tdp-light #tdp-gcue span.l i {
   background: rgba(0, 0, 0, 0.1);
 }
 #tdp-gcue.lt span.l i {
-  background: linear-gradient(#c9713a, #1c1a17);
+  background: linear-gradient(#8F0B36, #1c1a17);
 }

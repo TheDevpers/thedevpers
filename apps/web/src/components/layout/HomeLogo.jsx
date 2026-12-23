@@ -4,7 +4,7 @@ import { pageHref } from "../../lib/router.js";
 
 /**
  * Plain TD logo fixed in the top-left corner of every page; clicking it goes home.
- * Turns dark over light sections (see menu.css) and orange on hover.
+ * Turns dark over light sections (see menu.css) and burgundy on hover.
  * Fades out once the footer reaches the top of the screen, so it never doubles up
  * with the footer's own logo.
  */
@@ -46,7 +46,7 @@ export function HomeLogo({ go, hidden = false }) {
         e.preventDefault();
         go("home");
       }}
-      className={`tdp-homelogo fixed left-[max(1rem,env(safe-area-inset-left,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center text-white transition-all duration-500 hover:text-[#FF7A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A] sm:left-6 sm:top-6 ${off ? "pointer-events-none opacity-0" : "opacity-100"} ${hidden ? "scale-75" : ""}`}
+      className={`tdp-homelogo fixed left-[max(1rem,env(safe-area-inset-left,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center text-white transition-all duration-500 hover:text-[#EA4C78] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2184C] sm:left-6 sm:top-6 ${off ? "pointer-events-none opacity-0" : "opacity-100"} ${hidden ? "scale-75" : ""}`}
     >
       <BrandMark mono={true} className="h-9 w-auto" />
     </a>

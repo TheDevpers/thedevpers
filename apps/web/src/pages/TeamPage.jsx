@@ -87,7 +87,7 @@ export function TeamPage({ go, contactWith }) {
   };
 
   return (
-    <div className="tdp-abx">
+    <div className="tdp-abx tdp-glow">
       <nav className="tdp-abx-nav" aria-label="On this page">
         <ol>
           {PARTS.map((p, i) => (

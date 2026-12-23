@@ -4,7 +4,7 @@ import { ArrowRightIcon } from "lucide-react";
 import { pageHref } from "../../lib/router.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 /**
- * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others, orange
+ * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others, burgundy
  * "Open" circle follows the cursor), "See it all" button and the scattering "Curious to see more?" text.
  */
 export function RecentWorks({ go }) {
@@ -196,7 +196,7 @@ export function RecentWorks({ go }) {
       for (let i = 1; i < pts.length; i++) {
         const p = pts[i];
         const o = pts[i - 1];
-        ctx.strokeStyle = `rgba(255,122,26,${p.a * 0.9})`;
+        ctx.strokeStyle = `rgba(194, 24, 76,${p.a * 0.9})`;
         ctx.lineWidth = p.a * 26 + 4;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -235,9 +235,8 @@ export function RecentWorks({ go }) {
   return (
     <section
       ref={sec}
-      className="relative"
+      className="tdp-glow relative"
       style={{
-        background: "#121214",
         color: "#fff",
       }}
     >
@@ -249,7 +248,7 @@ export function RecentWorks({ go }) {
         }}
       >
         <div ref={pin} className="tdp-rwpin">
-          <div ref={head} className="tdp-rwhead">
+          <div ref={head} className="tdp-glow tdp-rwhead">
             <h2 ref={ttl} className="tdp-rwh" aria-label="Our recent works">
               {"Our recent works".split("").map((ch, i) => (
                 <span

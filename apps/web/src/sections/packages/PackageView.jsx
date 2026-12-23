@@ -56,7 +56,7 @@ async function drawPackage(track, est, ref) {
   g.fillRect(0, 0, W, H);
   g.fillStyle = "#121214";
   g.fillRect(0, 0, W, 300);
-  g.fillStyle = "#ff7a1a";
+  g.fillStyle = "#C2184C";
   g.fillRect(0, 296, W, 8);
 
   g.fillStyle = "#ffffff";
@@ -75,7 +75,7 @@ async function drawPackage(track, est, ref) {
 
   // service
   let y = 390;
-  g.fillStyle = "#c2520b";
+  g.fillStyle = "#8F0B36";
   g.font = `500 22px ${mono}`;
   g.fillText(track.name.toUpperCase(), pad, y);
   y += 50;
@@ -115,7 +115,7 @@ async function drawPackage(track, est, ref) {
     g.fillStyle = "#6f6f76";
     g.font = `500 22px ${mono}`;
     g.fillText("MONTHLY", pad, y);
-    g.fillStyle = "#c2520b";
+    g.fillStyle = "#8F0B36";
     g.font = `700 52px ${sans}`;
     g.fillText(`${money(est.monthTotal)} / month`, pad, y + 62);
     y += 110;
@@ -240,9 +240,9 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
             Your package
           </h3>
         </div>
-        <div className="h-1 bg-[#ff7a1a]" />
+        <div className="h-1 bg-[#9B0B38] bg-fabric" />
         <div className="px-6 pb-6 pt-5 sm:px-8">
-          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.22em] text-[#c2520b]`}>
+          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.22em] text-[#8F0B36]`}>
             {track.name}
           </p>
           <ul className="mt-3 divide-y divide-black/[0.07]">
@@ -269,7 +269,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
                 <p className={`${FONT_MONO} text-[10.5px] uppercase tracking-[0.22em] text-[#6f6f76]`}>
                   Monthly
                 </p>
-                <p className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-[#c2520b]">
+                <p className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] text-[#8F0B36]">
                   {money(est.monthTotal)} / month
                 </p>
               </div>
@@ -282,7 +282,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
               type="button"
               onClick={save}
               disabled={busy}
-              className={`${btn} bg-[#121214] text-white hover:bg-[#ff7a1a] hover:text-[#121214] disabled:opacity-50`}
+              className={`${btn} bg-[#121214] text-white hover:bg-[#9B0B38] hover:bg-fabric hover:text-white disabled:opacity-50`}
             >
               <DownloadIcon className="h-4 w-4" /> {busy ? "Making picture…" : "Save as picture"}
             </button>
@@ -299,7 +299,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
             <button
               type="button"
               onClick={onSend}
-              className={`${btn} bg-[#ff7a1a] text-[#121214] hover:bg-[#121214] hover:text-white`}
+              className={`${btn} bg-[#9B0B38] bg-fabric text-white hover:bg-none hover:bg-[#121214] hover:text-white`}
             >
               Send this estimate
             </button>
@@ -309,7 +309,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
           )}
 
           {/* if e-mail fails */}
-          <div className="mt-6 rounded-[14px] border border-[#ffd2b0] bg-[#fff4ec] p-4">
+          <div className="mt-6 rounded-[14px] border border-[#EBC3CE] bg-[#FBF0F3] p-4">
             <p className="text-[14px] font-semibold">In case our e-mail form doesn't work</p>
             <p className="mt-1 text-[13.5px] leading-snug text-[#52525b]">
               Save the picture and send it to us on WhatsApp, Instagram or e-mail, with your name and number.

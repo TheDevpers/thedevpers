@@ -36,6 +36,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
   const nmBot = useRef(null);
   const mfade = useRef(null);
   const grain = useRef(null);
+  const glow = useRef(null);
   const tg = useRef(null);
   const sec = useRef(null);
   const stage = useRef(null);
@@ -369,10 +370,13 @@ export function HeroJourney({ playIntro, onDone, go }) {
       const wm = (x, y) => Math.round(x + (y - x) * wq);
       // About background: near-white paper (was a warm cream 231,227,216)
       layer.current.style.background = `rgb(${wm(mx(10, 247), 255)},${wm(mx(11, 246), 255)},${wm(mx(12, 243), 255)})`;
+      if (glow.current) {
+        glow.current.style.opacity = String(1 - lt);
+      }
       if (grain.current) {
         grain.current.style.opacity = String(lt * (1 - wq));
       }
-      nm.current.style.setProperty("--tdp-pc", `rgb(${mx(255, 201)},${mx(122, 113)},${mx(26, 58)})`);
+      nm.current.style.setProperty("--tdp-pc", `rgb(${mx(214, 155)},${mx(38, 11)},${mx(90, 56)})`);
       nm.current.style.setProperty("--tdp-nc", `rgb(${mx(255, 18)},${mx(255, 18)},${mx(255, 20)})`);
       frame.current.style.borderColor = `rgba(${mx(255, 0)},${mx(255, 0)},${mx(255, 0)},${0.35 - lt * 0.2})`;
       document.documentElement.classList.toggle(
@@ -680,6 +684,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
             transition: "opacity 1.1s ease .9s",
           }}
         >
+          {/* burgundy glow behind the hero; fades out as the page turns white */}
+          <div ref={glow} aria-hidden="true" className="tdp-glow absolute inset-0" />
           {[
             <div
               ref={grain}
@@ -764,7 +770,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                             display: "inline-block",
                             width: "2.5rem",
                             height: "1px",
-                            background: "#C9713A",
+                            background: "#8F0B36",
                             opacity: rev ? 1 : 0,
                             transition: "opacity .4s",
                           }}
@@ -778,7 +784,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                         }}
                       >
                         {Ty("One team for everything ", "#1C1A17", 32)}
-                        {Ty("tech.", "#C9713A", 32)}
+                        {Ty("tech.", "#8F0B36", 32)}
                       </h2>
                       <p
                         className={`mt-5 max-w-[440px] leading-relaxed ${narrow ? "text-[15px]" : "text-[17px]"}`}
@@ -808,7 +814,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                               }}
                             >
                               {Ty(l.word, "#1C1A17", 34)}
-                              {Ty(".", "#C9713A", 34)}
+                              {Ty(".", "#8F0B36", 34)}
                             </span>
                             <span
                               className={narrow ? "text-[13.5px]" : "text-[16px]"}
@@ -1054,9 +1060,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
         <div
           ref={wld}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="tdp-glow pointer-events-none absolute inset-0"
           style={{
-            background: "#121214",
             opacity: 0,
             zIndex: 5,
           }}
@@ -1090,7 +1095,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
               }}
             >
               {chars("Dev", 0, "var(--tdp-nc,#FFFFFF)", ph >= 5, 0)}
-              {chars("pers", 3, "var(--tdp-pc,#FF7A1A)", ph >= 5, 0)}
+              {chars("pers", 3, "var(--tdp-pc,#D6265A)", ph >= 5, 0)}
             </span>
           </h1>
         </div>
@@ -1108,7 +1113,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
             className="absolute"
             style={{
               border: "1.5px solid rgba(255,255,255,0.35)",
-              boxShadow: "0 0 40px -18px rgba(255,122,26,0.55)",
+              boxShadow: "0 0 40px -18px rgba(194, 24, 76,0.55)",
             }}
           />
         </div>
@@ -1204,7 +1209,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
                         width: "1px",
                         height: i % 5 === 0 ? "14px" : "6px",
                         marginLeft: "-0.5px",
-                        background: i / 5 <= cnt ? "#FF7A1A" : "rgba(255,255,255,0.22)",
+                        background: i / 5 <= cnt ? "#C2184C" : "rgba(255,255,255,0.22)",
                         transition: "background .25s",
                       }}
                       key={i}
@@ -1245,8 +1250,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
                   style={{
                     height: "2px",
                     width: ph >= 1 ? "100%" : "0%",
-                    background: "#FF7A1A",
-                    boxShadow: "0 0 12px rgba(255,122,26,0.7)",
+                    background: "#C2184C",
+                    boxShadow: "0 0 12px rgba(194, 24, 76,0.7)",
                     transition: "width 3s linear",
                   }}
                 />

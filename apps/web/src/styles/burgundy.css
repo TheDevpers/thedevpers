@@ -1,0 +1,109 @@
+/*
+ * The Devpers burgundy: a woven-fabric colour for the logo, buttons and big accent words,
+ * and the burgundy glow behind every black section. Both textures are cut from the brand images.
+ *   fill            var(--burg-fill)   buttons, badges, dots (white text on it)
+ *   text on black   #EA4C78            the same burgundy, brighter, so small text stays readable
+ *   text on white   #8F0B36
+ */
+:root {
+  --fabric: url("../assets/images/brand/fabric.webp");
+  --fabric-light: url("../assets/images/brand/fabric-light.webp");
+  --burg-fill: #9b0b38 var(--fabric);
+  --glow: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)), url("../assets/images/brand/glow.webp");
+}
+
+/* ---------- the glow ---------- */
+/* stays still while the page scrolls over it, so it looks like one background on the whole page */
+.tdp-glow {
+  background-color: #000;
+  background-image: var(--glow);
+  background-position: 50% 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+/* same glow inside a box of its own (menu, hero, pop-ups) */
+.tdp-glow-still {
+  background-color: #000;
+  background-image: var(--glow);
+  background-position: 50% 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+/* phones and tablets can't pin a background image, so there each black section is a window onto
+   one full-screen glow that stays put (the section's own shape clips it) */
+@media (hover: none), (max-width: 767px) {
+  .tdp-glow {
+    background-image: none;
+    background-attachment: scroll;
+  }
+  main .tdp-glow,
+  .tdp-foot.tdp-glow {
+    clip-path: inset(0);
+  }
+  /* the page itself (home hero) shows the glow placed behind the whole document */
+  #root > .tdp-glow {
+    background-color: transparent;
+  }
+  body::before,
+  main .tdp-glow::before,
+  .tdp-foot.tdp-glow::before {
+    content: "";
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #000;
+    background-image: var(--glow);
+    background-position: 50% 100%;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+}
+
+/* ---------- the logo ---------- */
+.tdp-homelogo > span,
+.tdp-wordmark > span:first-child,
+.tdp-wordmark > span:nth-child(2) {
+  background: var(--burg-fill);
+}
+.tdp-homelogo:hover > span {
+  background: #c2184c var(--fabric-light);
+}
+html.tdp-menu-open .tdp-homelogo > span {
+  background: var(--burg-fill);
+}
+.tdp-wordmark {
+  color: #ea4c78;
+}
+.tdp-tl-brandmark > span {
+  background: var(--burg-fill);
+}
+
+/* ---------- big accent words, cut from the fabric ---------- */
+.tdp-ab-h1 span,
+.tdp-ab-h2 span,
+.tdp-ab-cta p span,
+.tdp-wg-title span,
+.tdp-kt-word.last,
+.tdp-cloth,
+.tdp-wordmark > span:nth-child(3) > span:first-child {
+  color: transparent;
+  background: #c01a4e var(--fabric-light);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.tdp-ctbig em,
+.tdp-cloth-dark {
+  color: transparent;
+  background: var(--burg-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

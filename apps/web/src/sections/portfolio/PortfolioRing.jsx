@@ -200,11 +200,11 @@ export function PortfolioRing({ go, onOpen }) {
     };
   }, [u]);
   const x =
-    "underline decoration-[#ff7a1a] decoration-2 underline-offset-[6px] transition-colors hover:text-[#ff9a4d]";
+    "underline decoration-[#C2184C] decoration-2 underline-offset-[6px] transition-colors hover:text-[#EA4C78]";
   return (
     <section
       ref={t}
-      className="relative z-[1] text-[#FFFFFF]"
+      className="tdp-glow relative z-[1] text-[#FFFFFF]"
       style={{
         height: "320vh",
       }}
@@ -231,7 +231,7 @@ export function PortfolioRing({ go, onOpen }) {
                 }
                 onMouseEnter={() => (c.current = true)}
                 onMouseLeave={() => (c.current = false)}
-                className={`tdp-rc absolute left-0 top-0 outline-none [transform-style:preserve-3d] focus-visible:[&>div:first-child]:ring-4 focus-visible:[&>div:first-child]:ring-[#ff7a1a] ${v.t ? "cursor-pointer" : ""}`}
+                className={`tdp-rc absolute left-0 top-0 outline-none [transform-style:preserve-3d] focus-visible:[&>div:first-child]:ring-4 focus-visible:[&>div:first-child]:ring-[#C2184C] ${v.t ? "cursor-pointer" : ""}`}
                 key={v.t ? v.t.name : v.word}
               >
                 <RingFace c={v} />
@@ -250,12 +250,12 @@ export function PortfolioRing({ go, onOpen }) {
             Scroll to explore
           </span>
           <span className="relative h-10 w-px overflow-hidden bg-white/10">
-            <span className="absolute inset-0 bg-gradient-to-b from-[#ffb27a] to-[#ff7a1a] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
+            <span className="absolute inset-0 bg-gradient-to-b from-[#F2A0B8] to-[#C2184C] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
           </span>
         </div>
         <div
           ref={l}
-          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-[#040506] via-[#040506]/90 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
+          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
           style={{
             opacity: 0,
           }}
@@ -285,7 +285,7 @@ export function PortfolioRing({ go, onOpen }) {
             <span
               className={`${FONT_MONO} flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff7a1a] motion-safe:animate-pulse" />{" "}
+              <span className="h-1.5 w-1.5 rounded-full bg-[#9B0B38] bg-fabric motion-safe:animate-pulse" />{" "}
               <span className="only-fine">Click</span>
               <span className="only-touch">Tap</span> a client to hear their story
             </span>

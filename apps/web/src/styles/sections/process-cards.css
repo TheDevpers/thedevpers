@@ -18,7 +18,7 @@
 .tdp-pc.on .tdp-pc-card {
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 50px 120px -40px rgba(255, 140, 50, 0.45);
+    0 50px 120px -40px rgba(194, 24, 76, 0.45);
 }
 
 /* curtain: the photo is uncovered from the bottom up the first time the card scrolls in */
@@ -51,9 +51,9 @@
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgba(255, 220, 180, 0.28) 48%,
+    rgba(255, 205, 218, 0.28) 48%,
     rgba(255, 255, 255, 0.45) 50%,
-    rgba(255, 220, 180, 0.28) 52%,
+    rgba(255, 205, 218, 0.28) 52%,
     transparent 60%
   );
   transform: translateX(-70%);
@@ -73,7 +73,7 @@
   }
 }
 
-/* step number: outlined at rest, solid orange when lit */
+/* step number: outlined at rest, solid burgundy when lit */
 .tdp-pc-num {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
@@ -82,8 +82,8 @@
     -webkit-text-stroke-color 0.8s ease;
 }
 .tdp-pc.on .tdp-pc-num {
-  color: #ff7a1a;
-  -webkit-text-stroke-color: #ff7a1a;
+  color: #EA4C78;
+  -webkit-text-stroke-color: #C2184C;
 }
 
 /* text rises in line by line when lit */
@@ -108,12 +108,12 @@
   transition-delay: 0.24s;
 }
 
-/* orange line fills when lit */
+/* burgundy line fills when lit */
 .tdp-pc-bar::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #ff7a1a;
+  background: var(--burg-fill);
   transform-origin: left;
   transform: scaleX(0);
   transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;

@@ -9,7 +9,7 @@ import { photo } from "../services/servicePhotos.js";
  * a short line over a dark fade.
  *  - Scrolling in: the photo is revealed like a curtain lifting.
  *  - When the bike's headlight reaches it ("lit"): the photo develops from dark grey to full
- *    colour, a beam of light sweeps across, the text rises in and an orange line fills.
+ *    colour, a beam of light sweeps across, the text rises in and an burgundy line fills.
  *  - Hover: the photo drifts slightly toward the pointer.
  *  - Click / tap: a frosted "What you get" panel slides up with the deliverables.
  */
@@ -66,7 +66,7 @@ export const ProcessCard = forwardRef(function ProcessCard({ step, index, lit, o
         }}
         onFocus={onHover}
         onBlur={onLeave}
-        className="tdp-pc-card relative h-full w-full cursor-pointer overflow-hidden rounded-[26px] bg-[#0f0f11] outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+        className="tdp-pc-card relative h-full w-full cursor-pointer overflow-hidden rounded-[26px] bg-[#0f0f11] outline-none focus-visible:ring-2 focus-visible:ring-[#C2184C] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
       >
         {/* photo */}
         <div className="tdp-pc-photo absolute inset-0">
@@ -99,7 +99,7 @@ export const ProcessCard = forwardRef(function ProcessCard({ step, index, lit, o
 
         {/* bottom: tag, title, line */}
         <div className="tdp-pc-text absolute inset-x-0 bottom-0 p-6 sm:p-7">
-          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.22em] text-[#FF9A4D]`}>
+          <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.22em] text-[#EA4C78]`}>
             {step.tag} · {step.meta}
           </p>
           <h2 className="mt-2 text-[clamp(2rem,3.2vw,2.9rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white">
@@ -118,13 +118,13 @@ export const ProcessCard = forwardRef(function ProcessCard({ step, index, lit, o
 
         {/* what you get (slides up on click / tap) */}
         <div className="tdp-pc-more absolute inset-x-3 bottom-3 rounded-[20px] border border-white/15 bg-[#121214]/80 p-5 text-white backdrop-blur-xl sm:p-6">
-          <p className={`${FONT_MONO} text-[10.5px] uppercase tracking-[0.2em] text-[#FF9A4D]`}>
+          <p className={`${FONT_MONO} text-[10.5px] uppercase tracking-[0.2em] text-[#EA4C78]`}>
             Step {n} · What you get
           </p>
           <ul className="mt-3 space-y-2.5">
             {step.deliverables.map((d) => (
               <li key={d} className="flex items-start gap-3 text-[14.5px]">
-                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#FF7A1A] text-[#121214]">
+                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#9B0B38] bg-fabric text-white">
                   <CheckIcon className="h-3 w-3" strokeWidth={3} />
                 </span>
                 {d}

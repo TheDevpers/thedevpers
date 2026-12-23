@@ -14,7 +14,7 @@ import {
 export const SERVICES = [
   {
     code: "TDP-01",
-    color: "#F6C493",
+    color: "#E9B3C2",
     kind: "Build",
     title: "Business Websites",
     sub: "Fast sites that win customers",

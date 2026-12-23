@@ -107,7 +107,7 @@
   filter: saturate(0.55);
 }
 .tdp-rwc:focus-visible .tdp-rwi {
-  outline: 2px solid #ff7a1a;
+  outline: 2px solid #C2184C;
   outline-offset: 4px;
 }
 .tdp-rwt {
@@ -138,8 +138,8 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: #ff7a1a;
-  color: #121214;
+  background: var(--burg-fill);
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -168,7 +168,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #ff7a1a;
+  background: var(--burg-fill);
   transform: scale(0);
   transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
   z-index: -1;
@@ -203,9 +203,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 1.2rem;
-  border: 1px solid #ff7a1a;
+  border: 1px solid #C2184C;
   border-radius: 999px;
-  color: #ff7a1a;
+  color: #EA4C78;
   font:
     500 0.9rem "Bricolage Grotesque",
     sans-serif;
@@ -216,8 +216,8 @@
 }
 .tdp-rwall:hover,
 .tdp-rwall:focus-visible {
-  background: #ff7a1a;
-  color: #121214;
+  background: var(--burg-fill);
+  color: #fff;
   outline: none;
 }
 .tdp-rwq {
@@ -241,7 +241,7 @@
 }
 .tdp-rwmail:hover,
 .tdp-rwmail:focus-visible {
-  color: #ff7a1a;
+  color: #EA4C78;
   outline: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -269,7 +269,7 @@
 }
 @keyframes tdp-rwch {
   0% {
-    color: #ff7a1a;
+    color: #EA4C78;
   }
   100% {
     color: #fff;
@@ -283,7 +283,7 @@
   bottom: 0.02em;
   width: max(2px, 0.05em);
   margin-left: 0.04em;
-  background: #ff7a1a;
+  background: var(--burg-fill);
   animation: tdp-blink 1s steps(1) infinite;
 }
 .tdp-rwch.cur:not(.on)::after {
@@ -333,7 +333,9 @@
   z-index: 5;
   padding-top: clamp(5rem, 7vw, 6.5rem);
   padding-bottom: clamp(1.75rem, 3vw, 2.8rem);
-  background: linear-gradient(#121214 calc(100% - 1.5rem), rgba(18, 18, 20, 0));
+  /* carries the same glow as the section, so tiles vanish under it without a visible box */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent);
 }
 .tdp-rwpin .tdp-rwg {
   margin-top: 0;
@@ -396,6 +398,6 @@
 
 /* live website link on a recent-work card */
 .tdp-rwlink {
-  color: #ff7a1a;
+  color: #EA4C78;
   white-space: nowrap;
 }

@@ -9,7 +9,7 @@
 }
 @keyframes tdp-ch-in {
   0% {
-    color: #d98e5c;
+    color: #C2184C;
   }
   100% {
     color: var(--c);
