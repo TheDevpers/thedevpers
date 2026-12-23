@@ -7,7 +7,10 @@
  *   small text         warm white #F6ECE7 on black, #8F0B36 on white (dark burgundy is unreadable
  *                      at small sizes on black, so small labels sit on a fabric tag instead)
  */
+/* the background's own colours, left to right; used for accent words and the logo on black */
 :root {
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --tints: linear-gradient(95deg, #2f95d6 0%, #8f82d0 24%, #a5124a 50%, #d42a34 72%, #ff5a1f 100%);
   --weave: url("../assets/images/brand/fabric.webp");
   --sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 34%),
     linear-gradient(345deg, rgba(255, 122, 26, 0.15), rgba(255, 122, 26, 0) 42%);
@@ -206,12 +209,13 @@ html.tdp-menu-open .tdp-homelogo > span {
   -webkit-text-stroke-color: rgba(255, 255, 255, 0.28);
 }
 
-/* ---------- the name "The Devpers": bold serif, wherever it stands as a label ---------- */
+/* ---------- the name "The Devpers": the serif, wherever it stands as a label ---------- */
 .tdp-name.tdp-name,
 .tdp-name.tdp-name * {
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif !important;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--serif) !important;
+  font-weight: 500;
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -0.025em;
 }
 .tdp-brandcur-tag.tdp-name {
   font-size: 15px;
@@ -242,4 +246,97 @@ h1.tdp-name .tdp-cloth {
 .tdp-ab-values .t,
 .tdp-ab-cardin p {
   color: rgba(255, 255, 255, 0.84);
+}
+
+/* ================= type on the black sections: the serif (Newsreader) =================
+   Everything there except tiny labels, tags and buttons, which stay in the site's sans. */
+main .tdp-glow.tdp-glow *,
+.tdp-foot.tdp-glow *,
+.tdp-mn.tdp-glow-still *,
+.tdp-glow-still.mt-20 * {
+  font-family: var(--serif) !important;
+  font-variation-settings: "opsz" 24;
+}
+main .tdp-glow.tdp-glow :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .tdp-pc-num, .a),
+.tdp-foot .tdp-footmark,
+.tdp-mn :is(.tdp-mn-word, .tdp-mn-title),
+.tdp-glow-still.mt-20 :is(h2, h3) {
+  font-weight: 400 !important;
+  font-variation-settings: "opsz" 36;
+  letter-spacing: -0.022em !important;
+}
+main .tdp-glow.tdp-glow :is(h1, h2) {
+  line-height: 1.03;
+}
+/* the names of pages in the menu read as words, not capitals */
+.tdp-mn .tdp-mn-word {
+  text-transform: none;
+  line-height: 0.98;
+}
+/* small labels, tags and buttons keep the sans so they stay crisp */
+main .tdp-glow.tdp-glow
+  :is(.tdp-ab-eyebrow, .tdp-wg-eyebrow, .tdp-wg-cat, .tdp-wg-concept, .tdp-wg-ph *, .tdp-ab-pillar li, .tdp-ab-btn, .tdp-tl-label span, .tdp-tl-hint, .tdp-rwph *, .tdp-rwall, button.rounded-full, .uppercase, .uppercase *),
+main .tdp-glow.tdp-glow .tdp-wg-tabs *,
+.tdp-foot.tdp-glow .uppercase,
+.tdp-foot .tdp-wordmark > span:nth-child(3) > span:nth-child(2),
+.tdp-mn.tdp-glow-still :is(.tdp-mn-eyebrow, .tdp-mn-points li, .tdp-mn-go, .uppercase, .uppercase *) {
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif !important;
+  font-variation-settings: normal;
+}
+
+/* accent words on black: the background's colours (thin letters in plain dark burgundy would vanish) */
+main .tdp-glow :is(.tdp-ab-h1 > span, .tdp-ab-h2 span, .tdp-ab-cta p span, .tdp-wg-title span, .tdp-cloth, .tdp-rwmail:hover),
+.tdp-mn-link:hover .tdp-mn-word,
+.tdp-mn-link:focus-visible .tdp-mn-word,
+.tdp-mn-link.here .tdp-mn-word,
+.tdp-name-tint {
+  color: transparent;
+  background: var(--tints);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.tdp-name-tint {
+  background-image: linear-gradient(95deg, #c01c48, #ff5a1f);
+}
+/* "pers" on the home screen and "WORK" on Process are separate letters: one blend runs across them */
+h1 .tdp-cloth.tdp-cloth.tdp-cloth {
+  --n: 4;
+  --k: 0;
+  background: linear-gradient(95deg, #4a8fd6, #9a7fcf 26%, #b0144a 52%, #e0352f 74%, #ff5a1f) calc(var(--k) / (var(--n) - 1) * 100%) 0 /
+    calc(var(--n) * 100%) 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(3) {
+  --k: 1;
+}
+h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(2) {
+  --k: 2;
+}
+h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(1) {
+  --k: 3;
+}
+/* on the white part of Home the name goes back to burgundy fabric */
+html.tdp-light h1.tdp-name .tdp-cloth.tdp-cloth.tdp-cloth {
+  background: var(--burg-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* the service names floating around the home hero */
+body .tdp-hw {
+  font-family: var(--serif) !important;
+  font-weight: 400;
+}
+/* the serif has smaller letters than the sans: this evens out the reading size of running text */
+main .tdp-glow.tdp-glow :is(p, li, a, .tdp-tl-team, .tdp-rwt .b, .tdp-wg-kind, .tdp-ab-kind, .tdp-ab-values .t),
+.tdp-foot.tdp-glow :is(p, li, a, h4, span),
+.tdp-mn.tdp-glow-still :is(.tdp-mn-text, .tdp-mn-foot a),
+.tdp-glow-still.mt-20 p {
+  font-size-adjust: 0.49;
+}
+main .tdp-glow.tdp-glow :is(.tdp-ab-eyebrow, .tdp-wg-eyebrow, .tdp-ab-btn, .tdp-ab-pillar li, .tdp-tl-hint, .uppercase, .tdp-ab-cta p),
+.tdp-foot .tdp-footmark span,
+.tdp-foot .tdp-wordmark span,
+.tdp-foot .uppercase {
+  font-size-adjust: none;
 }

@@ -11,7 +11,7 @@ const WORDS = [
 ];
 const EVERY = 3000; // a new word every 3 s
 const LIFE = 4600; // how long each word stays (pop in, hold, fade out)
-const FONT = '500 {S}px "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif';
+const FONT = '400 {S}px "Newsreader", Georgia, serif';
 
 /**
  * Soft grey service words that pop up one by one around the hero, at random spots

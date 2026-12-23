@@ -21,7 +21,7 @@ export function Wordmark({ size = 30, className = "", style }) {
           className="tdp-name"
           style={{ fontSize: "1em", letterSpacing: "-0.01em", lineHeight: 1 }}
         >
-          thedevpers
+          thedev<span className="tdp-name-tint">pers</span>
         </span>
         <span
           className="font-['Manrope',ui-sans-serif,system-ui,sans-serif] font-bold uppercase"
