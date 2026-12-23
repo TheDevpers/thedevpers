@@ -1,6 +1,6 @@
 /*
  * The Devpers burgundy: a dark woven-fabric colour for the logo, buttons, hovers and big accent
- * words, and the burgundy glow behind every black section. No light/pink burgundy anywhere.
+ * words, and the blue, burgundy and orange glow behind every black section. No light/pink burgundy anywhere.
  * A faint white and orange sheen sits on the fabric (--sheen); keep it subtle.
  *   fill, tag, hover   var(--burg-fill)   always with white text
  *   big words          .tdp-cloth
@@ -15,11 +15,19 @@
   --burg-fill: var(--sheen), var(--weave) #9b0b38;
   --burg-text: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 14%, rgba(255, 255, 255, 0) 42%),
     linear-gradient(0deg, rgba(255, 122, 26, 0.18) 14%, rgba(255, 122, 26, 0) 46%), var(--weave) #9b0b38;
-  --glow: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.22)),
-    radial-gradient(26% 16% at 74% 103%, rgba(255, 122, 26, 0.09), rgba(255, 122, 26, 0)),
-    url("../assets/images/brand/glow.webp");
-  /* the glow stays in the lower part of the screen; raise the 58% to let it climb higher */
-  --glow-size: cover, cover, 100% 58%;
+  --glow: linear-gradient(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.16)), url("../assets/images/brand/glow.webp");
+  /* the glow stays in the lower part of the screen; raise the 54% to let it climb higher */
+  --glow-size: cover, 100% 54%;
+  /* the logo: the burgundy weave with tints of the background's blue, lilac and orange */
+  --logo-fill: linear-gradient(
+      100deg,
+      rgba(38, 128, 190, 0.78) 0%,
+      rgba(132, 104, 178, 0.5) 24%,
+      rgba(155, 11, 56, 0) 46%,
+      rgba(155, 11, 56, 0) 60%,
+      rgba(255, 84, 24, 0.82) 100%
+    ),
+    var(--weave) #9b0b38;
 }
 
 /* ---------- the glow ---------- */
@@ -44,7 +52,7 @@
    one full-screen glow that stays put (the section's own shape clips it) */
 @media (hover: none), (max-width: 767px) {
   :root {
-    --glow-size: cover, cover, auto 58%;
+    --glow-size: cover, 125% 50%;
   }
   .tdp-glow {
     background-image: none;
@@ -80,23 +88,25 @@
 /* ---------- the logo ---------- */
 .tdp-homelogo > span,
 .tdp-wordmark > span:first-child,
-.tdp-wordmark > span:nth-child(2) {
-  background: var(--burg-fill);
+.tdp-wordmark > span:nth-child(2),
+.group:hover .tdp-footicon {
+  background: var(--logo-fill);
 }
 .tdp-homelogo:hover > span {
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.18), rgba(255, 122, 26, 0.28)), var(--weave) #9b0b38;
+  background: var(--logo-fill);
+  filter: brightness(1.25);
 }
 html.tdp-onsky .tdp-homelogo > span {
   background: #fff;
 }
 html.tdp-menu-open .tdp-homelogo > span {
-  background: var(--burg-fill);
+  background: var(--logo-fill);
 }
 .tdp-wordmark {
   color: #f6ece7;
 }
 .tdp-tl-brandmark > span {
-  background: var(--burg-fill);
+  background: var(--logo-fill);
 }
 
 /* ---------- big accent words, cut from the fabric ---------- */
@@ -223,4 +233,13 @@ html.tdp-light h1.tdp-name > span:nth-child(2) {
 h1.tdp-name .tdp-cloth {
   padding-bottom: 0.3em;
   margin-bottom: -0.3em;
+}
+
+/* small grey text that sits over the bright lower part of the glow */
+.tdp-foot .text-xs,
+.tdp-rwt .b,
+.tdp-wg-kind,
+.tdp-ab-values .t,
+.tdp-ab-cardin p {
+  color: rgba(255, 255, 255, 0.84);
 }
