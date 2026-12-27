@@ -18,7 +18,7 @@ sections/
   services/              ServiceShelf (bookshelf), BookCover, BookSpine, Wafer, ServiceDetail
   portfolio/             PortfolioRing (3D ring), RingCard, ProjectDetail, ProjectGallery
 components/
-  layout/                Intro (loading screen), MenuNav (navbar; Menu button + menu on phones), DevBot (Dev the robot helper; his answers come from data/dev.js, no server or outside AI), HomeLogo, PageCurtain, Footer
+  layout/                Intro (loading screen), MenuNav (navbar; Menu button + menu on phones), DevBot (Dev the robot helper; his answers come from data/dev.js, no server or outside AI), HomeLogo, PageCurtain, Footer, FooterMark (the big outlined name with Dev and the ball on it)
   contact/               ContactSheet (used on Home and as the Contact page)
   brand/                 BrandMark + brand PNG assets
   (packages UI lives in sections/packages: service cards, type pop-up, slingshot tech stack)

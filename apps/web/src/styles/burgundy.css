@@ -40,8 +40,7 @@ body {
 /* ---------- the logo ---------- */
 .tdp-homelogo > span,
 .tdp-wordmark > span:first-child,
-.tdp-wordmark > span:nth-child(2),
-.group:hover .tdp-footicon {
+.tdp-wordmark > span:nth-child(2) {
   background: var(--logo-fill);
 }
 .tdp-homelogo:hover > span {
@@ -193,7 +192,7 @@ main .tdp-glow.tdp-glow *,
 main
   .tdp-glow.tdp-glow
   :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .tdp-pc-num, .a),
-.tdp-foot .tdp-footmark,
+.tdp-foot.tdp-glow .tdp-footmark :is(text, tspan),
 .tdp-mn :is(.tdp-mn-word, .tdp-mn-title),
 .tdp-glow-still.mt-20 :is(h2, h3) {
   font-weight: 400 !important;
@@ -307,7 +306,7 @@ main
     .uppercase,
     .tdp-ab-cta p
   ),
-.tdp-foot .tdp-footmark span,
+.tdp-foot .tdp-footmark :is(text, tspan, span),
 .tdp-foot .tdp-wordmark span,
 .tdp-foot .uppercase {
   font-size-adjust: none;

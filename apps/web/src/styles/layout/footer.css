@@ -1,8 +1,4 @@
-/* Full-height footer + outlined wordmark with burgundy hover glow. */
-.group:hover .tdp-footmark {
-  -webkit-text-stroke: 1px rgba(155, 11, 56, 0.9);
-  filter: drop-shadow(0 0 10px rgba(155, 11, 56, 0.55)) drop-shadow(0 0 28px rgba(155, 11, 56, 0.3));
-}
+/* Full-height footer. */
 .tdp-foot {
   min-height: 100svh;
   display: flex;
@@ -12,35 +8,43 @@
 .tdp-foot > div:first-child {
   padding-top: clamp(5rem, 14vh, 9rem) !important;
 }
-.tdp-footmark {
-  font-size: clamp(2.4rem, 6.6vw, 7rem) !important;
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.42) !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.28em;
-}
-.tdp-footicon {
-  height: 0.86em !important;
-  width: auto !important;
-  color: rgba(255, 255, 255, 0.42);
-  transition:
-    color 0.7s,
-    filter 0.7s;
-  flex: none;
-}
-.group:hover .tdp-footmark {
-  -webkit-text-stroke: 1.2px rgba(155, 11, 56, 0.95) !important;
-}
-.group:hover .tdp-footicon {
-  color: #f6ece7;
-  filter: drop-shadow(0 0 10px rgba(155, 11, 56, 0.55)) drop-shadow(0 0 28px rgba(155, 11, 56, 0.3));
-}
 
-/* Phones: the big outlined wordmark fits the screen width. */
+/* the big outlined name with Dev and the ball on it (FooterMark.jsx) */
+.tdp-footmark {
+  user-select: none;
+  padding: 8rem 1.5rem clamp(1rem, 3vh, 2.5rem);
+}
+.tdp-footmark > div {
+  position: relative;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+.tdp-footmark svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+/* the outline lies behind the dark filling, so no lines cross inside the letters */
+.tdp-footmark :is(text, path) {
+  fill: var(--dark);
+  paint-order: stroke;
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.tdp-footmark text {
+  font-size: 200px;
+  white-space: pre;
+}
+.tdp-footmark .hs-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.tdp-footmark .hs-speech.hs-speech * {
+  font-size-adjust: none;
+}
 @media (max-width: 699px) {
   .tdp-footmark {
-    font-size: 10.4vw !important;
-    gap: 0.22em;
+    padding: 6rem 1rem 1.5rem;
   }
 }

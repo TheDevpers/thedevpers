@@ -1,13 +1,13 @@
-import { BrandMark } from "../brand/BrandMark.jsx";
 import { Wordmark } from "../brand/Wordmark.jsx";
 import { EMAIL, EMAIL_2, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { InstagramIcon } from "lucide-react";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
+import { FooterMark } from "./FooterMark.jsx";
 import { NavLink } from "../ui/NavLink.jsx";
 import { FOOTER_LINKS } from "../../data/navigation.js";
-import { CONTAINER, FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
+import { CONTAINER, FONT_MONO } from "../../lib/theme.js";
 /**
- * Full-height site footer: links, contact e-mail, TD icon + outlined wordmark that glows burgundy on hover.
+ * Full-height site footer: links, contact e-mail, and the big outlined name with Dev and the ball on it (FooterMark).
  */
 export function Footer({ go }) {
   return (
@@ -115,14 +115,7 @@ export function Footer({ go }) {
           </div>
         </div>
       </div>
-      <div className="group select-none overflow-hidden px-[6vw] pb-[2vw] pt-4" aria-hidden="true">
-        <div
-          className={`${FONT_DISPLAY} whitespace-nowrap text-center text-[8.4vw] font-semibold leading-[1] tracking-[-0.05em] text-transparent transition-all duration-700 [-webkit-text-stroke:1px_rgba(255,255,255,0.18)] tdp-footmark`}
-        >
-          <BrandMark mono={true} className="tdp-footicon" />
-          <span className="tdp-name">The Devpers</span>
-        </div>
-      </div>
+      <FooterMark />
       <div className="border-t border-white/5">
         <div
           className={`${CONTAINER} flex flex-col items-center justify-between gap-3 py-6 text-xs text-[#A1A1AA] sm:flex-row`}

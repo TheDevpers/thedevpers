@@ -36,8 +36,8 @@ const SEATED = { ...SIT, handB: [142, -150, -1.1], look: 0 };
 
 const SAY = {
   hello: [
-    "Hello, I am Dev from The Devpers.",
-    "Welcome to The Devpers!",
+    "Hello, I am Dev from The\u00a0Devpers.",
+    "Welcome to The\u00a0Devpers!",
     "We design, build and market brands online.",
     "Scroll down, I will push the ball.",
   ],
