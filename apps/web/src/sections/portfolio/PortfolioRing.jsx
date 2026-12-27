@@ -2,7 +2,6 @@ import { useEffect, useRef } from "react";
 import { tdMark } from "../../components/brand/assets.js";
 import { NavLink } from "../../components/ui/NavLink.jsx";
 import { TESTIMONIALS } from "../../data/testimonials.js";
-import { NodeField } from "../../components/ui/NodeField.jsx";
 import { useInView } from "../../hooks/useInView.js";
 import { clamp01, easeInOutCubic, lerp } from "../../lib/math.js";
 import { FONT_DISPLAY, FONT_MONO, FONT_SERIF } from "../../lib/theme.js";
@@ -38,6 +37,7 @@ function RingFace({ c }) {
         className="tdp-rc-img absolute inset-0 h-full w-full object-cover"
       />
       <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      <span className="tdp-rc-shade absolute inset-0 bg-black" />
       <span className="tdp-rc-label absolute inset-x-0 bottom-0 p-[0.6em] text-white">
         <span className={`${FONT_MONO} block text-[0.24em] uppercase tracking-[0.2em] text-white/70`}>
           {c.t ? c.t.kind : "We do"}
@@ -82,6 +82,15 @@ export function PortfolioRing({ go, onOpen }) {
     let L = v.__auto || 0;
     let y = performance.now();
     let C = 0;
+    // cards light up only when the mouse really moves, never because the page scrolled under it
+    let hot = false;
+    let mouse = { x: -1, y: -1 };
+    const heat = (on) => {
+      if (on !== hot) {
+        hot = on;
+        w.classList.toggle("hot", on);
+      }
+    };
     const P = () => {
       const X = h.clientWidth;
       const re = h.clientHeight;
@@ -116,11 +125,11 @@ export function PortfolioRing({ go, onOpen }) {
     const k = (X) => {
       const { R, P: Ze, o: ue } = m;
       const Ae = F();
-      const Fe = Math.min(50, X - y);
+      const Fe = Math.min(50, Math.max(0, X - y));
       y = X;
       const be = easeInOutCubic(clamp01((Ae - 0.02) / 0.5));
       const ye = clamp01((Ae - 0.52) / 0.48);
-      if (!f && !c.current) {
+      if (!f && !(c.current && hot)) {
         L -= Fe * 0.008;
       }
       v.__auto = L;
@@ -136,7 +145,9 @@ export function PortfolioRing({ go, onOpen }) {
         }
       };
       io(r.current, 1 - clamp01(Ae / 0.03));
-      io(l.current, clamp01((be - 0.85) / 0.15));
+      // the line at the bottom: gone before the projects push the ring up
+      const gone = clamp01((h.clientHeight - v.getBoundingClientRect().bottom) / (h.clientHeight * 0.14));
+      io(l.current, clamp01((be - 0.85) / 0.15) * (1 - gone));
       if (be < 1) {
         const _ = lerp(-22, 0, be);
         const Pe = lerp(-9, 0, be);
@@ -185,7 +196,17 @@ export function PortfolioRing({ go, onOpen }) {
     if (u) {
       C = requestAnimationFrame(b);
     }
-    const E = () => k(performance.now());
+    const E = () => {
+      heat(false);
+      k(performance.now());
+    };
+    const M = (e) => {
+      if (e.pointerType === "mouse" && (e.clientX !== mouse.x || e.clientY !== mouse.y)) {
+        mouse = { x: e.clientX, y: e.clientY };
+        heat(true);
+      }
+    };
+    v.addEventListener("pointermove", M, { passive: true });
     window.addEventListener("scroll", E, {
       passive: true,
     });
@@ -197,6 +218,8 @@ export function PortfolioRing({ go, onOpen }) {
     return () => {
       cancelAnimationFrame(C);
       window.removeEventListener("scroll", E);
+      v.removeEventListener("pointermove", M);
+      heat(false);
       j.disconnect();
     };
   }, [u]);
@@ -204,13 +227,13 @@ export function PortfolioRing({ go, onOpen }) {
   return (
     <section
       ref={t}
-      className="tdp-glow relative z-[1] text-[#FFFFFF]"
+      data-flow=""
+      className="tdp-onnodes tdp-glow relative z-[1] text-[#FFFFFF]"
       style={{
         height: "320vh",
       }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        <NodeField />
         <div
           ref={a}
           className="absolute inset-0"

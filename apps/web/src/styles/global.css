@@ -332,26 +332,35 @@
 
 /* Works ring + testimonial boxes: photos rest slightly dim; the hovered card brightens and
    shows its label while the others dim and blur */
-.tdp-rc-img,
 .tdp-tb-img {
   filter: brightness(0.78) saturate(0.95);
   transition:
     filter 0.45s ease,
     transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.tdp-rc-face,
 .tdp-tb {
   transition:
     filter 0.45s ease,
     opacity 0.45s ease;
 }
-.tdp-rc:hover .tdp-rc-img,
 .tdp-tb:hover .tdp-tb-img {
   filter: brightness(1.08) saturate(1.1);
   transform: scale(1.06);
 }
-.tdp-ring:has(.tdp-rc:hover) .tdp-rc:not(:hover) .tdp-rc-face {
-  filter: brightness(0.4) blur(3px);
+/* Works ring: a black sheet over each photo makes it lighter or darker. (Filters and blur on turning
+   3D cards made the browser redraw them all the time: photos flickered and lost pieces.) */
+.tdp-rc {
+  will-change: transform;
+}
+.tdp-rc-shade {
+  opacity: 0.22;
+  transition: opacity 0.45s ease;
+}
+.tdp-ring.hot:has(.tdp-rc:hover) .tdp-rc-shade {
+  opacity: 0.6;
+}
+.tdp-ring.hot .tdp-rc:hover .tdp-rc-shade {
+  opacity: 0;
 }
 .tdp-tb-grid:has(.tdp-tb:hover) .tdp-tb:not(:hover) {
   filter: blur(2px);
@@ -365,7 +374,7 @@
       opacity 0.35s ease,
       transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .tdp-rc:hover .tdp-rc-label {
+  .tdp-ring.hot .tdp-rc:hover .tdp-rc-label {
     opacity: 1;
     transform: none;
   }

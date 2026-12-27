@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { NodeField } from "../components/ui/NodeField.jsx";
 import { PortfolioRing } from "../sections/portfolio/PortfolioRing.jsx";
 import { WorksGallery } from "../sections/portfolio/WorksGallery.jsx";
 import { OPEN_TESTIMONIAL_KEY } from "./TeamPage.jsx";
@@ -14,6 +15,8 @@ export function PortfolioPage({ go }) {
   };
   return (
     <Fragment>
+      {/* one background behind the whole page: it stands still while everything scrolls over it */}
+      <NodeField className="pinned" />
       <PortfolioRing go={go} onOpen={openTestimonial} />
       <WorksGallery />
     </Fragment>

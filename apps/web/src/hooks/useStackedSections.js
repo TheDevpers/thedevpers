@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 /**
  * Makes each <section> in <main data-stack> sticky so the next one slides over it like a page.
+ * A section with data-flow is left out: it just scrolls away.
  */
 export function useStackedSections(e) {
   useEffect(() => {
@@ -8,7 +9,9 @@ export function useStackedSections(e) {
     if (!t) {
       return;
     }
-    const a = [...t.querySelectorAll(":scope > section, :scope > div > section")];
+    const a = [...t.querySelectorAll(":scope > section, :scope > div > section")].filter(
+      (d) => !d.hasAttribute("data-flow"),
+    );
     const o = () => {
       const i = window.innerHeight;
       a.forEach((d) => {

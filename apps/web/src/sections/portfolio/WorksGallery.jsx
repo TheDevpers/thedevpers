@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRightIcon } from "lucide-react";
-import { NodeField } from "../../components/ui/NodeField.jsx";
 import { WORKS, WORK_CATEGORIES, linkLabel, projectLink } from "../../data/projects.js";
 
 const LABEL = Object.fromEntries(WORK_CATEGORIES.map((c) => [c.id, c.label]));
@@ -94,8 +93,11 @@ export function WorksGallery() {
   const tabs = [{ id: "all", label: "All" }, ...WORK_CATEGORIES];
   const list = cat === "all" ? WORKS : WORKS.filter((w) => w.category === cat);
   return (
-    <section ref={sec} className="tdp-wg relative z-[2] tdp-glow text-white" aria-labelledby="tdp-wg-title">
-      <NodeField className="pinned" />
+    <section
+      ref={sec}
+      className="tdp-wg tdp-onnodes relative z-[2] tdp-glow text-white"
+      aria-labelledby="tdp-wg-title"
+    >
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
         <div ref={head} className="tdp-wg-head">
           <p className="tdp-wg-eyebrow">Our work</p>

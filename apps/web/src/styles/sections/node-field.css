@@ -16,6 +16,10 @@
   width: 100%;
   height: 100%;
 }
+/* sections that show it: no black of their own */
+main .tdp-onnodes.tdp-onnodes {
+  background: none;
+}
 /* stays on screen while the page scrolls over it, and takes no space */
 .tdp-nodes.pinned {
   position: sticky;
