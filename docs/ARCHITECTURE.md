@@ -36,10 +36,12 @@ assets/                  brand PNGs, service photos, project photo slot
 Lenis glides the real scrollbar; GSAP ScrollTrigger ties every scene to it (`story/motion.js`).
 1. `HomeHero`: loading screen (Code, Create, Elevate, the icon, 0-10), then the small name, the phrase and two buttons
    over a row of shapes. Moving backgrounds (flying nodes, grid, dots) are `story/Field.jsx`.
-2. Scenes, top to bottom: About (ring), Build (tube), Steps (wheel stays, steps go by), AnyScreen,
-   Market (paper plane, tube), Brand (rings), Works (pictures at different speeds), Safe (towers),
+2. Scenes, top to bottom: About (square frame), Build (tube), Steps (wheel stays, steps go by), AnyScreen,
+   Market (paper plane, then the bars), Brand (boards), Works (pictures at different speeds), Safe (towers),
    Ready (the ball becomes the full stop), Cards (white).
-Shapes are drawn once (`story/art.jsx`); scrolling only changes transform, opacity and clip-path.
+The ball leaves each scene over the side of the screen and comes back from that side in the next one
+(`story/route.js`: every scene lists its legs). Not in Works.
+Scrolling changes transform, opacity and clip-path; only the square frame (`story/art.jsx`) is drawn again as it turns.
 With "reduce motion" switched on nothing moves and everything is still readable.
 
 ## Conventions

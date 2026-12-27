@@ -112,8 +112,7 @@ html.lenis body {
 }
 .hs-shape,
 .hs-flower,
-.hs-hop-x,
-.hs-hop-y {
+.hs-hopper {
   display: block;
   width: 100%;
   height: 100%;
@@ -249,6 +248,7 @@ html.lenis body {
 
 /* ---------- shared ---------- */
 .hs-ball {
+  pointer-events: none;
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -384,10 +384,24 @@ html.lenis body {
   width: 92px;
   z-index: 1;
 }
-.hs-stage .hs-ball.huge {
-  left: -60px;
-  top: -60px;
-  width: 120px;
+/* over the words of "Any Size" and the towers: sized in pixels */
+.hs-anyball.hs-anyball,
+.hs-towers > .hs-ball {
+  position: absolute;
+  left: calc(var(--r) * -1);
+  top: calc(var(--r) * -1);
+  width: calc(var(--r) * 2);
+  z-index: 2;
+}
+.hs-anyball.hs-anyball,
+.hs-towers > .hs-ball {
+  --r: 22px;
+}
+@media (min-width: 768px) {
+  .hs-anyball.hs-anyball,
+  .hs-towers > .hs-ball {
+    --r: 34px;
+  }
 }
 
 /* ---------- about ---------- */
@@ -410,15 +424,8 @@ html.lenis body {
   line-height: 1;
   color: #ff8a5c;
 }
-.hs-ringturn {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
 .hs-front {
   z-index: 2;
-  /* the half below the long axis of the ring */
-  clip-path: polygon(98% -32%, -2% 128%, 140% 128%, 140% -32%);
 }
 .hs-side.hs-side {
   padding: 1rem 0 7rem;
@@ -707,19 +714,71 @@ html.lenis body {
   }
 }
 
-/* ---------- branding ---------- */
-.hs-disc {
-  position: relative;
-  width: min(100%, 34rem);
-  aspect-ratio: 1;
-  margin: 0 auto;
+/* the bars the ball climbs: on computers the scene stays on screen while it plays */
+.hs-two.flip.flip {
+  align-items: center;
 }
-.hs-disc-ring {
+.hs-photo {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 700px;
+  height: 466px;
+  overflow: hidden;
+}
+.hs-photo img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   will-change: transform;
+}
+.hs-bar {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  overflow: hidden;
+}
+.hs-bar i {
+  display: block;
+  height: 100%;
+  padding: 16px 0 0 14px;
+  font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 21px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  will-change: transform;
+}
+@media (min-width: 768px) {
+  .hs-growwrap {
+    height: 215vh;
+  }
+  .hs-two.flip.flip {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 0;
+  }
+  .hs-grow {
+    max-width: calc((100vh - 9rem) * 1.09);
+  }
+  .hs-two.flip .hs-text {
+    padding-top: 0;
+  }
+}
+
+/* ---------- branding ---------- */
+.hs-board {
+  position: absolute;
+  width: 392px;
+  will-change: transform;
+}
+.hs-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
 }
 
 /* ---------- recent works ---------- */
@@ -816,6 +875,7 @@ html.lenis body {
 
 /* ---------- security ---------- */
 .hs-towers {
+  position: relative;
   display: flex;
   justify-content: center;
   gap: 4vw;
@@ -1144,11 +1204,14 @@ html.lenis body {
 
 /* less motion asked for: everything stands still in a sensible place */
 @media (prefers-reduced-motion: reduce) {
-  .hs-anywrap {
+  .hs-anywrap,
+  .hs-growwrap {
     height: auto;
   }
   .hs-stage .hs-ball,
   .hs-hop .hs-ball,
+  .hs-anyball.hs-anyball,
+  .hs-towers > .hs-ball,
   .hs-stage .hs-plane {
     display: none;
   }

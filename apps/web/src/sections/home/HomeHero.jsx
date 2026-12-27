@@ -6,6 +6,7 @@ import { Ball } from "./story/art.jsx";
 import { Field } from "./story/Field.jsx";
 import { Go } from "./story/Go.jsx";
 import { gsap, useScenes } from "./story/motion.js";
+import { hop, travel } from "./story/route.js";
 
 /**
  * Home, first screen. The loading screen (counter + Code/Create/Elevate, the TD icon drops and
@@ -180,13 +181,24 @@ export function HomeHero({ go, playIntro, onDone }) {
       .to(q(".hs-r-right"), { x: () => 0.7 * u() }, 0)
       .to(q(".hs-r-up"), { y: () => -0.5 * u() }, 0)
       .to(q(".hs-r-down"), { y: () => 0.4 * u() }, 0)
-      .to(q(".hs-name"), { yPercent: 16 }, 0)
-      // the ball rolls off the short bar, drops on the long one and rolls away
-      .to(q(".hs-hop-x"), { x: () => 4.1 * u(), duration: 0.8 }, 0)
-      .to(q(".hs-hop-y"), { y: () => -0.35 * u(), duration: 0.16, ease: "power2.out" }, 0.1)
-      .to(q(".hs-hop-y"), { y: () => u(), duration: 0.2, ease: "power2.in" }, 0.26)
-      .to(q(".hs-hop-y"), { y: () => 0.62 * u(), duration: 0.09, ease: "power2.out" }, 0.46)
-      .to(q(".hs-hop-y"), { y: () => u(), duration: 0.09, ease: "power2.in" }, 0.55);
+      .to(q(".hs-name"), { yPercent: 16 }, 0);
+    // the ball rolls off the short bar, bounces along the long one, hops over the arch and leaves
+    return travel(
+      q(".hs-hopper")[0],
+      () => {
+        const m = u();
+        const P = (x, y) => [x * m, y * m];
+        return [
+          hop(P(0, 0), P(0.55, 0), 0, 0.7),
+          hop(P(0.55, 0), P(1.7, 1), 0.35 * m, 1),
+          hop(P(1.7, 1), P(2.6, 1), 0.3 * m, 0.7),
+          hop(P(2.6, 1), P(3.3, 1), 0, 0.5),
+          hop(P(3.3, 1), P(4.65, 0.2), 0.7 * m, 1.1),
+          hop(P(4.65, 0.2), P(7.6, 0.2), 0.8 * m, 1.5),
+        ];
+      },
+      { trigger: el, start: "top top", end: "bottom 28%", scrub: 0.6 },
+    );
   });
 
   const chars = (txt, start, color, on = shown, base = 0.3, cls = "") =>
@@ -272,10 +284,8 @@ export function HomeHero({ go, playIntro, onDone }) {
                 <i />
               </span>
             ) : kind === "ball" ? (
-              <span className="hs-hop-x">
-                <span className="hs-hop-y">
-                  <Ball />
-                </span>
+              <span className="hs-hopper">
+                <Ball />
               </span>
             ) : (
               <span className={`hs-shape ${kind} ${move}`} />

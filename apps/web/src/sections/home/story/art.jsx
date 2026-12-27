@@ -99,31 +99,132 @@ export function Tube({ d, r, w, h, left = 0, from = 0, to = 1 }) {
   return <Drawing w={w} h={h} left={left} paint={paint.current} />;
 }
 
-/** A tilted ring, round like a tyre. `front`: only the half that passes in front of the ball. */
-export function Ring({ w, h, rx, ry, r, tilt, front = false }) {
-  const paint = useRef(null);
-  paint.current ||= (ctx, k) => {
-    const cx = (w / 2) * k;
-    const cy = (h / 2) * k;
-    const a = (tilt * Math.PI) / 180;
-    const stops = [0.05, 0.3, 0.62, 0.95, 0.62, 0.3, 0.05];
-    const N = 34;
-    for (let i = 0; i < N; i++) {
-      const e = i / (N - 1); // 0 = dark edge, 1 = lit crest
-      const g = ctx.createConicGradient(a - 1, cx, cy);
-      stops.forEach((s, j) => {
-        const base = mix(ramp(s), [16, 0, 22], 0.5 * (1 - e));
-        g.addColorStop(j / (stops.length - 1), css(mix(base, [255, 214, 190], 0.26 * e * e)));
-      });
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 2 * r * k * Math.sqrt(1 - e * e * 0.985);
-      const off = r * k * 0.42 * e; // the light comes from the top left
-      ctx.beginPath();
-      ctx.ellipse(cx - off * 0.7, cy - off, rx * k, ry * k, a, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+/* The square frame: a flat box with sharp corners, turned in space. Half sizes in design pixels. */
+const OUT = 225;
+const IN = 138;
+const DEEP = 44;
+const PITCH = -0.2; // seen a little from above
+const FAR = 1500;
+// corners clockwise from the top left, and each one's place on the logo's gradient
+const CORNERS = [
+  [-1, -1],
+  [1, -1],
+  [1, 1],
+  [-1, 1],
+];
+const SIDES = [
+  [0, 1, 0, 0.3], // top
+  [1, 2, 0.3, 0.62], // right
+  [2, 3, 0.62, 0.95], // bottom
+  [3, 0, 0.95, 0], // left: the near side, drawn over the ball
+];
+
+function paintFrame(ctx, k, w, h, angle, near) {
+  const [cy, sy, cp, sp] = [Math.cos(angle), Math.sin(angle), Math.cos(PITCH), Math.sin(PITCH)];
+  const at = (c, half, z) => {
+    const x = CORNERS[c][0] * half;
+    const y = CORNERS[c][1] * half;
+    const x1 = x * cy + z * sy;
+    const z1 = x * sy - z * cy;
+    const y1 = y * cp - z1 * sp;
+    const z2 = y * sp + z1 * cp;
+    const f = FAR / (FAR + z2);
+    return [(w / 2 + x1 * f) * k, (h / 2 + y1 * f) * k, z2];
   };
-  return <Drawing w={w} h={h} paint={paint.current} className={front ? "hs-front" : ""} />;
+  const faces = [];
+  SIDES.forEach(([a, b, from, to], i) => {
+    if ((i === 3) !== near) {
+      return;
+    }
+    const add = (pts, dark) => {
+      const q = pts.map(([c, half, z]) => at(c, half, z));
+      faces.push({ q, dark, from, to, z: q.reduce((s, v) => s + v[2], 0) / 4 });
+    };
+    // each face: along one edge, back along the other
+    add(
+      [
+        [a, OUT, DEEP],
+        [b, OUT, DEEP],
+        [b, IN, DEEP],
+        [a, IN, DEEP],
+      ],
+      0,
+    );
+    add(
+      [
+        [a, OUT, -DEEP],
+        [b, OUT, -DEEP],
+        [b, IN, -DEEP],
+        [a, IN, -DEEP],
+      ],
+      0.5,
+    );
+    add(
+      [
+        [a, OUT, DEEP],
+        [b, OUT, DEEP],
+        [b, OUT, -DEEP],
+        [a, OUT, -DEEP],
+      ],
+      i === 0 ? -0.3 : 0.42,
+    );
+    add(
+      [
+        [a, IN, DEEP],
+        [b, IN, DEEP],
+        [b, IN, -DEEP],
+        [a, IN, -DEEP],
+      ],
+      i === 2 ? 0.2 : 0.58,
+    );
+  });
+  ctx.clearRect(0, 0, w * k, h * k);
+  ctx.lineJoin = "round";
+  faces
+    .sort((m, n) => n.z - m.z)
+    .forEach(({ q, dark, from, to }) => {
+      const g = ctx.createLinearGradient(...q[0].slice(0, 2), ...q[1].slice(0, 2));
+      [0, 0.5, 1].forEach((t) => {
+        const c = ramp(from + (to - from) * t);
+        g.addColorStop(t, css(dark < 0 ? mix(c, [255, 255, 255], -dark) : mix(c, [16, 0, 22], dark)));
+      });
+      ctx.fillStyle = ctx.strokeStyle = g;
+      ctx.lineWidth = 1; // closes the hairline between two faces
+      ctx.beginPath();
+      q.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
+}
+
+/** A square frame with sharp corners. `turn.current(angle)` turns it; `children` pass through it. */
+export function Frame({ w, h, turn, start = 1, children }) {
+  const back = useRef(null);
+  const front = useRef(null);
+  const angle = useRef(start);
+  const s = useContext(Scale);
+  useLayoutEffect(() => {
+    const k = s * Math.max(1.5, Math.min(2, window.devicePixelRatio || 1));
+    const both = [back.current, front.current].map((c) => {
+      c.width = Math.ceil(w * k);
+      c.height = Math.ceil(h * k);
+      return c.getContext("2d");
+    });
+    turn.current = (a) => {
+      angle.current = a;
+      both.forEach((ctx, i) => paintFrame(ctx, k, w, h, a, i === 1));
+    };
+    turn.current(angle.current);
+  }, [s, w, h, turn]);
+  const size = { width: w, height: h };
+  return (
+    <>
+      <canvas ref={back} className="hs-draw" style={size} />
+      {children}
+      <canvas ref={front} className="hs-draw hs-front" style={size} />
+    </>
+  );
 }
 
 /** The ball that travels down the page. */
@@ -152,45 +253,6 @@ export function Pinwheel() {
         <path d={petal} fill={f} transform={`rotate(${i * 90})`} key={f} />
       ))}
     </svg>
-  );
-}
-
-/** Rings of short rounded bars; each ring turns at its own speed. */
-export function Disc() {
-  const rings = [236, 200, 164, 128, 92, 56, 22];
-  return (
-    <div className="hs-disc">
-      {rings.map((r, i) => {
-        const n = Math.max(2, Math.round(r / 26));
-        const len = 360 / n;
-        return (
-          <svg viewBox="-260 -260 520 520" className="hs-disc-ring" key={r}>
-            {Array.from({ length: n }, (_, j) => {
-              const a0 = ((j * len + i * 23) * Math.PI) / 180;
-              const a1 = a0 + (len * Math.PI) / 180 - 38 / r; // leaves a gap for the round ends
-              const P = (a) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
-              const big = a1 - a0 > Math.PI ? 1 : 0;
-              const c = ramp(((j / n) * 1.0 + i * 0.13) % 1);
-              return (
-                <g key={j} fill="none" strokeLinecap="round">
-                  <path
-                    d={`M${P(a0)}A${r} ${r} 0 ${big} 1 ${P(a1)}`}
-                    stroke={css(mix(c, [10, 0, 16], 0.35))}
-                    strokeWidth="30"
-                  />
-                  <path d={`M${P(a0)}A${r} ${r} 0 ${big} 1 ${P(a1)}`} stroke={css(c)} strokeWidth="21" />
-                  <path
-                    d={`M${P(a0)}A${r} ${r} 0 ${big} 1 ${P(a1)}`}
-                    stroke={css(mix(c, [255, 255, 255], 0.4))}
-                    strokeWidth="7"
-                  />
-                </g>
-              );
-            })}
-          </svg>
-        );
-      })}
-    </div>
   );
 }
 
