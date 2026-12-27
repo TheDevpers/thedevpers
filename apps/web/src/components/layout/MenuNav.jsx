@@ -7,8 +7,155 @@ import { photo } from "../../sections/services/servicePhotos.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 
+/** What each page is about: two photos, a heading and a few points. `more` = the page shown. */
+function Panels({ id, more, pick }) {
+  return (
+    <div id={id} className={`tdp-mn-more ${more ? "on" : ""}`} aria-hidden={!more}>
+      <div className="tdp-mn-more-in">
+        {MENU_ITEMS.filter((m) => m.more).map((m) => (
+          <div key={m.to} className={`tdp-mn-panel ${more === m.to ? "on" : ""}`} aria-hidden={more !== m.to}>
+            <img
+              src={photo(m.more.photos[0])}
+              alt=""
+              className="tdp-mn-ph l"
+              loading="lazy"
+              draggable={false}
+            />
+            <div className="tdp-mn-copy">
+              <p className="tdp-mn-eyebrow">{m.label}</p>
+              <p className="tdp-mn-title">{m.more.title}</p>
+              <p className="tdp-mn-text">{m.more.text}</p>
+              <ul className="tdp-mn-points">
+                {m.more.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+              <a
+                href={pageHref(m.to)}
+                tabIndex={more === m.to ? 0 : -1}
+                onClick={(ev) => {
+                  ev.preventDefault();
+                  pick(m.to);
+                }}
+                className="tdp-mn-go"
+              >
+                Go to {m.label}
+                <span>
+                  <ArrowRightIcon strokeWidth={2.5} />
+                </span>
+              </a>
+            </div>
+            <img
+              src={photo(m.more.photos[1])}
+              alt=""
+              className="tdp-mn-ph r"
+              loading="lazy"
+              draggable={false}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
- * "Menu" button and the menu: a strip across the top of the screen that slides in from the
+ * The navbar (navbar.css): opens from the logo to the right once `hidden` turns false. Resting on a
+ * page name, or its arrow, opens what the page is about.
+ */
+function Bar({ page, pick, hidden }) {
+  const [more, setMore] = useState(null);
+  const [used, setUsed] = useState(false); // the dropdown's photos load on first use
+  const wait = useRef(0);
+  const later = (to, ms) => {
+    clearTimeout(wait.current);
+    wait.current = setTimeout(() => setMore(to), ms);
+  };
+  useEffect(() => () => clearTimeout(wait.current), []);
+  useEffect(() => setMore(null), [page]);
+  useEffect(() => {
+    if (!more) {
+      return;
+    }
+    const close = (e) => (e.type === "scroll" || e.key === "Escape") && setMore(null);
+    window.addEventListener("keydown", close);
+    window.addEventListener("scroll", close, { passive: true });
+    return () => {
+      window.removeEventListener("keydown", close);
+      window.removeEventListener("scroll", close);
+    };
+  }, [more]);
+  const open = (to) => (ev) => {
+    ev.preventDefault();
+    clearTimeout(wait.current);
+    setMore(null);
+    pick(to);
+  };
+  const links = MENU_ITEMS.filter((m) => m.to !== "contact");
+  const mouse = (fn) => (ev) => ev.pointerType === "mouse" && fn();
+  return (
+    <header
+      data-menu-ui=""
+      className={`tdp-bar ${hidden ? "shut" : ""}`}
+      onPointerEnter={() => setUsed(true)}
+      onFocus={() => setUsed(true)}
+      onPointerLeave={mouse(() => later(null, 220))}
+    >
+      <nav aria-label="Main" className="tdp-bar-row">
+        {links.map((m, i) => (
+          <div
+            key={m.to}
+            className={`tdp-bar-item ${m.more ? "" : "plain"}`}
+            style={{ "--i": i }}
+            onPointerEnter={mouse(() => later(m.more ? m.to : null, more ? 90 : 180))}
+          >
+            <a
+              href={pageHref(m.to)}
+              onClick={open(m.to)}
+              aria-current={page === m.to ? "page" : undefined}
+              className={`tdp-bar-link ${page === m.to ? "here" : ""}`}
+            >
+              {m.label}
+            </a>
+            {m.more && (
+              <button
+                type="button"
+                onClick={() => {
+                  clearTimeout(wait.current);
+                  setMore((v) => (v === m.to ? null : m.to));
+                }}
+                aria-expanded={more === m.to}
+                aria-controls="tdp-bar-more"
+                aria-label={`More about ${m.label}`}
+                className={`tdp-bar-drop ${more === m.to ? "on" : ""}`}
+              >
+                <ChevronDownIcon strokeWidth={2.5} />
+              </button>
+            )}
+          </div>
+        ))}
+        <div
+          className="tdp-bar-item"
+          style={{ "--i": links.length }}
+          onPointerEnter={mouse(() => later(null, 90))}
+        >
+          <a
+            href={pageHref("contact")}
+            onClick={open("contact")}
+            aria-current={page === "contact" ? "page" : undefined}
+            className="tdp-bar-cta"
+          >
+            Contact
+          </a>
+        </div>
+      </nav>
+      <div className="tdp-bar-panels">{used && <Panels id="tdp-bar-more" more={more} pick={pick} />}</div>
+    </header>
+  );
+}
+
+/**
+ * The navbar on computers. On phones: the "Menu" button and the menu: a strip across the top of the screen that slides in from the
  * right. Each page name is set in big, plain letters (burgundy on hover). The page below is blurred and dimmed (click it to close). The TD logo stays
  * in its corner above the strip, with room kept for it.
  */
@@ -17,7 +164,8 @@ export function MenuNav({ page, go, hidden = false }) {
   const [more, setMore] = useState(null); // the page whose dropdown is open
   // mouse/trackpad: resting on a page name opens its dropdown (a short wait avoids flicker)
   const hoverT = useRef(0);
-  const canHover = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const canHover =
+    typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const hoverTo = (to) => {
     if (!canHover) {
       return;
@@ -45,7 +193,10 @@ export function MenuNav({ page, go, hidden = false }) {
     const reveal = () => {
       const r = el.getBoundingClientRect();
       if (r.bottom > window.innerHeight) {
-        box.scrollTo({ top: box.scrollTop + Math.min(r.top - 70, r.bottom - window.innerHeight + 12), behavior: "smooth" });
+        box.scrollTo({
+          top: box.scrollTop + Math.min(r.top - 70, r.bottom - window.innerHeight + 12),
+          behavior: "smooth",
+        });
       }
     };
     // once the strip has finished opening (with a timer as a fallback)
@@ -80,6 +231,7 @@ export function MenuNav({ page, go, hidden = false }) {
 
   return (
     <Fragment>
+      <Bar page={page} pick={go} hidden={hidden} />
       <button
         type="button"
         data-menu-ui=""
@@ -149,9 +301,7 @@ export function MenuNav({ page, go, hidden = false }) {
                     title={item.blurb}
                     className={`tdp-mn-link group relative flex items-start gap-1 text-left outline-none ${here ? "here" : ""}`}
                   >
-                    <span className="tdp-mn-word">
-                      {item.label}
-                    </span>
+                    <span className="tdp-mn-word">{item.label}</span>
                   </a>
                   {item.more && (
                     <button
@@ -173,40 +323,7 @@ export function MenuNav({ page, go, hidden = false }) {
         </nav>
 
         {/* dropdown: a second strip with two photos and what the page is about */}
-        <div id="tdp-mn-more" className={`tdp-mn-more ${more ? "on" : ""}`} aria-hidden={!more}>
-          <div className="tdp-mn-more-in">
-            {MENU_ITEMS.filter((m) => m.more).map((m) => (
-              <div key={m.to} className={`tdp-mn-panel ${more === m.to ? "on" : ""}`} aria-hidden={more !== m.to}>
-                <img src={photo(m.more.photos[0])} alt="" className="tdp-mn-ph l" loading="lazy" draggable={false} />
-                <div className="tdp-mn-copy">
-                  <p className="tdp-mn-eyebrow">{m.label}</p>
-                  <p className="tdp-mn-title">{m.more.title}</p>
-                  <p className="tdp-mn-text">{m.more.text}</p>
-                  <ul className="tdp-mn-points">
-                    {m.more.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                  <a
-                    href={pageHref(m.to)}
-                    tabIndex={more === m.to ? 0 : -1}
-                    onClick={(ev) => {
-                      ev.preventDefault();
-                      pick(m.to);
-                    }}
-                    className="tdp-mn-go"
-                  >
-                    Go to {m.label}
-                    <span>
-                      <ArrowRightIcon strokeWidth={2.5} />
-                    </span>
-                  </a>
-                </div>
-                <img src={photo(m.more.photos[1])} alt="" className="tdp-mn-ph r" loading="lazy" draggable={false} />
-              </div>
-            ))}
-          </div>
-        </div>
+        <Panels id="tdp-mn-more" more={more} pick={pick} />
 
         {/* contacts */}
         <div className="tdp-mn-foot flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 px-4 py-3.5 text-[13.5px] sm:px-6 sm:py-4">

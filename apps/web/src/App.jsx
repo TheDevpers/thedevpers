@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ContactSheet } from "./components/contact/ContactSheet.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { HomeLogo } from "./components/layout/HomeLogo.jsx";
+import { Intro } from "./components/layout/Intro.jsx";
 import { MenuNav } from "./components/layout/MenuNav.jsx";
 import { PageCurtain } from "./components/layout/PageCurtain.jsx";
 import { useStackedSections } from "./hooks/useStackedSections.js";
@@ -22,17 +23,15 @@ export function App() {
   const [a, o] = useState(
     () => getPageFromHash() !== "home" || window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
+  const [intro, setIntro] = useState(!a); // the loading screen (stays a moment longer than `a`)
   const r = useCallback(() => o(true), []);
   // Leaving Home before its intro finishes: show the logo and menu anyway.
   useEffect(() => {
     if (e !== "home") {
       o(true);
+      setIntro(false);
     }
   }, [e]);
-  // the coloured background belongs to the loading screen only (see styles/burgundy.css)
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle("tdp-loading", !a);
-  }, [a]);
   useStackedSections(e);
   // each page's own title, description and canonical address (for search engines and tabs)
   useEffect(() => {
@@ -115,7 +114,7 @@ export function App() {
         {e === "contact" && <h1 className="sr-only">{SEO[e].heading}</h1>}
         {
           {
-            home: <HomePage go={g} contactWith={c} playIntro={!a} onIntroDone={r} />,
+            home: <HomePage go={g} contactWith={c} playIntro={!a} />,
             services: <ServicesPage go={g} contactWith={c} />,
             works: <PortfolioPage go={g} contactWith={c} />,
             process: <ProcessPage go={g} />,
@@ -128,6 +127,7 @@ export function App() {
       <div className="relative z-[1]">
         <Footer go={g} />
       </div>
+      {intro && e === "home" && <Intro onDone={r} />}
       <PageCurtain phase={l} />
     </div>
   );

@@ -1,0 +1,153 @@
+/* The navbar across the top (computers and tablets on their side; phones keep the Menu button).
+   It opens from the logo in the left corner to the right. */
+.tdp-bar {
+  display: none;
+}
+@media (min-width: 900px) {
+  :root {
+    --bar: 68px;
+  }
+  button[aria-label="Open menu"] {
+    display: none !important;
+  }
+  .tdp-homelogo.tdp-homelogo {
+    top: calc((var(--bar) - 3rem) / 2);
+  }
+  .tdp-bar {
+    --ink: #fff;
+    --line: rgba(255, 255, 255, 0.13);
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 48;
+    color: var(--ink);
+    /* open: room below for the dropdown */
+    clip-path: inset(0 0 -100vh 0);
+    transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .tdp-bar.shut {
+    clip-path: inset(0 100% 0 0);
+    visibility: hidden;
+    transition: none;
+  }
+  .tdp-bar-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(0.2rem, 0.9vw, 1rem);
+    height: var(--bar);
+    padding: 0 1.5rem 0 7rem;
+    background: rgba(0, 0, 0, 0.93);
+    border-bottom: 1px solid var(--line);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease;
+  }
+  .tdp-bar-item {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition:
+      opacity 0.6s ease calc(0.35s + var(--i) * 0.08s),
+      transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.35s + var(--i) * 0.08s);
+  }
+  .tdp-bar.shut .tdp-bar-item {
+    opacity: 0;
+    transform: translateX(-36px);
+    transition: none;
+  }
+  .tdp-bar-link {
+    position: relative;
+    padding: 0.6rem 0.35rem 0.6rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tdp-bar-item.plain .tdp-bar-link {
+    padding-right: 0.75rem;
+  }
+  .tdp-bar-link::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.35rem;
+    bottom: 0.3rem;
+    height: 2px;
+    background: linear-gradient(95deg, #8f7fd0, #c01c48 55%, #ff5a1f);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tdp-bar-item.plain .tdp-bar-link::after {
+    right: 0.75rem;
+  }
+  .tdp-bar-link:hover::after,
+  .tdp-bar-link.here::after {
+    transform: none;
+  }
+  .tdp-bar-drop {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .tdp-bar-drop svg {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.35s ease;
+  }
+  .tdp-bar-drop.on {
+    opacity: 1;
+  }
+  .tdp-bar-drop.on svg {
+    transform: rotate(180deg);
+  }
+  .tdp-bar-cta {
+    margin-left: 0.6rem;
+    padding: 0.62rem 1.35rem;
+    border-radius: 999px;
+    background: var(--burg-fill);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  .tdp-bar-cta:hover {
+    background: var(--ink);
+    color: #9b0b38;
+  }
+  .tdp-bar :is(a, button):focus-visible {
+    outline: 2px solid #ff8a5c;
+    outline-offset: 2px;
+  }
+  /* the dropdown under it is black on every page */
+  .tdp-bar-panels {
+    color: #fff;
+    background: #000;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+  .tdp-bar-panels .tdp-mn-title {
+    font-family: var(--serif) !important;
+    font-weight: 400;
+  }
+  /* over a white section */
+  html.tdp-light3 .tdp-bar {
+    --ink: #121214;
+    --line: rgba(0, 0, 0, 0.1);
+  }
+  html.tdp-light3 .tdp-bar-row {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdp-bar,
+  .tdp-bar * {
+    transition: none !important;
+  }
+}

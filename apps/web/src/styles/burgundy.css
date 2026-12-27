@@ -14,16 +14,13 @@
   --page: #fff;
   /* one flat dark burgundy: no texture, no sheen */
   --burg-fill: #9b0b38;
-  --glow: linear-gradient(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.16)), url("../assets/images/brand/glow.webp");
-  /* the glow stays in the lower part of the screen; raise the 54% to let it climb higher */
-  --glow-size: cover, 100% 54%;
   /* the logo, and "pers" on the home page: blue, lilac, burgundy, orange */
   --logo-fill: linear-gradient(100deg, #4066a1 0%, #903a75 24%, #9b0b38 46%, #9b0b38 60%, #ed471e 100%);
 }
 
 /* ---------- dark backgrounds ---------- */
 /* Every dark section is plain black (.tdp-glow, .tdp-glow-still: the names are from when they
-   carried the colours). The blue, burgundy and orange glow shows on the loading screen only. */
+   carried a coloured glow). */
 html {
   background-color: #000;
 }
@@ -37,37 +34,6 @@ body {
 #root > .tdp-glow {
   background-color: transparent;
 }
-body::before {
-  content: "";
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100lvh;
-  z-index: -1;
-  pointer-events: none;
-  background-image: var(--glow);
-  background-position: 50% 100%;
-  background-size: var(--glow-size);
-  background-repeat: no-repeat;
-  opacity: 0;
-  visibility: hidden;
-  /* melts into black when loading is done */
-  transition:
-    opacity 1.6s ease,
-    visibility 0s 1.6s;
-}
-html.tdp-loading body::before {
-  opacity: 1;
-  visibility: visible;
-  transition: none;
-}
-@media (hover: none), (max-width: 767px) {
-  :root {
-    --glow-size: cover, 125% 50%;
-  }
-}
-
 /* ---------- the logo ---------- */
 .tdp-homelogo > span,
 .tdp-wordmark > span:first-child,

@@ -17,4 +17,3 @@ export const BTN = {
 };
 export const FONT_SERIF = "font-['Instrument_Serif',Georgia,serif]";
 export const FONT_SCRIPT = "font-['Caveat',cursive]";
-export const HERO_NAME_CLASS = "text-[clamp(2.1rem,9vw,8rem)] leading-none tracking-[-0.045em]";

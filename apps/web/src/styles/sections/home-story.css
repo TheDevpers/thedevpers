@@ -22,33 +22,22 @@ html.lenis body {
   pointer-events: none;
 }
 /* the small name, our phrase and two buttons */
-.hs-lead-in {
+.hs-say {
   text-align: center;
 }
-.hs-label {
-  position: relative;
-  height: clamp(2rem, 3.4vw, 3.6rem);
+.hs-say h1 {
+  font-size: clamp(1.75rem, 3vw, 3.4rem);
+  line-height: 1.2;
 }
-.hs-name h1 {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: max-content;
-  font-size: clamp(3.4rem, 13.2vw, 15rem);
-  translate: -50% -50%;
-  scale: 0.23;
-  transition:
-    translate 1.25s cubic-bezier(0.75, 0, 0.2, 1),
-    scale 1.25s cubic-bezier(0.75, 0, 0.2, 1);
-}
-/* loading: the name plays big in the middle of the screen, then shrinks into its place */
-.hs-name.mid h1 {
-  translate: -50% calc(-50% + var(--mid));
-  scale: 1;
-  transition: none;
+.hs-say .tdp-name-end {
+  padding-bottom: 0.2em;
+  color: transparent;
+  background: var(--logo-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 .hs-say p {
-  margin: clamp(1rem, 1.8vw, 1.8rem) 0 0;
+  margin: clamp(0.5rem, 1vw, 1rem) 0 0;
   font-family: var(--serif) !important;
   font-size: clamp(2.2rem, 5.6vw, 6.2rem);
   line-height: 1.02;
@@ -82,6 +71,9 @@ html.lenis body {
     opacity 0.9s ease 0.5s,
     translate 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s,
     visibility 0s 0.5s;
+}
+.hs-say > h1 {
+  transition-delay: 0.3s;
 }
 .hs-say > .hs-btns {
   transition-delay: 0.75s;
@@ -1191,9 +1183,6 @@ html.lenis body {
 @media (max-width: 767px) {
   .hs-hero {
     --u: calc(100vw / 7);
-  }
-  .hs-name h1 {
-    scale: 0.52;
   }
   .hs-row {
     left: calc(var(--u) * -4);

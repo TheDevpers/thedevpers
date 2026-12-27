@@ -13,12 +13,12 @@ main.jsx                 entry: mounts <App/>, loads styles, starts the scroll c
 App.jsx                  page state, hash routing, page transition, footer
 pages/                   one file per page (Home, Services, Works, Process, Packages — Tech Stack now lives inside Packages)
 sections/
-  home/                  HomeHero (loading screen + first screen), HomeStory (the scroll scenes),
+  home/                  HomeHero (first screen), HomeStory (the scroll scenes),
                          story/art.jsx (tubes, ring, wheel, ball), story/motion.js (GSAP + Lenis)
   services/              ServiceShelf (bookshelf), BookCover, BookSpine, Wafer, ServiceDetail
   portfolio/             PortfolioRing (3D ring), RingCard, ProjectDetail, ProjectGallery
 components/
-  layout/                MenuNav, MenuItem, PageCurtain, Footer
+  layout/                Intro (loading screen), MenuNav (navbar; Menu button + menu on phones), HomeLogo, PageCurtain, Footer
   contact/               ContactSheet (used on Home and as the Contact page)
   brand/                 BrandMark + brand PNG assets
   (packages UI lives in sections/packages: service cards, type pop-up, slingshot tech stack)
@@ -34,7 +34,7 @@ assets/                  brand PNGs, service photos, project photo slot
 
 ## Home page scroll story (`sections/home/HomeStory.jsx`)
 Lenis glides the real scrollbar; GSAP ScrollTrigger ties every scene to it (`story/motion.js`).
-1. `HomeHero`: loading screen (Code, Create, Elevate, the icon, 0-10), then the small name, the phrase and two buttons
+1. `HomeHero`: after the loading screen (`Intro`: our three words, the icon with the name, the icon slides into the corner and the navbar opens from it), the small name, the phrase and two buttons
    over a row of shapes. Moving backgrounds (flying nodes, grid, dots) are `story/Field.jsx`.
 2. Scenes, top to bottom: About (square frame), Build (tube), Steps (wheel stays, steps go by), AnyScreen,
    Market (paper plane, then the bars), Brand (boards), Works (pictures at different speeds), Safe (towers),
