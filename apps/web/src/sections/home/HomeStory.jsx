@@ -57,6 +57,7 @@ function About({ go }) {
       scrollTrigger: follow(box, "top bottom", "bottom top"),
     });
     // in from the right, through the frame, out on the left below the text
+    // (the robot sits on the frame by then and looks after it: story/Pusher.jsx)
     return travel(
       q(".hs-framebox .hs-ball")[0],
       () => {
@@ -66,7 +67,7 @@ function About({ go }) {
           hop([20, 690], [L, 690], 26, 2),
         ];
       },
-      follow(box, "top 78%", "bottom 38%"),
+      follow(box, "top 62%", "bottom 34%"),
     );
   });
   return (

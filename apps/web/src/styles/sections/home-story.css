@@ -6,12 +6,50 @@ html.lenis body {
 }
 
 /* ---------- hero ---------- */
+/* taller than the screen: the first screen stays put while the robot pushes the ball */
+.hs-open {
+  height: calc(100svh + var(--hold));
+  min-height: calc(460px + var(--hold));
+  --hold: 105svh;
+}
+.hs-pin {
+  position: sticky;
+  top: 0;
+  z-index: 3; /* the robot leaves it and jumps into the next section */
+  --u: calc(100vw / 14);
+}
+/* the robot and his ball: sized and moved by story/Pusher.jsx */
+.hs-robot,
+.hs-pushball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.hs-pushclip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hs-actors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  translate: 0 60vh;
+  visibility: hidden;
+  transition: translate 1.1s cubic-bezier(0.2, 0.85, 0.25, 1) 0.8s;
+}
+.hs-actors.in {
+  translate: 0 0;
+  visibility: visible;
+}
 .hs-hero {
   position: relative;
   height: 100svh;
   min-height: 460px;
   overflow: hidden;
-  --u: calc(100vw / 14);
 }
 .hs-name {
   position: absolute;
@@ -89,8 +127,7 @@ html.lenis body {
   translate: 0 0;
 }
 .hs-shape,
-.hs-flower,
-.hs-hopper {
+.hs-flower {
   display: block;
   width: 100%;
   height: 100%;
@@ -98,6 +135,9 @@ html.lenis body {
 }
 .hs-shape.pill {
   border-radius: 999px;
+}
+.hs-shape.stand {
+  border-radius: calc(var(--u) * 0.62) calc(var(--u) * 0.62) 0 0;
 }
 .hs-shape.arch {
   border-radius: 999px 999px 0 0;
@@ -1167,11 +1207,11 @@ html.lenis body {
 
 /* phones: fewer, bigger blocks in the hero */
 @media (max-width: 767px) {
-  .hs-hero {
+  .hs-pin {
     --u: calc(100vw / 7);
   }
   .hs-row {
-    left: calc(var(--u) * -4);
+    left: calc(var(--u) * -4.55);
     right: auto;
     width: 100vw;
   }
@@ -1179,6 +1219,9 @@ html.lenis body {
 
 /* less motion asked for: everything stands still in a sensible place */
 @media (prefers-reduced-motion: reduce) {
+  .hs-open {
+    --hold: 0px;
+  }
   .hs-anywrap,
   .hs-growwrap {
     height: auto;
