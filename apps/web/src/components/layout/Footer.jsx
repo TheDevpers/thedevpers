@@ -1,6 +1,6 @@
 import { BrandMark } from "../brand/BrandMark.jsx";
 import { Wordmark } from "../brand/Wordmark.jsx";
-import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
+import { EMAIL, EMAIL_2, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { InstagramIcon } from "lucide-react";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 import { NavLink } from "../ui/NavLink.jsx";
@@ -23,6 +23,11 @@ export function Footer({ go }) {
           <p className="mt-4 text-sm text-[#FFFFFF]">
             <a href={`mailto:${EMAIL}`} className="tdp-hovercloth">
               {EMAIL}
+            </a>
+          </p>
+          <p className="mt-1.5 text-sm text-[#FFFFFF]">
+            <a href={`mailto:${EMAIL_2}`} className="tdp-hovercloth">
+              {EMAIL_2}
             </a>
           </p>
           <p className="mt-1.5 text-sm text-[#FFFFFF]">

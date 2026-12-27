@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ChevronDownIcon, InstagramIcon, XIcon } from "lucide-react";
-import { EMAIL, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
+import { EMAIL, EMAIL_2, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
 import { MENU_ITEMS } from "../../data/navigation.js";
 import { pageHref } from "../../lib/router.js";
 import { photo } from "../../sections/services/servicePhotos.js";
@@ -213,6 +213,9 @@ export function MenuNav({ page, go, hidden = false }) {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-white/75">
             <a href={`mailto:${EMAIL}`} tabIndex={t} className="tdp-hovercloth">
               {EMAIL}
+            </a>
+            <a href={`mailto:${EMAIL_2}`} tabIndex={t} className="tdp-hovercloth">
+              {EMAIL_2}
             </a>
             <a href={PHONE_TEL} tabIndex={t} className="tdp-hovercloth">
               {PHONE}

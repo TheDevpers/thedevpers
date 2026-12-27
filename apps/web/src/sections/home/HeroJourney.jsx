@@ -7,6 +7,7 @@ import { easeInOutCubic } from "../../lib/math.js";
 import { CONTAINER, FONT_DISPLAY, FONT_MONO, HERO_NAME_CLASS } from "../../lib/theme.js";
 import { AboutValues } from "./AboutValues.jsx";
 import { HeroWords } from "./HeroWords.jsx";
+import { drawName, loadFabric, readLetters, sizeCanvas } from "./nameZoom.js";
 import { CARD_FOLLOW, SERVICE_IMAGES, layoutServiceCards } from "./serviceCards.js";
 /**
  * Home page scroll story in one sticky stage:
@@ -25,6 +26,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
   const wld = useRef(null);
   const wldIn = useRef(null);
   const hole = useRef(null);
+  const zoomCv = useRef(null); // the name while it zooms in (see nameZoom.js)
+  const letters = useRef(null);
   const sv = useRef([]);
   const svS = useRef({
     cur: [],
@@ -234,6 +237,9 @@ export function HeroJourney({ playIntro, onDone, go }) {
     let raf = 0;
     let box = null;
     let nmIdle = 0;
+    let past = false; // scrolled beyond the zoom: nothing here can change any more
+    const touch = window.matchMedia("(hover: none)").matches;
+    loadFabric();
     const update = () => {
       raf = 0;
       if (!box || !sec.current) {
@@ -245,6 +251,10 @@ export function HeroJourney({ playIntro, onDone, go }) {
       const q = cl((px - box.H * 2.5) / (box.H * 1.5));
       const zs = svS.current.lay ? box.H * 3.75 + svS.current.lay.trackH + box.H * 0.4 : 1000000000;
       const z = cl((px - zs) / (box.H * 1.6));
+      if (z >= 1 && past) {
+        return;
+      }
+      past = z >= 1;
       const g = easeInOutCubic(cl(p / 0.72));
       const { W, H, w, h } = box;
       const x0 = (W - w) / 2;
@@ -277,11 +287,15 @@ export function HeroJourney({ playIntro, onDone, go }) {
         const S0 = s1 + (box.s2 - s1) * t2;
         const tx = box.dx * t * (1 - t2);
         const ty = box.dy * t * (1 - t2) + box.dy2 * t2;
-        if (!hole.current && q >= 1) {
+        if (!hole.current && p >= 1) {
           hole.current = findHole();
+          letters.current = readLetters(nm.current);
         }
         const hl = hole.current;
-        if (!hl || z <= 0) {
+        const zooming = !!hl && z > 0;
+        nm.current.style.visibility = zooming ? "hidden" : "";
+        zoomCv.current.style.display = zooming && z < 1 ? "block" : "none";
+        if (!zooming) {
           nm.current.style.transformOrigin = "50% 50%";
           nm.current.style.transform = `translate(${tx}px,${ty}px) scale(${S0})`;
           nm.current.style.willChange = "transform";
@@ -303,9 +317,16 @@ export function HeroJourney({ playIntro, onDone, go }) {
           const e2 = easeInOutCubic(cl(z / 0.5));
           const Tx = t1x + (W / 2 - Px) * e2;
           const Ty = t1y + (H / 2 - Py) * e2;
-          nm.current.style.transformOrigin = `${hx}px ${hy}px`;
-          nm.current.style.transform = `translate(${Tx}px,${Ty}px) scale(${Sz})`;
-          nm.current.style.willChange = "auto";
+          if (z < 1) {
+            drawName(
+              zoomCv.current,
+              letters.current,
+              W,
+              (W - w) / 2 + hx + Tx - Sz * hx,
+              (H - h) / 2 + hy + Ty - Sz * hy,
+              Sz,
+            );
+          }
           if (wld.current) {
             wld.current.style.opacity = String(cl((z - 0.9) / 0.1));
           }
@@ -469,7 +490,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
           o.blk.style.transform = `translate(0px,${Math.round(S.cur[i])}px)`;
           o.card.style.transform = "none";
         }
-        o.card.style.filter = k > 0.4 ? "url(#tdp-rgb)" : "none";
+        o.card.style.filter = k > 0.4 && !touch ? "url(#tdp-rgb)" : "none";
         mk = Math.max(mk, k);
         const y = S.cur[i];
         o.lab.classList.toggle("on", y < box.H * 0.82 && y > -it.ch);
@@ -579,6 +600,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
         return;
       }
       hole.current = null;
+      past = false;
       const W = stage.current.clientWidth;
       const H = stage.current.clientHeight;
       const w = nm.current.offsetWidth;
@@ -603,6 +625,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
         dy: pr ? pr.top - sr.top + pr.height / 2 - H / 2 : 0,
         s: pr ? pr.width / w : 1,
       };
+      sizeCanvas(zoomCv.current, W, H);
       layoutSV(W, H);
       update();
     };
@@ -631,6 +654,43 @@ export function HeroJourney({ playIntro, onDone, go }) {
       window.removeEventListener("resize", measure);
     };
   }, []);
+  // Once the page is resting, draw the zoomed name once, invisibly: the graphics card prepares the
+  // big letters now instead of stuttering the first time someone scrolls through the zoom.
+  useEffect(() => {
+    if (ph < 9) {
+      return;
+    }
+    let r = 0;
+    const id = setTimeout(() => {
+      const cv = zoomCv.current;
+      const h1 = nm.current;
+      if (!cv || !h1 || cv.style.display === "block") {
+        return;
+      }
+      const l = readLetters(h1);
+      const W = stage.current.clientWidth;
+      cv.style.opacity = "0";
+      cv.style.display = "block";
+      const steps = [0.4, 1.2, 3, 7];
+      const next = () => {
+        const s = steps.shift();
+        if (s && window.scrollY < window.innerHeight * 3) {
+          drawName(cv, l, W, W / 2 - (h1.offsetWidth * s) / 2, 0, s);
+          r = requestAnimationFrame(next);
+          return;
+        }
+        cv.style.opacity = "";
+        if (window.scrollY < window.innerHeight * 3) {
+          cv.style.display = "none";
+        }
+      };
+      r = requestAnimationFrame(next);
+    }, 1500);
+    return () => {
+      clearTimeout(id);
+      cancelAnimationFrame(r);
+    };
+  }, [ph]);
   const TC = (txt, col, st, base = 0) =>
     txt.split("").map((ch, x) => (
       <span
@@ -1097,6 +1157,12 @@ export function HeroJourney({ playIntro, onDone, go }) {
               {chars("pers", 3, undefined, ph >= 5, 0, "tdp-cloth")}
             </span>
           </h1>
+          <canvas
+            ref={zoomCv}
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full"
+            style={{ display: "none" }}
+          />
         </div>
         <div
           aria-hidden="true"

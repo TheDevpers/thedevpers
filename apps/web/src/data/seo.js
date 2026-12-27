@@ -48,7 +48,7 @@ export const SEO = {
   contact: {
     title: "Contact The Devpers — Get a Free Quote for Your Website",
     description:
-      "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or email thedevpersofficial@gmail.com.",
+      "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or email info@thedevpers.tech.",
     heading: "Contact us",
   },
 };

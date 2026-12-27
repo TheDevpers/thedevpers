@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { EMAIL, PHONE, PHONE_TEL } from "../../data/contact.js";
+import { EMAIL, EMAIL_2, PHONE, PHONE_TEL } from "../../data/contact.js";
 import { ArrowRightIcon } from "lucide-react";
 import { pageHref } from "../../lib/router.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
@@ -114,17 +114,18 @@ export function RecentWorks({ go }) {
     const mv = (e) => {
       tx = e.clientX;
       ty = e.clientY;
+      r ||= requestAnimationFrame(tick);
     };
+    // runs only while the circle is catching up with the mouse
     const tick = () => {
       x += (tx - x) * 0.16;
       y += (ty - y) * 0.16;
       el.style.transform = `translate(${x - 60}px,${y - 60}px)`;
-      r = requestAnimationFrame(tick);
+      r = Math.hypot(tx - x, ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
     };
     window.addEventListener("mousemove", mv, {
       passive: true,
     });
-    r = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(r);
       window.removeEventListener("mousemove", mv);
@@ -163,6 +164,7 @@ export function RecentWorks({ go }) {
           y: my,
           a: 1,
         });
+        r ||= requestAnimationFrame(tick);
       }
       words.current.forEach((w) => {
         if (!w) {
@@ -189,8 +191,7 @@ export function RecentWorks({ go }) {
       words.current.forEach((w) => w && (w.style.transform = ""));
     };
     const tick = () => {
-      const b = box.getBoundingClientRect();
-      ctx.clearRect(0, 0, b.width, b.height);
+      ctx.clearRect(0, 0, cv.width, cv.height);
       pts.forEach((p) => (p.a -= 0.035));
       pts = pts.filter((p) => p.a > 0).slice(-60);
       for (let i = 1; i < pts.length; i++) {
@@ -204,9 +205,8 @@ export function RecentWorks({ go }) {
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
       }
-      r = requestAnimationFrame(tick);
+      r = pts.length ? requestAnimationFrame(tick) : 0; // rests when the trail has faded
     };
-    r = requestAnimationFrame(tick);
     window.addEventListener("mousemove", mv, {
       passive: true,
     });
@@ -345,6 +345,10 @@ export function RecentWorks({ go }) {
             <br />
             <a href={`mailto:${EMAIL}`} className="tdp-rwmail">
               {W_(EMAIL)}
+            </a>
+            <br />
+            <a href={`mailto:${EMAIL_2}`} className="tdp-rwmail">
+              {W_(EMAIL_2)}
             </a>
             <br />
             <a href={PHONE_TEL} className="tdp-rwmail">

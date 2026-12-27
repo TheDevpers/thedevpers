@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { EMAIL, PHONE, PHONE_TEL } from "../../data/contact.js";
-import { LIMITS, clean, googleFormReady, sendToGoogleForm } from "../../lib/enquiry.js";
+import { EMAIL, EMAIL_2, PHONE, PHONE_TEL } from "../../data/contact.js";
+import { LIMITS, clean, sendEnquiry } from "../../lib/enquiry.js";
 import { SocialButtons } from "./SocialButtons.jsx";
 import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react";
 import { FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
@@ -11,7 +11,7 @@ import { FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
  * - Contact page: `full` = true -> adds project information (service picker, message).
  * `prefill` comes from "Get a quote for this" buttons: { needs: string[], message: string }
  * (a plain string is accepted too). It preselects the matching service and fills the message.
- * Submitting posts the enquiry to FormSubmit, which e-mails it to EMAIL (see data/contact.js).
+ * Submitting e-mails the enquiry to our inbox (see data/contact.js).
  * If that fails, the visitor can send the same text by e-mail app or WhatsApp instead.
  */
 export function ContactSheet({ go, full = false, prefill }) {
@@ -230,22 +230,12 @@ export function ContactSheet({ go, full = false, prefill }) {
           LIMITS.estimate,
         )
       : "";
-    // Saved as a response of our Google Form (no e-mail app needed).
-    const description = [
-      c.v.message,
-      c.v.location ? `Location: ${c.v.location}` : "",
-      yn ? `Needs help choosing a service: ${yn}` : "",
-      estimate ? `Price estimate:\n${estimate}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n\n");
-    const ok = await sendToGoogleForm({
-      name: c.v.name,
-      email: c.v.email,
-      company: c.v.company,
-      mobile: c.v.mobile,
+    // E-mailed straight to our inbox (no e-mail app needed).
+    const ok = await sendEnquiry({
+      ...c.v,
       services: sv,
-      description,
+      helpChoosing: yn,
+      estimate,
     });
     setStatus(ok ? "sent" : "failed");
     if (ok) {
@@ -337,6 +327,8 @@ export function ContactSheet({ go, full = false, prefill }) {
             <p className="tdp-ctintro">We're excited to hear about your project.</p>
             <p className="tdp-ctdirect">
               Or reach us directly: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <span aria-hidden="true"> · </span>
+              <a href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a>
               <span aria-hidden="true"> · </span>
               <a href={PHONE_TEL}>{PHONE}</a>
             </p>
@@ -463,15 +455,9 @@ export function ContactSheet({ go, full = false, prefill }) {
               <Fragment>
                 {status === "failed" && (
                   <div className="tdp-ctfail" role="alert">
-                    <b>
-                      {googleFormReady()
-                        ? "We couldn't send it from here."
-                        : "Please send it by e-mail or WhatsApp."}
-                    </b>
+                    <b>We couldn't send it from here.</b>
                     <span>
-                      {googleFormReady()
-                        ? "Please send the same details by e-mail or WhatsApp. Nothing you typed is lost."
-                        : "Everything you typed is ready to go. Pick e-mail or WhatsApp below."}
+                      Please send the same details by e-mail or WhatsApp. Nothing you typed is lost.
                     </span>
                     <div className="flex flex-wrap gap-2.5">
                       <a
