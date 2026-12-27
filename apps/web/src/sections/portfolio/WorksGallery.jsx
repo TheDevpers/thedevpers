@@ -1,12 +1,10 @@
 import { useState } from "react";
-import { ArrowUpRightIcon, MonitorSmartphone, Palette } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { WORKS, WORK_CATEGORIES, linkLabel, projectLink } from "../../data/projects.js";
 
-const ICON = { websites: MonitorSmartphone, branding: Palette };
 const LABEL = Object.fromEntries(WORK_CATEGORIES.map((c) => [c.id, c.label]));
 
 function Card({ w }) {
-  const Icon = ICON[w.category];
   const live = w.category === "websites" ? projectLink(w.name) : "";
   const Tag = live ? "a" : "div";
   return (
@@ -19,8 +17,7 @@ function Card({ w }) {
           <img src={w.image} alt={`${w.name} — ${w.kind}`} loading="lazy" draggable={false} />
         ) : (
           <span className="tdp-wg-ph" aria-hidden="true">
-            <Icon strokeWidth={1.5} />
-            <span>{w.soon ? "In progress" : "Preview soon"}</span>
+            <span>{w.name}</span>
           </span>
         )}
         <span className="tdp-wg-cat">{LABEL[w.category]}</span>
@@ -29,7 +26,7 @@ function Card({ w }) {
       <span className="tdp-wg-meta">
         <span>
           <span className="tdp-wg-name">{w.name}</span>
-          <span className="tdp-wg-kind">{w.kind}</span>
+          <span className="tdp-wg-kind">{w.soon ? `${w.kind} · In progress` : w.kind}</span>
         </span>
         {live && (
           <span className="tdp-wg-go" aria-hidden="true">

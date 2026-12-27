@@ -122,24 +122,16 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  color: rgba(255, 255, 255, 0.35);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  padding: 0 24px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1.15;
+  text-align: center;
   background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 12px, transparent 12px 24px);
   transition: color 0.4s ease;
 }
-.tdp-wg-ph svg {
-  width: 40px;
-  height: 40px;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
 .tdp-wg-card:hover .tdp-wg-ph {
   color: #F6ECE7;
-}
-.tdp-wg-card:hover .tdp-wg-ph svg {
-  transform: scale(1.12) rotate(-4deg);
 }
 .tdp-wg-cat,
 .tdp-wg-concept {

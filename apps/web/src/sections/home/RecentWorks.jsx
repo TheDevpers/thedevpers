@@ -303,15 +303,14 @@ export function RecentWorks({ go }) {
                     {RECENT_WORK_IMAGES[i] ? (
                       <img src={RECENT_WORK_IMAGES[i]} alt="" loading="lazy" draggable={false} />
                     ) : (
-                      <div className="tdp-rwph">
-                        <span>Image</span>
-                        <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                      </div>
+                      <div className="tdp-rwph" />
                     )}
                     <span className="tdp-rwsh" />
-                    <span className="tdp-rwgh" aria-hidden="true">
-                      {t}
-                    </span>
+                    {!RECENT_WORK_IMAGES[i] && (
+                      <span className="tdp-rwgh" aria-hidden="true">
+                        {t}
+                      </span>
+                    )}
                   </div>
                   <div className="tdp-rwt">
                     <div className="a">{t}</div>

@@ -1,3 +1,11 @@
+import bathnroomSite from "../assets/images/projects/bathnroom-website.webp";
+import bathnroomSiteTall from "../assets/images/projects/bathnroom-website-tall.webp";
+import bathnroomBrand from "../assets/images/projects/bathnroom-branding.webp";
+import subhaYatra from "../assets/images/projects/subha-yatra-website.webp";
+import subhaYatraTall from "../assets/images/projects/subha-yatra-website-tall.webp";
+import hangr from "../assets/images/projects/hangr-branding.webp";
+import hangrTall from "../assets/images/projects/hangr-branding-tall.webp";
+
 /** Every client we have worked with (the scrolling name strip on the Services page). */
 export const CLIENTS = [
   "Bathnroom",
@@ -17,15 +25,15 @@ export const WORK_CATEGORIES = [
 
 /**
  * Works page gallery.
- * `image`: import a real project picture and put it here. `concept: true` = our own concept work.
+ * `image`: a real project picture; with null the box shows the project's name. `concept: true` = our own concept work.
  * `soon: true` = still being made: remove it (and add the picture) when the project is done.
  */
 export const WORKS = [
-  { category: "websites", name: "Bathnroom", kind: "Bathroom products website", image: null },
-  { category: "websites", name: "Subha Yatra", kind: "Bus, Hiace & jeep booking website", image: null },
+  { category: "websites", name: "Bathnroom", kind: "Bathroom products website", image: bathnroomSite },
+  { category: "websites", name: "Subha Yatra", kind: "Bus, Hiace & jeep booking website", image: subhaYatra },
   { category: "websites", name: "Restaurant & Barber CRM", kind: "CRM for restaurants & barber shops", image: null, soon: true },
-  { category: "branding", name: "HANGR", kind: "Clothing brand", image: null, concept: true },
-  { category: "branding", name: "Bathnroom", kind: "Bathroom products brand", image: null },
+  { category: "branding", name: "HANGR", kind: "Clothing brand", image: hangr, concept: true },
+  { category: "branding", name: "Bathnroom", kind: "Bathroom products brand", image: bathnroomBrand },
   { category: "branding", name: "Restaurant", kind: "Restaurant brand identity", image: null, soon: true },
   { category: "branding", name: "CRM", kind: "CRM product brand identity", image: null, soon: true },
 ];
@@ -39,7 +47,7 @@ export const RECENT_WORKS = [
   ["Restaurant", "Branding", "In progress"],
 ];
 /** Add a project photo here (same order as above) to replace its placeholder. */
-export const RECENT_WORK_IMAGES = [null, null, null, null, null];
+export const RECENT_WORK_IMAGES = [bathnroomSiteTall, subhaYatraTall, hangrTall, null, null];
 
 /**
  * Live websites of our projects (shown as "Visit …" links). Add the others here when they
