@@ -5,6 +5,9 @@ import subhaYatra from "../assets/images/projects/subha-yatra-website.webp";
 import subhaYatraTall from "../assets/images/projects/subha-yatra-website-tall.webp";
 import hangr from "../assets/images/projects/hangr-branding.webp";
 import hangrTall from "../assets/images/projects/hangr-branding-tall.webp";
+import sahuji from "../assets/images/projects/sahuji-website.webp";
+import sahujiTall from "../assets/images/projects/sahuji-website-tall.webp";
+import sahujiBrand from "../assets/images/projects/sahuji-branding.webp";
 
 /** Every client we have worked with (the scrolling name strip on the Services page). */
 export const CLIENTS = [
@@ -31,11 +34,11 @@ export const WORK_CATEGORIES = [
 export const WORKS = [
   { category: "websites", name: "Bathnroom", kind: "Bathroom products website", image: bathnroomSite },
   { category: "websites", name: "Subha Yatra", kind: "Bus, Hiace & jeep booking website", image: subhaYatra },
-  { category: "websites", name: "Restaurant & Barber CRM", kind: "CRM for restaurants & barber shops", image: null, soon: true },
+  { category: "websites", name: "Sahuji", kind: "CRM for restaurants & barber shops", image: sahuji, concept: true },
   { category: "branding", name: "HANGR", kind: "Clothing brand", image: hangr, concept: true },
   { category: "branding", name: "Bathnroom", kind: "Bathroom products brand", image: bathnroomBrand },
   { category: "branding", name: "Restaurant", kind: "Restaurant brand identity", image: null, soon: true },
-  { category: "branding", name: "CRM", kind: "CRM product brand identity", image: null, soon: true },
+  { category: "branding", name: "Sahuji", kind: "CRM brand identity", image: sahujiBrand, concept: true },
 ];
 
 /** Home page "Our recent works": the top 5 [name, service, what we made]. Each name once. */
@@ -43,11 +46,11 @@ export const RECENT_WORKS = [
   ["Bathnroom", "Website", "Bathroom products website"],
   ["Subha Yatra", "Website", "Bus, Hiace & jeep booking"],
   ["HANGR", "Branding", "Clothing brand, our own concept"],
-  ["Restaurant & Barber CRM", "Website", "In progress"],
+  ["Sahuji", "Website", "Restaurant & barber CRM, our own concept"],
   ["Restaurant", "Branding", "In progress"],
 ];
 /** Add a project photo here (same order as above) to replace its placeholder. */
-export const RECENT_WORK_IMAGES = [bathnroomSiteTall, subhaYatraTall, hangrTall, null, null];
+export const RECENT_WORK_IMAGES = [bathnroomSiteTall, subhaYatraTall, hangrTall, sahujiTall, null];
 
 /**
  * Live websites of our projects (shown as "Visit …" links). Add the others here when they
