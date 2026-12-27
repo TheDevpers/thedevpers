@@ -1,55 +1,57 @@
 import { useLayoutEffect, useRef } from "react";
+import { BALL, ease, lerp, painter, part, pose, talker, wave } from "./actor.js";
 import { Ball } from "./art.jsx";
 import { gsap, ScrollTrigger, useScenes } from "./motion.js";
-import { blend, CROUCH, drawRobot, DUST, FALL, LEAP, PUSH, SIT, STAND, WATCH } from "./robot.js";
+import { blend, CROUCH, FALL, HELLO, LEAP, PUSH, SIT, STAND, WATCH, WIPE } from "./robot.js";
+import { fall, hop } from "./route.js";
+import { Speech } from "./Speech.jsx";
 
 /*
- * The robot on the first screen. Following the scroll, he pushes the ball off his stand, looks after
- * it, claps the dust off his hands, jumps down too and lands on top of the square frame of the next
- * section. There he sits and turns his head after the ball that flies through the frame.
+ * Dev, the robot, on the first screen. Following the scroll, he pushes the ball off his stand (it
+ * bounces over the arch and out on the right), wipes his hands clean, jumps down too and sits on top
+ * of the square frame of the next section. He looks after the ball that flies through the frame, then
+ * jumps off again; Ready.jsx is where he lands. While the page stands still he talks.
  */
 
-// the drawing: robot units (see robot.js) around the point under his hips
-const [W, UP, DOWN] = [640, 620, 200];
-// the stand and the gap next to it, in blocks of the hero's row (ROW in HomeHero.jsx)
-const [START, EDGE, GAP] = [8.05, 10.55, 11.03];
-const BALL = 0.86; // the ball, in blocks
+// the stand, the gap next to it and the arch, in blocks of the hero's row (ROW in HomeHero.jsx)
+const [START, EDGE, GAP, ARCH] = [8.05, 10.55, 11.03, 12];
 const REACH = 233; // from his hips to the middle of the ball, in robot units
 const STEP = 96; // one step, in robot units
 
-const clamp = (v) => Math.min(1, Math.max(0, v));
-/** How far v is between a and b, 0-1; `ease` starts and stops softly. */
-const part = (v, a, b) => clamp((v - a) / (b - a || 1));
-const ease = (f) => f * f * (3 - 2 * f);
-const lerp = (a, b, f) => a + (b - a) * f;
-
-/** Runs through [[time, pose], ...] softly. */
-function pose(keys, v) {
-  let i = 0;
-  while (i < keys.length - 2 && v > keys[i + 1][0]) {
-    i++;
-  }
-  return blend(keys[i][1], keys[i + 1][1], ease(part(v, keys[i][0], keys[i + 1][0])));
-}
-
 // parts of the time the page holds still
-const T = { push: 0.44, gone: 0.6, clap: 0.66, clapped: 0.88 };
+const T = { push: 0.42, gone: 0.8, wipe: 0.64, wiped: 0.88 };
 const HOLD = [
   [0, PUSH],
   [T.push, PUSH],
-  [0.5, WATCH],
-  [0.59, WATCH],
-  [T.clap, DUST],
-  [T.clapped, DUST],
-  [0.93, STAND],
+  [0.47, WATCH],
+  [0.56, WATCH],
+  [T.wipe, WIPE],
+  [T.wiped, WIPE],
+  [0.94, STAND],
   [1, CROUCH],
 ];
+const SEATED = { ...SIT, handB: [142, -150, -1.1], look: 0 };
+
+const SAY = {
+  hello: [
+    "Hello, I am Dev from The Devpers.",
+    "Welcome to The Devpers!",
+    "We design, build and market brands online.",
+    "Scroll down, I will push the ball.",
+  ],
+  clean: ["All clean!", "Now I jump after it. Keep scrolling."],
+  seat: [
+    "Nice view from up here!",
+    "We are one team for your website, brand and IT.",
+    "See you further down!",
+  ],
+};
 
 /** The actors inside `el`: `measure` fits them to the screen, `draw` shows the moment at `now.s` px of scroll. */
 function cast(el, wide) {
-  const cv = el.querySelector(".hs-robot");
   const ball = el.querySelector(".hs-pushball");
-  const c = cv.getContext("2d");
+  const robot = painter(el.querySelector(".hs-robot"));
+  const talk = talker(el.querySelector(".hs-speech"));
   const open = el.closest(".hs-open");
   const pin = el.closest(".hs-pin");
   const row = pin.querySelector(".hs-row");
@@ -64,11 +66,7 @@ function cast(el, wide) {
     const vh = pin.offsetHeight;
     const hold = open.offsetHeight - vh;
     const k = (BALL * u) / 260;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.style.width = `${W * k}px`;
-    cv.style.height = `${(UP + DOWN) * k}px`;
-    cv.width = Math.ceil(W * k * dpr);
-    cv.height = Math.ceil((UP + DOWN) * k * dpr);
+    robot.fit(k);
     ball.style.width = `${BALL * u}px`;
     // his seat: the middle of the frame's top edge, measured from the first screen
     const f = frame.getBoundingClientRect();
@@ -76,51 +74,75 @@ function cast(el, wide) {
     const z = f.width / 660;
     const seat = [f.left - o.left + 330 * z, f.top - o.top - hold + 101 * z];
     const left = row.offsetLeft;
-    Object.assign(m, {
-      u,
-      vh,
-      hold,
-      k,
-      dpr,
-      seat,
-      left,
-      floor: vh - u,
-      drop: Math.max(200, seat[1] - vh * 0.78),
-    });
+    const drop = Math.max(200, seat[1] - vh * 0.78);
+    // he jumps off when his seat is this far up the screen
+    const off = seat[1] - vh * 0.4;
+    // the ball: off the stand, down the gap, up over the arch and out on the right
+    const r = (BALL * u) / 2;
+    const floor = vh - u;
+    const [x1, gap, arch] = [EDGE - 0.5, GAP, ARCH].map((b) => left + b * u);
+    const sink = (0.4 * u * hold * 0.7) / (hold + vh); // the arch slides down a little (HomeHero.jsx)
+    const legs = [
+      {
+        t: 0.32,
+        at: (f) => {
+          const a = f * 1.35;
+          return [lerp(x1, gap, Math.sin(a) / Math.sin(1.35)), floor - r * Math.cos(a)];
+        },
+      },
+      fall([gap, floor - r * Math.cos(1.35)], [gap, vh - r], 0.22),
+      hop([gap, vh - r], [arch, vh - 2 * u - r + sink], 0.55 * u, 0.7),
+      hop([arch, vh - 2 * u - r + sink], [left + 15.2 * u, vh - 1.6 * u], 0.75 * u, 0.9),
+    ];
+    Object.assign(m, { u, vh, hold, k, seat, left, floor, drop, off, legs, r, x1 });
   };
 
   const moveBall = (v) => {
-    const { u, vh, left, floor } = m;
-    const r = (BALL * u) / 2;
-    const x0 = left + START * u;
-    const x1 = left + (EDGE - 0.5) * u;
-    const push = part(v, 0, T.push);
-    let x = lerp(x0, x1, push);
+    const { u, left, floor, legs, r, x1 } = m;
+    let x = lerp(left + START * u, x1, part(v, 0, T.push));
     let y = floor - r;
-    // over the rounded edge, then down the gap
-    const f = part(v, T.push, T.gone);
-    if (f > 0) {
-      const a = Math.min(1, f / 0.45) * 1.35;
-      x = x1 + (left + GAP * u - x1) * Math.min(1, Math.sin(a) / Math.sin(1.35));
-      y += r * (1 - Math.cos(a)) + (vh - floor + r * 3) * Math.max(0, f - 0.2) ** 2 * 1.6;
+    if (v > T.push) {
+      let t = part(v, T.push, T.gone) * legs.reduce((s, l) => s + l.t, 0);
+      const leg = legs.find((l, i) => t <= l.t || i === legs.length - 1 || ((t -= l.t), false));
+      [x, y] = leg.at(Math.min(1, t / leg.t));
     }
     ball.style.transform = `translate3d(${x - r}px,${y - r}px,0)`;
     return Math.min(x, x1);
   };
 
   const draw = (time) => {
-    const { u, vh, hold, k, dpr, seat, left, floor, drop } = m;
+    const { u, vh, hold, k, seat, left, floor, drop, off } = m;
     const v = part(now.s, 0, hold);
+    const past = now.s - hold;
+    const landed = past - drop; // px since he landed
+    const away = past - off; // px since he jumped off again
+    const on = el.classList.contains("in");
     const bx = moveBall(v);
     let p = pose(HOLD, v);
     let x = bx - REACH * k;
     let y = floor;
-    const dust = [];
+    let shine = 0;
+    let lines = null;
+    if (on && v < T.push - 0.02) {
+      lines = SAY.hello;
+    } else if (v > T.wipe && v < T.wiped) {
+      lines = SAY.clean;
+    } else if (landed > 30 && away < 0) {
+      lines = SAY.seat;
+    }
+    const seated = landed > 0 || (v > 0.6 && v < 0.91);
+    const said = talk(
+      time,
+      lines,
+      landed > 0 ? seat[0] : x,
+      (landed > 0 ? seat[1] : y) - (seated ? 250 : 350) * k,
+      150 * k,
+    );
     if (v < T.push) {
       // walking: a foot stands still on the ground while the other one swings forward
       const way = (x - (left + START * u - REACH * k)) / k;
-      const foot = (off, rest) => {
-        const t = (((way / STEP + off) % 2) + 2) % 2;
+      const foot = (o, rest) => {
+        const t = (((way / STEP + o) % 2) + 2) % 2;
         const g = ease(part(t, 1, 2));
         const at = t < 1 ? 48 - t * STEP : -48 + g * STEP;
         return [rest + at, t > 1 ? Math.sin(g * Math.PI) * 26 : 0, t > 1 ? (1 - g) * 0.5 : 0];
@@ -128,54 +150,45 @@ function cast(el, wide) {
       const go = ease(part(v, 0, 0.03)) * (1 - ease(part(v, T.push - 0.03, T.push)));
       p = blend(p, { ...p, footA: foot(0.95, -30), footB: foot(1.95, -30) }, go);
       p.hipY += Math.sin((way / STEP) * Math.PI * 2) * 4 * go;
-    } else if (v > T.clap - 0.05 && v < T.clapped + 0.05) {
-      // hands brush past each other, one up, one down, and dust flies off
-      const on = ease(part(v, T.clap - 0.04, T.clap)) * (1 - ease(part(v, T.clapped, T.clapped + 0.04)));
-      const beat = part(v, T.clap, T.clapped) * 3;
-      const swing = Math.sin(beat * Math.PI * 2) * 34 * on;
-      p.handA[1] += swing;
-      p.handB[1] -= swing;
-      p.head += swing * 0.0016;
-      for (let i = 0; i < 18; i++) {
-        const age = beat - (i % 6) * 0.5 - 0.12;
-        if (age > 0 && age < 0.9) {
-          const a = i * 2.4;
-          const far = 26 + age * (80 + (i % 5) * 16);
-          dust.push([
-            Math.cos(a) * far,
-            -196 + Math.sin(a) * far * 0.6 + age * 50,
-            9 - age * 7,
-            0.8 * (1 - age / 0.9) * on,
-          ]);
-        }
-      }
+      // he lets go of the ball, turns to you and waves
+      p = blend(p, HELLO, said);
+      wave(p, time, said);
+    } else if (v > T.wipe - 0.05 && v < T.wiped + 0.05 && past <= 0) {
+      // rubbing his hands with the cloth
+      const f = ease(part(v, T.wipe - 0.04, T.wipe)) * (1 - ease(part(v, T.wiped, T.wiped + 0.04)));
+      const beat = part(v, T.wipe, T.wiped) * 4 + said * time * 0.9;
+      const rub = Math.sin(beat * Math.PI * 2) * f;
+      p.handB[0] += rub * 12;
+      p.handB[1] -= rub * 14;
+      p.handA[1] += rub * 8;
+      p.head += rub * 0.03;
+      shine = f * part(v, T.wipe + 0.06, T.wipe + 0.1) * (0.5 + 0.5 * Math.sin(beat * Math.PI * 4));
     }
-    const past = now.s - hold;
-    const f = part(past, 0, drop);
     if (past > 0) {
       // the jump: up, over the gap and down with the page; in the end onto the frame
+      const f = part(past, 0, drop);
       const beat = Math.sin(time * 9);
-      const flight = pose(
+      const kick = (q, air) => {
+        q.footA[1] += beat * 16 * air;
+        q.footB[1] -= beat * 16 * air;
+        q.handA[1] += beat * 14 * air;
+        q.handB[1] -= beat * 14 * air;
+        q.wag = beat * 0.1 * air;
+      };
+      p = pose(
         [
           [0, CROUCH],
           [0.07, LEAP],
           [0.2, LEAP],
           [0.34, FALL],
-          [0.9, FALL],
-          [1, { ...SIT, hipY: -60, squash: 0 }],
+          [0.86, FALL],
+          [1, { ...SIT, hipY: -60 }],
         ],
         f,
       );
-      const air = part(f, 0.05, 0.3) * (1 - part(f, 0.85, 1));
-      flight.footA[1] += beat * 16 * air;
-      flight.footB[1] -= beat * 16 * air;
-      flight.handA[1] += beat * 14 * air;
-      flight.handB[1] -= beat * 14 * air;
-      flight.wag = beat * 0.1 * air;
-      p = flight;
-      const from = x;
+      kick(p, part(f, 0.05, 0.3) * (1 - part(f, 0.8, 0.95)));
       const gap = wide ? left + (GAP + 0.6) * u : x + 0.4 * u;
-      x = lerp(lerp(from, gap, ease(part(f, 0.02, 0.24))), seat[0], ease(part(f, 0.62, 1)));
+      x = lerp(lerp(x, gap, ease(part(f, 0.02, 0.24))), seat[0], ease(part(f, 0.62, 1)));
       const tall = 560 * k;
       if (wide) {
         y = lerp(floor, seat[1], f) - Math.sin(Math.PI * part(f, 0, 0.3)) * 0.55 * u;
@@ -193,40 +206,52 @@ function cast(el, wide) {
           x = seat[0];
         }
       }
-      const down = past - drop; // px since he landed
-      if (down > 0) {
+      if (landed > 0) {
         [x, y] = seat;
-        const bounce = Math.exp(-down / 45) * Math.cos(down / 22);
-        p = blend(SIT, SIT, 0);
-        p.squash = 0.13 * bounce * part(down, 0, 8);
-        p.footA[0] += Math.sin(time * 1.9) * 7;
-        p.footB[0] += Math.sin(time * 1.9 + 1.1) * 7;
+        const bounce = Math.exp(-landed / 45) * Math.cos(landed / 22);
+        p = blend(SIT, SEATED, said);
+        wave(p, time, said);
+        p.squash = 0.13 * bounce * part(landed, 0, 8);
+        p.footA[2] += Math.sin(time * 1.9) * 0.08;
+        p.footB[2] += Math.sin(time * 1.9 + 1.1) * 0.08;
         p.wag = bounce * 0.4 + Math.sin(time * 1.6) * 0.04;
         // he looks after the ball while it is near
         const b = seen.getBoundingClientRect();
-        const s = cv.getBoundingClientRect();
-        const dx = b.left + b.width / 2 - s.left - s.width / 2;
-        const dy = b.top + b.height / 2 - s.top - (UP - 215) * k;
+        const s = pin.getBoundingClientRect();
+        const dx = b.left + b.width / 2 - s.left - x;
+        const dy = b.top + b.height / 2 - s.top - y + 215 * k;
         const far = Math.hypot(dx, dy) || 1;
         const near = b.right > 0 && b.left < window.innerWidth ? 1 : 0;
         eyes.x += ((dx / Math.max(far, 90)) * near - eyes.x) * 0.14;
         eyes.y += ((dy / Math.max(far, 90)) * near - eyes.y) * 0.14;
-        p.look = eyes.x * 0.95;
+        p.look = eyes.x * 0.8;
         p.lookY = eyes.y * 0.95;
-        p.head = eyes.x * (0.1 + 0.2 * Math.max(0, eyes.y));
-        p.lean = eyes.x * 0.1;
+        p.head = eyes.x * (0.1 + 0.16 * Math.max(0, eyes.y));
+        p.lean = eyes.x * 0.08;
+      }
+      if (away > 0) {
+        // off the frame: up, then down in front of it and out of the screen, on his way to Ready.jsx
+        const g = part(away, 0, vh * 0.7);
+        p = pose(
+          [
+            [0, p],
+            [0.14, { ...CROUCH, squash: 0.06 }],
+            [0.24, LEAP],
+            [0.4, LEAP],
+            [0.56, FALL],
+            [1, FALL],
+          ],
+          g,
+        );
+        kick(p, part(g, 0.24, 0.4));
+        const air = part(g, 0.18, 1);
+        const top = seat[1] - off;
+        y = past + lerp(top - Math.max(0, away) * (1 - part(g, 0.1, 0.3)), vh + tall * 1.3, air * air);
+        y -= Math.sin(Math.PI * Math.min(1, air * 1.7)) * u * 0.9;
+        x -= ease(air) * u * (wide ? 1.1 : 0.4);
       }
     }
-    // always a little alive
-    p.hipY += Math.sin(time * 2.2) * 1.5;
-    const wink = time % 3.7;
-    const blink = wink < 0.16 ? Math.sin((wink / 0.16) * Math.PI) : 0;
-    const e = k * dpr;
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, cv.width, cv.height);
-    c.setTransform(e, 0, 0, e, (W / 2) * e, UP * e);
-    drawRobot(c, p, blink, dust);
-    cv.style.transform = `translate3d(${x - (W / 2) * k}px,${y - UP * k}px,0)`;
+    robot.paint(p, x, y, time, shine);
   };
 
   return { m, now, measure, draw };
@@ -238,13 +263,14 @@ export function Pusher({ shown }) {
     const { m, now, measure, draw } = cast(el, wide);
     measure();
     draw(0);
+    const end = () => m.hold + m.off + m.vh;
     gsap.to(now, {
-      s: () => m.hold + m.drop + 400,
+      s: end,
       ease: "none",
       scrollTrigger: {
-        trigger: open,
+        trigger: el.closest(".hs-open"),
         start: "top top",
-        end: () => `+=${m.hold + m.drop + 400}`,
+        end: () => `+=${end()}`,
         scrub: 0.6,
         invalidateOnRefresh: true,
         onRefreshInit: measure,
@@ -257,8 +283,7 @@ export function Pusher({ shown }) {
     ScrollTrigger.addEventListener("refresh", again);
     // drawn every frame, but only while he is on the screen
     const tick = (time) => {
-      const y = window.scrollY - m.hold;
-      if (y < m.seat[1] + 200) {
+      if (window.scrollY < end() + 200) {
         draw(time);
       }
     };
@@ -268,7 +293,7 @@ export function Pusher({ shown }) {
       ScrollTrigger.removeEventListener("refresh", again);
     };
   });
-  // less motion asked for: he just stands there with his ball
+  // less motion asked for: he stands there with his ball and says hello
   useLayoutEffect(() => {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
@@ -276,7 +301,10 @@ export function Pusher({ shown }) {
     const { measure, draw } = cast(ref.current, true);
     const show = () => {
       measure();
-      draw(1);
+      // a few seconds at once: until his first line is written out
+      for (let t = 1; t < 3.4; t += 0.05) {
+        draw(t);
+      }
     };
     show();
     window.addEventListener("resize", show);
@@ -290,6 +318,7 @@ export function Pusher({ shown }) {
         </div>
       </div>
       <canvas className="hs-robot" />
+      <Speech />
     </div>
   );
 }

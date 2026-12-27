@@ -1,5 +1,4 @@
-import { Fragment, useRef } from "react";
-import { ArrowRightIcon } from "lucide-react";
+import { useRef } from "react";
 import bathnroomBrand from "../../assets/images/projects/bathnroom-branding.webp";
 import hangrBrand from "../../assets/images/projects/hangr-branding.webp";
 import sahujiBrand from "../../assets/images/projects/sahuji-branding.webp";
@@ -7,7 +6,6 @@ import tapariBrand from "../../assets/images/projects/tapari-branding.webp";
 import searchPhoto from "../../assets/images/services/photos/09-seo.jpg";
 import sitePhone from "../../assets/images/home/bathnroom-phone.webp";
 import siteComputer from "../../assets/images/home/bathnroom-computer.webp";
-import { whatsapp } from "../../data/contact.js";
 import { PROCESS_STEPS } from "../../data/process.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
@@ -16,6 +14,7 @@ import { Ball, Frame, Pinwheel, Plane, Stage, Tube } from "./story/art.jsx";
 import { Field } from "./story/Field.jsx";
 import { Go } from "./story/Go.jsx";
 import { gsap, useScenes } from "./story/motion.js";
+import { Ready } from "./story/Ready.jsx";
 import { along, edges, fall, hop, travel } from "./story/route.js";
 
 /** Shorthand for a scene that follows the scroll from `start` to `end`. */
@@ -67,7 +66,7 @@ function About({ go }) {
           hop([20, 690], [L, 690], 26, 2),
         ];
       },
-      follow(box, "top 62%", "bottom 34%"),
+      follow(box, "top 78%", "bottom 38%"),
     );
   });
   return (
@@ -657,91 +656,6 @@ function Safe({ go }) {
           </div>
         ))}
         <Ball />
-      </div>
-    </section>
-  );
-}
-
-/* ---------- the ball hops over the letters and becomes the full stop ---------- */
-
-const LINES = ["Ready when", "you are"];
-
-function Ready({ go }) {
-  const ref = useRef(null);
-  useScenes(ref, ({ q }) => {
-    const h = q(".hs-hop")[0];
-    const ball = q(".hs-hop .hs-ball")[0];
-    const chars = q(".hs-hop [data-c]");
-    const stop = q(".hs-stop")[0];
-    let at = []; // where the ball lands: [x, y] of each word's middle letters, then the full stop
-    const measure = () => {
-      const spots = chars.filter((c, i) => i % 3 === 1);
-      at = [...spots, stop].map((c) => [
-        c.offsetLeft + c.offsetWidth / 2,
-        c === stop ? c.offsetTop + c.offsetHeight / 2 : c.offsetTop + c.offsetHeight * 0.16,
-        c,
-      ]);
-      at.unshift([edges(h)[0], at[0][1] - 200, null]); // in from the left
-      draw(p.v);
-    };
-    const p = { v: 0 };
-    const draw = (v) => {
-      const x = v * (at.length - 1);
-      const i = Math.min(at.length - 2, Math.floor(x));
-      const f = x - i;
-      const [a, b] = [at[i], at[i + 1]];
-      const hop = i === 0 ? 0 : Math.sin(f * Math.PI) * h.offsetHeight * 0.26;
-      const y = a[1] + (b[1] - a[1]) * (i === 0 ? f * f : f) - hop;
-      ball.style.transform = `translate3d(${a[0] + (b[0] - a[0]) * f}px,${y}px,0) translate(-50%,-50%)`;
-      // the letter it lands on dips under it
-      at.forEach(([, , c], j) => {
-        if (c && c !== stop) {
-          c.style.transform = `translateY(${Math.max(0, 1 - Math.abs(x - j) * 4) * 0.09}em)`;
-        }
-      });
-    };
-    gsap.to(p, {
-      v: 1,
-      ease: "none",
-      onUpdate: () => at.length && draw(p.v),
-      scrollTrigger: { ...follow(h, "top 92%", "top 34%"), onRefresh: measure },
-    });
-    return () => {
-      ball.style.transform = "";
-      chars.forEach((c) => (c.style.transform = ""));
-    };
-  });
-  return (
-    <section ref={ref} className="hs-sec hs-ready" data-flow="">
-      <Field kind="nodes" />
-      <h2 className="hs-hop" aria-label="Ready when you are.">
-        {LINES.map((l, i) => (
-          <Fragment key={l}>
-            <span aria-hidden="true" className="hs-line">
-              {l.split("").map((c, j) =>
-                c === " " ? (
-                  " "
-                ) : (
-                  <span data-c="" key={j}>
-                    {c}
-                  </span>
-                ),
-              )}
-              {i === LINES.length - 1 && <span className="hs-stop" />}
-            </span>
-          </Fragment>
-        ))}
-        <Ball />
-      </h2>
-      <p>Tell us what you need. We listen, give honest advice and send you a free quote.</p>
-      <div className="hs-btns">
-        <a className="hs-btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">
-          WhatsApp us
-          <ArrowRightIcon />
-        </a>
-        <Go to="contact" go={go} solid>
-          Get a free quote
-        </Go>
       </div>
     </section>
   );

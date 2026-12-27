@@ -1,26 +1,30 @@
 /*
- * Dev's whole body, drawn in code. Units: the ball he pushes is 260 wide. (0, 0) is the ground under
- * his hips, y goes up as a negative number. `drawRobot(ctx, pose)` draws one pose; `blend` mixes two.
+ * Dev, the robot, drawn in code after his character sheet: all orange, a big black face, mitten hands
+ * with cuffs and chunky boots. Units: the ball he pushes is 260 wide. (0, 0) is the ground under his
+ * hips, y goes up as a negative number. `drawRobot(ctx, pose)` draws one pose; `blend` mixes two.
  */
 
-const BODY = ["#ff7a3c", "#ea4f17", "#9c2606"];
-const FAR = ["#e65c22", "#c43c0c", "#7a1c04"]; // the arm and leg on his far side
-const BOOT = ["#f86a2c", "#d8440f", "#8f2205"];
+const BODY = ["#ff7140", "#f5430f", "#ad2205"];
+const FAR = ["#e4501f", "#cb340a", "#8a1903"]; // the arm and leg on his far side
+const LINE = "rgba(92,14,0,0.55)"; // the seams between his parts
+const TAU = Math.PI * 2;
 
 /** A standing pose. Other poses only name what is different. */
 export const STAND = {
   hipX: 0,
-  hipY: -162, // height of the hips
+  hipY: -150, // height of the hips
   lean: 0, // body, forward is positive
   open: 1, // 1 = we see his front, 0 = his side
   head: 0, // tilt of the head
   look: 0, // where the face points: -1 left, 1 right
   lookY: 0, // and up or down
-  footA: [-34, 0, 0], // x, height, turn (A = far side)
-  footB: [34, 0, 0],
-  handA: [-90, -124, 1.6], // x, y, where the fingers point
-  handB: [90, -124, 1.54],
-  toe: 0.72, // length of the boots: shorter from the front
+  footA: [-46, 0, 0], // x, height, turn (A = far side)
+  footB: [46, 0, 0],
+  handA: [-96, -130, 1.75], // the wrist: x, y, where the fingers point
+  handB: [96, -130, 1.4],
+  toe: 0.74, // length of the boots: shorter from the front
+  sole: 0, // 1 = legs stretched out towards us, we see the soles
+  cloth: 0, // 1 = wiping his hands with a cloth
   squash: 0,
   wag: 0, // antenna
 };
@@ -35,6 +39,12 @@ export function blend(a, b, f) {
   return out;
 }
 
+const seam = (c) => {
+  c.strokeStyle = LINE;
+  c.lineWidth = 2.5;
+  c.stroke();
+};
+
 /** A round limb from (ax, ay) to (bx, by), lit from above. */
 function limb(c, ax, ay, bx, by, ra, rb, [light, base, dark]) {
   const a = Math.atan2(by - ay, bx - ax);
@@ -46,7 +56,7 @@ function limb(c, ax, ay, bx, by, ra, rb, [light, base, dark]) {
   const [mx, my] = [(ax + bx) / 2, (ay + by) / 2];
   const g = c.createLinearGradient(mx + nx * r, my + ny * r, mx - nx * r, my - ny * r);
   g.addColorStop(0, light);
-  g.addColorStop(0.42, base);
+  g.addColorStop(0.45, base);
   g.addColorStop(1, dark);
   c.fillStyle = g;
   c.beginPath();
@@ -54,257 +64,391 @@ function limb(c, ax, ay, bx, by, ra, rb, [light, base, dark]) {
   c.arc(bx, by, rb, a - Math.PI / 2, a + Math.PI / 2);
   c.closePath();
   c.fill();
+  seam(c);
+}
+
+/** A cuff: a short thick ring around a limb, its middle at (x, y), across the direction `turn`. */
+function cuff(c, x, y, turn, long, wide, [light, base, dark]) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn);
+  const up = Math.cos(turn) >= 0 ? 1 : -1;
+  const g = c.createLinearGradient(0, (-wide / 2) * up, 0, (wide / 2) * up);
+  g.addColorStop(0, light);
+  g.addColorStop(0.45, base);
+  g.addColorStop(1, dark);
+  c.fillStyle = g;
+  c.beginPath();
+  c.roundRect(-long / 2, -wide / 2, long, wide, 12);
+  c.fill();
+  seam(c);
+  c.restore();
 }
 
 /** The knee or elbow between two points, for two bones of length l1 and l2; `side` = which way it bends. */
 function bend(ax, ay, bx, by, l1, l2, side) {
   const dx = bx - ax;
   const dy = by - ay;
-  const d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.5) || 1;
+  const real = Math.hypot(dx, dy) || 1;
+  const d = Math.min(real, l1 + l2 - 0.5);
   const m = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
   const h = Math.sqrt(Math.max(0, l1 * l1 - m * m)) * side;
-  const [ux, uy] = [dx / Math.hypot(dx, dy), dy / Math.hypot(dx, dy)];
+  const [ux, uy] = [dx / real, dy / real];
   return [ax + ux * m - uy * h, ay + uy * m + ux * h, ax + ux * d, ay + uy * d];
 }
 
+/** A boot from the side, standing on its sole. */
 function boot(c, x, y, turn, toe, [light, base, dark]) {
   c.save();
   c.translate(x, y);
   c.rotate(turn);
   c.scale(toe, 1);
-  const g = c.createLinearGradient(0, -20, 10, 46);
+  const g = c.createLinearGradient(0, -22, 8, 46);
   g.addColorStop(0, light);
-  g.addColorStop(0.5, base);
+  g.addColorStop(0.45, base);
   g.addColorStop(1, dark);
   c.fillStyle = g;
   c.beginPath();
-  c.moveTo(-40, 32);
-  c.bezierCurveTo(-46, 0, -38, -26, -8, -27);
-  c.bezierCurveTo(14, -28, 22, -22, 40, -19);
-  c.bezierCurveTo(68, -14, 80, 8, 80, 32);
+  c.moveTo(-42, 32);
+  c.bezierCurveTo(-48, 0, -40, -26, -8, -27);
+  c.bezierCurveTo(16, -28, 26, -24, 44, -19);
+  c.bezierCurveTo(74, -12, 86, 8, 86, 32);
   c.closePath();
   c.fill();
-  // the seam and the sole
-  c.strokeStyle = dark;
-  c.lineWidth = 3;
+  seam(c);
+  // the seam of the toe cap, the shine and the thick sole
   c.beginPath();
-  c.moveTo(-34, 2);
-  c.bezierCurveTo(-16, 0, 0, 12, -4, 28);
+  c.moveTo(-36, 0);
+  c.bezierCurveTo(-10, -6, 6, 8, 4, 28);
+  seam(c);
+  c.strokeStyle = "#ffe9dc";
+  c.lineWidth = 9;
+  c.lineCap = "round";
+  c.beginPath();
+  c.moveTo(24, -8);
+  c.quadraticCurveTo(44, -9, 58, 2);
   c.stroke();
   const s = c.createLinearGradient(0, 24, 0, 48);
   s.addColorStop(0, light);
-  s.addColorStop(0.35, base);
+  s.addColorStop(0.4, base);
   s.addColorStop(1, dark);
   c.fillStyle = s;
   c.beginPath();
-  c.roundRect(-46, 25, 130, 22, 8);
+  c.roundRect(-50, 24, 142, 23, 10);
   c.fill();
-  c.strokeStyle = "#ffe3d0";
-  c.lineWidth = 8;
-  c.lineCap = "round";
-  c.beginPath();
-  c.moveTo(34, -2);
-  c.quadraticCurveTo(48, -4, 60, 6);
-  c.stroke();
+  seam(c);
   c.restore();
 }
 
+/** A boot that points at us: the sole with its grooves. */
+function sole(c, x, y, turn, tall) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn);
+  c.scale(1, tall);
+  const side = Math.sign(turn) || 1;
+  const g = c.createLinearGradient(-40, -60, 40, 60);
+  g.addColorStop(0, "#ff7a48");
+  g.addColorStop(0.5, "#f5430f");
+  g.addColorStop(1, "#a01d04");
+  c.fillStyle = "#c93409";
+  c.beginPath();
+  c.ellipse(-side * 13, -5, 50, 60, 0, 0, TAU);
+  c.fill();
+  seam(c);
+  c.fillStyle = g;
+  c.beginPath();
+  c.ellipse(0, 0, 50, 61, 0, 0, TAU);
+  c.fill();
+  seam(c);
+  const d = c.createLinearGradient(0, -48, 0, 48);
+  d.addColorStop(0, "#a82306");
+  d.addColorStop(1, "#7d1502");
+  c.fillStyle = d;
+  c.beginPath();
+  c.ellipse(0, 0, 38, 49, 0, 0, TAU);
+  c.fill();
+  c.strokeStyle = "rgba(60,8,0,0.7)";
+  c.lineWidth = 3;
+  for (const h of [-20, 4, 27]) {
+    const w = 36 * Math.sqrt(1 - (h / 49) ** 2);
+    c.beginPath();
+    c.moveTo(-w, h);
+    c.lineTo(w, h - 3);
+    c.stroke();
+  }
+  c.restore();
+}
+
+/** A mitten; the wrist is at (x, y), `thumb` = the side its thumb is on. */
 function hand(c, x, y, turn, colours, thumb) {
   c.save();
   c.translate(x, y);
   c.rotate(turn);
-  limb(c, -4, 15 * thumb, 18, 27 * thumb, 10, 9, colours);
-  [-15, 0, 14].forEach((o, i) => limb(c, 4, o * 0.8, 38 - Math.abs(i - 1) * 6, o, 11, 9.5, colours));
-  limb(c, -8, 0, 6, 0, 22, 21, colours);
+  limb(c, 12, 14 * thumb, 34, 27 * thumb, 13, 11, colours);
+  const g = c.createRadialGradient(20, -14, 4, 24, 0, 44);
+  g.addColorStop(0, colours[0]);
+  g.addColorStop(0.5, colours[1]);
+  g.addColorStop(1, colours[2]);
+  c.fillStyle = g;
+  c.beginPath();
+  c.roundRect(-8, -27, 66, 54, 26);
+  c.fill();
+  seam(c);
+  c.lineCap = "round";
+  c.beginPath();
+  c.moveTo(40, -9);
+  c.lineTo(56, -10);
+  c.moveTo(40, 9);
+  c.lineTo(56, 10);
+  seam(c);
   c.restore();
 }
 
 function arm(c, sx, sy, [hx, hy, turn], colours, side) {
-  const [ex, ey, x, y] = bend(sx, sy, hx, hy, 66, 74, side);
-  limb(c, sx, sy, ex, ey, 25, 21, colours);
+  const [ex, ey, x, y] = bend(sx, sy, hx, hy, 60, 62, side);
+  const a = Math.atan2(y - ey, x - ex);
+  limb(c, sx, sy, ex, ey, 21, 18, colours);
+  limb(c, ex, ey, x, y, 18, 19, colours);
   hand(c, x, y, turn, colours, side);
-  // the cuff: wider towards the hand
-  limb(
-    c,
-    ex + (x - ex) * 0.12,
-    ey + (y - ey) * 0.12,
-    ex + (x - ex) * 0.72,
-    ey + (y - ey) * 0.72,
-    24,
-    29,
-    colours,
-  );
+  cuff(c, x - Math.cos(a) * 14, y - Math.sin(a) * 14, a, 36, 58, colours);
 }
 
-function leg(c, hx, hy, [x, up, turn], toe, colours, shoe, side) {
-  // the ankle sits 46 above the sole
-  const ax = x - Math.sin(-turn) * 46;
-  const ay = -up - Math.cos(turn) * 46;
-  const [kx, ky, bx, by] = bend(hx, hy, ax, ay, 62, 64, side);
-  limb(c, hx, hy, kx, ky, 21, 19, colours);
-  limb(c, kx, ky, bx, by, 25, 33, colours);
-  boot(c, bx, by, turn, toe, shoe);
+function leg(c, hx, hy, foot, pose, colours, side, flip) {
+  const [x, up, turn] = foot;
+  if (pose.sole > 0.5) {
+    const a = Math.atan2(-up - hy, x - hx);
+    const [cx, cy] = [x - Math.cos(a) * 44, -up - Math.sin(a) * 30];
+    limb(c, hx, hy, cx, cy, 24, 27, colours);
+    cuff(c, cx, cy, a, 34, 72, colours);
+    sole(c, x, -up, turn, Math.min(1, pose.sole));
+    return;
+  }
+  // the ankle sits 47 above the sole
+  const ax = x + Math.sin(turn) * 47;
+  const ay = -up - Math.cos(turn) * 47;
+  const [kx, ky, bx, by] = bend(hx, hy, ax, ay, 56, 58, side);
+  const a = Math.atan2(by - ky, bx - kx);
+  limb(c, hx, hy, kx, ky, 21, 20, colours);
+  limb(c, kx, ky, bx, by, 20, 24, colours);
+  boot(c, bx, by, turn, pose.toe * flip, colours);
+  cuff(c, bx - Math.cos(a) * 30, by - Math.sin(a) * 30, a, 24, 64, colours);
 }
+
+/* ---------- the head: a soft box in space, so the face really turns ---------- */
+
+const [HW, HH, HD] = [110, 87, 94]; // half its width, height and depth
+
+/** The outline of a rounded box, 56 points. */
+const rounded = (cx, cy, w, h, p) =>
+  Array.from({ length: 56 }, (_, i) => {
+    const a = (i / 56) * TAU;
+    const [s, t] = [Math.sin(a), -Math.cos(a)];
+    return [cx + Math.sign(s) * w * Math.abs(s) ** (2 / p), cy + Math.sign(t) * h * Math.abs(t) ** (2 / p)];
+  });
+const FACE = rounded(0, 6, 89, 59, 3.4);
+
+const trace = (c, pts) => {
+  c.beginPath();
+  pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.closePath();
+};
 
 function drawHead(c, pose, blink) {
-  const { look, lookY, wag } = pose;
-  const t = look * 0.75;
+  const t = pose.look * 1.2;
+  const q = pose.lookY * 0.34;
+  const [ct, st] = [Math.cos(t), Math.sin(t)];
+  // a point on the front of the head, turned and seen from here
+  const on = ([x, y]) => {
+    const z = HD * Math.max(0, 1 - Math.abs(x / HW) ** 3 - Math.abs(y / HH) ** 3) ** (1 / 3) + 2;
+    return [x * ct + z * st, y + (z * ct - x * st) * Math.sin(q)];
+  };
   const ear = (dir) => {
-    const x = dir * Math.cos(t) * 106;
-    const near = dir * -Math.sin(t); // above 0: on our side of the head
-    const w = 17 + 16 * Math.abs(Math.sin(t));
-    const g = c.createLinearGradient(x - w, -30, x + w, 40);
-    g.addColorStop(0, "#ff6a4a");
-    g.addColorStop(0.6, "#ee3b26");
-    g.addColorStop(1, "#a01414");
-    c.fillStyle = "#8f1214";
-    c.beginPath();
-    c.ellipse(x - dir * 7, 3, w, 40, 0, 0, 7);
-    c.fill();
-    c.fillStyle = g;
-    c.beginPath();
-    c.ellipse(x, 0, w, 38, 0, 0, 7);
-    c.fill();
-    return near;
+    const rx = Math.max(10, 42 * Math.abs(st));
+    const n = 24;
+    const out = dir * st > 0.22 ? 12 : 30; // the far one hardly shows
+    for (let i = 0; i <= n; i++) {
+      const r = HW - 8 + (out * i) / n;
+      c.beginPath();
+      c.ellipse(dir * r * ct, 4, rx * (i === n ? 0.94 : 1), i === n ? 39 : 42, 0, 0, TAU);
+      if (i === n) {
+        const g = c.createLinearGradient(0, -38, 0, 44);
+        g.addColorStop(0, "#ff7d4c");
+        g.addColorStop(0.5, "#f8480f");
+        g.addColorStop(1, "#c42e08");
+        c.fillStyle = g;
+      } else {
+        c.fillStyle = i ? "#dd3a0b" : "#8a1903";
+      }
+      c.fill();
+    }
+    c.strokeStyle = "rgba(255,150,110,0.35)";
+    c.lineWidth = 2;
+    c.stroke();
   };
   // antenna
   c.save();
-  c.translate(Math.sin(t) * 24, -84);
-  c.rotate(0.06 + wag);
-  limb(c, 0, 4, 0, -46, 8, 6, ["#ff5a86", "#d92a5c", "#94103a"]);
-  const b = c.createRadialGradient(-7, -70, 2, 0, -62, 27);
-  b.addColorStop(0, "#ff8fb6");
-  b.addColorStop(0.45, "#ee3a74");
-  b.addColorStop(1, "#b5164a");
+  c.translate(st * 6, -HH + 4);
+  c.rotate(0.03 + pose.wag);
+  c.fillStyle = "#d2380a";
+  c.beginPath();
+  c.moveTo(-15, 4);
+  c.quadraticCurveTo(-7, -6, -7, -40);
+  c.lineTo(7, -40);
+  c.quadraticCurveTo(7, -6, 15, 4);
+  c.fill();
+  seam(c);
+  const b = c.createRadialGradient(5, -66, 2, 0, -56, 26);
+  b.addColorStop(0, "#ff9a70");
+  b.addColorStop(0.45, "#fb4d16");
+  b.addColorStop(1, "#c22a06");
   c.fillStyle = b;
   c.beginPath();
-  c.arc(0, -62, 25, 0, 7);
+  c.arc(0, -56, 24, 0, TAU);
   c.fill();
   c.restore();
 
-  const nearLeft = Math.sin(t) > 0.12;
-  const nearRight = Math.sin(t) < -0.12;
-  if (!nearLeft) {
-    ear(-1);
-  }
-  if (!nearRight) {
-    ear(1);
-  }
-  const skull = new Path2D();
-  skull.roundRect(-108, -94, 216, 188, 88);
-  const g = c.createLinearGradient(-90, -80, 90, 84);
-  g.addColorStop(0, "#c86ac6");
-  g.addColorStop(0.34, "#e2479c");
-  g.addColorStop(0.68, "#e92f62");
-  g.addColorStop(1, "#e12a3c");
+  const near = st > 0.22 ? -1 : st < -0.22 ? 1 : 0; // the ear on our side of the head
+  [-1, 1].forEach((d) => d !== near && ear(d));
+
+  const wide = Math.hypot(HW * ct, HD * st);
+  const skull = rounded(0, 0, wide, HH, 2.75);
+  const g = c.createRadialGradient(22, -52, 8, 0, 0, 142);
+  g.addColorStop(0, "#ff8450");
+  g.addColorStop(0.42, "#fc5018");
+  g.addColorStop(0.78, "#ec3c0b");
+  g.addColorStop(1, "#b82505");
   c.fillStyle = g;
-  c.fill(skull);
+  trace(c, skull);
+  c.fill();
   c.save();
-  c.clip(skull);
-  const shine = c.createRadialGradient(-34, -66, 4, -34, -60, 88);
-  shine.addColorStop(0, "rgba(255,225,250,0.5)");
-  shine.addColorStop(1, "rgba(255,225,250,0)");
-  c.fillStyle = shine;
-  c.fillRect(-110, -96, 220, 190);
-  const shade = c.createLinearGradient(0, 30, 0, 96);
-  shade.addColorStop(0, "rgba(110,0,50,0)");
-  shade.addColorStop(1, "rgba(110,0,50,0.5)");
-  c.fillStyle = shade;
-  c.fillRect(-110, -96, 220, 190);
-  // the face slides over the head as he turns
-  const fx = Math.sin(t) * 62;
-  const fy = 14 + lookY * 24;
-  const fw = 84 * Math.cos(t * 0.75);
-  c.fillStyle = "#060507";
-  c.strokeStyle = "#f2508c";
+  c.clip();
+  // the face: a black screen set into the head
+  trace(c, FACE.map(on));
+  c.strokeStyle = "#b92706";
   c.lineWidth = 9;
-  c.beginPath();
-  c.roundRect(fx - fw, fy - 61, fw * 2, 120, 50);
   c.stroke();
+  c.strokeStyle = "#ff7f4e";
+  c.lineWidth = 3;
+  c.stroke();
+  const f = c.createLinearGradient(0, -56, 0, 64);
+  f.addColorStop(0, "#17171b");
+  f.addColorStop(0.3, "#060608");
+  f.addColorStop(1, "#020203");
+  c.fillStyle = f;
   c.fill();
-  c.restore();
-  // eyes
-  const ex = fx + Math.sin(t) * 16;
-  const ey = fy + lookY * 14;
-  const gap = 28 * Math.cos(t * 0.75);
-  const h = 48 * (1 - 0.9 * blink);
-  c.fillStyle = "#fff";
-  c.shadowColor = "rgba(255,255,255,0.65)";
-  c.shadowBlur = 9;
-  c.beginPath();
-  c.roundRect(ex - gap - 11, ey - h / 2, 22, h, Math.min(11, h / 2));
-  c.roundRect(ex + gap - 11, ey - h / 2, 22, h, Math.min(11, h / 2));
-  c.fill();
-  c.shadowBlur = 0;
-  c.shadowColor = "transparent";
-  if (nearLeft) {
-    ear(-1);
+  c.fillStyle = "#fff6f0";
+  c.shadowColor = "rgba(255,240,230,0.55)";
+  c.shadowBlur = 8;
+  for (const side of [-1, 1]) {
+    trace(c, rounded(side * 34, 10, 13.5, 27 * (1 - 0.88 * blink), 3.4).map(on));
+    c.fill();
   }
-  if (nearRight) {
-    ear(1);
+  c.restore();
+  if (near) {
+    ear(near);
   }
 }
 
-/** Draws him; `blink` closes the eyes (0-1), `dust` is a list of [x, y, size, strength]. */
-export function drawRobot(c, pose, blink = 0, dust = []) {
-  const { hipX, hipY, lean, open, head, footA, footB, handA, handB, toe, squash } = pose;
+function drawCloth(c, [ax, ay], [bx, by], size) {
+  const x = (ax + bx) / 2 + 16;
+  const y = Math.min(ay, by) - 26;
   c.save();
+  c.translate(x, y);
+  c.scale(size, size);
+  const g = c.createLinearGradient(-30, 0, 40, 110);
+  g.addColorStop(0, "#ffe6dc");
+  g.addColorStop(0.6, "#f8bfae");
+  g.addColorStop(1, "#e79a86");
+  c.fillStyle = g;
+  c.beginPath();
+  c.moveTo(-14, -8);
+  c.quadraticCurveTo(12, -20, 34, -4);
+  c.bezierCurveTo(30, 40, 26, 76, 34, 118);
+  c.quadraticCurveTo(12, 128, -4, 106);
+  c.quadraticCurveTo(-26, 116, -46, 96);
+  c.bezierCurveTo(-24, 60, -20, 26, -14, -8);
+  c.fill();
+  c.strokeStyle = "rgba(170,80,60,0.45)";
+  c.lineWidth = 3;
+  c.beginPath();
+  c.moveTo(12, 4);
+  c.quadraticCurveTo(6, 50, -4, 104);
+  c.stroke();
+  c.restore();
+}
+
+/** Draws him; `blink` closes the eyes (0-1), `shine` (0-1) shows the marks of clean hands. */
+export function drawRobot(c, pose, blink = 0, shine = 0) {
+  const { hipX, hipY, lean, open, footA, footB, handA, handB, squash } = pose;
+  c.save();
+  c.lineJoin = "round";
   c.scale(1 + squash * 0.6, 1 - squash);
   const [ux, uy] = [Math.sin(lean), -Math.cos(lean)]; // up along the body
   const at = (up, side) => [hipX + ux * up - uy * side, hipY + uy * up + ux * side];
-  const wide = 8 + 34 * open;
-  const hips = 12 + 12 * open;
-  const [ax, ay] = at(80, -wide);
-  const [bx, by] = at(78, wide * (open < 0.5 ? 0.4 : 1));
-  const kneeA = open > 0.5 ? 1 : -1;
-
-  leg(c, ...at(6, -hips), footA, open > 0.5 ? -toe : toe, FAR, BOOT, kneeA);
-  if (open < 0.5) {
-    arm(c, ax + 24, ay, handA, FAR, 1);
+  const front = open >= 0.5;
+  const shoulder = 6 + 42 * open;
+  const hips = 12 + 18 * open;
+  const [ax, ay] = at(94, -shoulder);
+  const [bx, by] = at(94, shoulder * (front ? 1 : 0.3));
+  const legs = () => {
+    leg(c, ...at(6, -hips), footA, pose, front ? BODY : FAR, front ? 1 : -1, front ? -1 : 1);
+    if (!front) {
+      arm(c, ax + 20, ay, handA, FAR, 1);
+    }
+    leg(c, ...at(6, hips), footB, pose, BODY, -1, 1);
+  };
+  const seated = pose.sole > 0.5;
+  if (!seated) {
+    legs();
   }
-  leg(c, ...at(6, hips), footB, toe, BODY, BOOT, -1);
-  // body: a soft barrel
+  // body: an egg, narrow at the neck
   c.save();
   c.translate(hipX, hipY);
   c.rotate(lean);
-  const g = c.createLinearGradient(-30, -110, 44, 26);
-  g.addColorStop(0, "#ff7e40");
-  g.addColorStop(0.45, "#ea4f17");
-  g.addColorStop(1, "#8a2004");
+  const w = 0.88 + 0.12 * open;
+  const g = c.createRadialGradient(12, -84, 6, 0, -44, 104);
+  g.addColorStop(0, "#ff7a45");
+  g.addColorStop(0.45, "#f5450f");
+  g.addColorStop(1, "#b32405");
   c.fillStyle = g;
   c.beginPath();
-  c.moveTo(-34, -116);
-  c.bezierCurveTo(-54, -100, -62, -50, -56, -14);
-  c.bezierCurveTo(-50, 22, 50, 22, 56, -14);
-  c.bezierCurveTo(62, -50, 54, -100, 34, -116);
+  c.moveTo(-42 * w, -118);
+  c.bezierCurveTo(-58 * w, -96, -66 * w, -54, -62 * w, -22);
+  c.bezierCurveTo(-56 * w, 26, 56 * w, 26, 62 * w, -22);
+  c.bezierCurveTo(66 * w, -54, 58 * w, -96, 42 * w, -118);
   c.closePath();
   c.fill();
-  c.strokeStyle = "rgba(120,24,0,0.5)";
-  c.lineWidth = 3;
-  c.beginPath();
-  c.moveTo(-56, -22);
-  c.quadraticCurveTo(0, 2, 56, -22);
-  c.stroke();
+  seam(c);
   c.restore();
-
-  const headAt = () => {
-    const [x, y] = at(194, 0);
-    c.save();
-    c.translate(x + pose.look * 14, y + pose.lookY * 8);
-    c.rotate(head);
-    drawHead(c, pose, blink);
-    c.restore();
-  };
-  headAt();
-  if (open >= 0.5) {
-    arm(c, ax, ay, handA, BODY, 1);
+  if (seated) {
+    legs();
   }
-  arm(c, bx, by, handB, BODY, open < 0.5 ? 1 : -1);
-  for (const [x, y, r, o] of dust) {
-    c.fillStyle = `rgba(255,214,190,${o})`;
-    c.beginPath();
-    c.arc(x, y, r, 0, 7);
-    c.fill();
+  const [hx, hy] = at(196, 0);
+  c.save();
+  c.translate(hx + pose.look * 10, hy + pose.lookY * 8);
+  c.rotate(pose.head);
+  drawHead(c, pose, blink);
+  c.restore();
+  if (front) {
+    arm(c, ax, ay, handA, BODY, handA[1] < ay ? -1 : 1);
+  }
+  if (pose.cloth > 0.05) {
+    drawCloth(c, handA, handB, pose.cloth);
+  }
+  arm(c, bx, by, handB, BODY, front && handB[1] >= by ? -1 : 1);
+  if (shine > 0.02) {
+    c.strokeStyle = `rgba(255,255,255,${shine})`;
+    c.lineWidth = 7;
+    c.lineCap = "round";
+    for (const a of [-1.25, -0.8, -0.3]) {
+      const [sx, sy] = [handB[0] + 22, handB[1] - 26];
+      const far = 40 + shine * 16;
+      c.beginPath();
+      c.moveTo(sx + Math.cos(a) * far, sy + Math.sin(a) * far);
+      c.lineTo(sx + Math.cos(a) * (far + 18), sy + Math.sin(a) * (far + 18));
+      c.stroke();
+    }
   }
   c.restore();
 }
@@ -312,76 +456,83 @@ export function drawRobot(c, pose, blink = 0, dust = []) {
 /* ---------- his poses ---------- */
 
 export const PUSH = {
-  hipX: 0,
-  hipY: -158,
-  lean: 0.36,
+  hipY: -146,
+  lean: 0.34,
   open: 0,
-  head: 0.24,
+  head: 0.2,
   look: 0.62,
-  lookY: 0.1,
+  lookY: 0.2,
   footA: [-92, 6, 0.42],
   footB: [22, 0, 0],
-  handA: [138, -226, -0.1],
-  handB: [150, -204, -0.25],
+  handA: [112, -218, -0.1],
+  handB: [122, -196, -0.2],
   toe: 1,
 };
-/** The ball has gone over the edge: he looks after it. */
+/** Hello! One hand is up; the caller waves it. */
+export const HELLO = {
+  look: 0.06,
+  head: -0.05,
+  handA: [-98, -126, 1.8],
+  handB: [146, -262, -1.25],
+};
+/** The ball is on its way: he looks after it. */
 export const WATCH = {
   ...PUSH,
-  hipY: -160,
-  lean: 0.2,
-  head: 0.3,
-  lookY: 0.9,
+  hipY: -150,
+  lean: 0.1,
+  head: 0,
+  look: 0.75,
+  lookY: -0.1,
   footA: [-34, 0, 0],
   footB: [30, 0, 0],
-  handA: [62, -112, 1.3],
-  handB: [84, -116, 1.2],
+  handA: [66, -134, 1.2],
+  handB: [84, -130, 1],
 };
-export const DUST = {
-  head: 0.03,
-  look: 0.12,
-  lookY: 0.3,
-  handA: [-16, -190, -0.8],
-  handB: [16, -190, -2.34],
+/** On the ground, legs out, one hand on the knee and the other one behind him. */
+export const SIT = {
+  hipY: -48,
+  footA: [-146, 56, -0.42],
+  footB: [34, 52, 0.34],
+  handA: [-112, -66, 1.9],
+  handB: [122, -34, 0.3],
+  sole: 1,
+};
+export const WIPE = {
+  ...SIT,
+  head: 0.13,
+  look: 0.4,
+  lookY: 0.4,
+  footA: [-134, 54, -0.2],
+  footB: [134, 58, 0.5],
+  handA: [-14, -124, -0.2],
+  handB: [84, -112, -2.2],
+  cloth: 1,
 };
 export const CROUCH = {
-  hipY: -106,
-  lean: 0.1,
-  open: 0.7,
-  look: 0.45,
-  lookY: 0.5,
-  footA: [-40, 0, 0],
-  footB: [44, 0, 0],
-  handA: [-128, -88, 2.2],
-  handB: [128, -84, 1],
+  hipY: -100,
+  look: 0.4,
+  lookY: 0.4,
+  footA: [-50, 0, 0],
+  footB: [50, 0, 0],
+  handA: [-126, -84, 2.2],
+  handB: [126, -84, 1],
   squash: 0.03,
 };
 export const LEAP = {
-  hipY: -176,
-  look: 0.3,
-  lookY: -0.2,
-  footA: [-40, -14, -0.5],
-  footB: [40, -4, 0.5],
-  handA: [-158, -318, -2.2],
-  handB: [158, -318, -0.9],
+  hipY: -168,
+  look: 0.25,
+  lookY: -0.3,
+  footA: [-48, -14, -0.4],
+  footB: [48, -4, 0.4],
+  handA: [-158, -300, -2.1],
+  handB: [158, -300, -1.04],
 };
 export const FALL = {
-  hipY: -166,
-  look: 0.15,
-  lookY: 0.6,
-  footA: [-62, 26, -0.35],
-  footB: [58, 34, 0.35],
-  handA: [-172, -282, -2.5],
-  handB: [172, -282, -0.6],
-};
-/** Sitting on an edge, legs over it. */
-export const SIT = {
-  hipY: -20,
-  look: 0,
-  lookY: 0,
-  footA: [-40, -128, -0.1],
-  footB: [40, -128, 0.1],
-  handA: [-112, -8, 2],
-  handB: [112, -8, 1.14],
-  toe: 0.66,
+  hipY: -160,
+  look: 0.1,
+  lookY: 0.4,
+  footA: [-76, 26, -0.3],
+  footB: [72, 34, 0.3],
+  handA: [-166, -280, -2.6],
+  handB: [166, -280, -0.5],
 };

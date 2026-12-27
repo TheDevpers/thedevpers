@@ -35,11 +35,11 @@ assets/                  brand PNGs, service photos, project photo slot
 ## Home page scroll story (`sections/home/HomeStory.jsx`)
 Lenis glides the real scrollbar; GSAP ScrollTrigger ties every scene to it (`story/motion.js`).
 1. `HomeHero`: after the loading screen (`Intro`: our three words, the icon with the name, the icon slides into the corner and the navbar opens from it), the phrase and two buttons
-   The page holds still (`.hs-open` is taller than the screen, `.hs-pin` is sticky) while the robot (`story/Pusher.jsx`, drawn by `story/robot.js`) pushes the ball off its stand, claps the dust off and jumps onto the square frame of the next section
+   The page holds still (`.hs-open` is taller than the screen, `.hs-pin` is sticky) while the robot (`story/Pusher.jsx`, drawn by `story/robot.js`) pushes the ball off its stand, wipes his hands, jumps onto the square frame of the next section and later off it, to land in Ready (`story/Ready.jsx`). While nobody scrolls he talks (`talker` in `story/actor.js`; his lines are the `SAY` lists)
    over a row of shapes. Moving backgrounds (flying nodes, grid, dots) are `story/Field.jsx`.
 2. Scenes, top to bottom: About (square frame), Build (tube), Steps (wheel stays, steps go by), AnyScreen,
    Market (paper plane, then the bars), Brand (boards), Works (pictures at different speeds), Safe (towers),
-   Ready (the ball becomes the full stop), Cards (white).
+   Ready (the ball taps the full stop and stays with the robot), Cards (white).
 The ball leaves each scene over the side of the screen and comes back from that side in the next one
 (`story/route.js`: every scene lists its legs). Not in Works.
 Scrolling changes transform, opacity and clip-path; only the square frame (`story/art.jsx`) is drawn again as it turns.
