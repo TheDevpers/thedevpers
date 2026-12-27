@@ -11,7 +11,7 @@ const TINTS = [
   [255, 90, 31],
 ];
 
-function tint(t) {
+export function tint(t) {
   const p = Math.min(0.999, Math.max(0, t)) * (TINTS.length - 1);
   const i = Math.floor(p);
   return TINTS[i].map((c, k) => Math.round(c + (TINTS[i + 1][k] - c) * (p - i))).join(",");
@@ -109,7 +109,7 @@ function draw(ctx, W, H, time, st, light) {
  * Fills its parent, which must be positioned. Stands still for people who ask for less motion.
  */
 const drawLight = (...a) => draw(...a, true);
-const drawDark = (...a) => draw(...a, false);
+export const drawDark = (...a) => draw(...a, false);
 
 export function NodeField({ className = "", light = false }) {
   const cv = useCanvas(light ? drawLight : drawDark);

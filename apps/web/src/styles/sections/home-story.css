@@ -21,13 +21,75 @@ html.lenis body {
   justify-content: center;
   pointer-events: none;
 }
-.hs-name h1 {
-  font-size: clamp(3.4rem, 13.2vw, 15rem);
-  transition: translate 1.25s cubic-bezier(0.75, 0, 0.2, 1);
+/* the small name, our phrase and two buttons */
+.hs-lead-in {
+  text-align: center;
 }
-/* loading: the name plays in the middle of the screen, then rises to its place */
+.hs-label {
+  position: relative;
+  height: clamp(2rem, 3.4vw, 3.6rem);
+}
+.hs-name h1 {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  font-size: clamp(3.4rem, 13.2vw, 15rem);
+  translate: -50% -50%;
+  scale: 0.23;
+  transition:
+    translate 1.25s cubic-bezier(0.75, 0, 0.2, 1),
+    scale 1.25s cubic-bezier(0.75, 0, 0.2, 1);
+}
+/* loading: the name plays big in the middle of the screen, then shrinks into its place */
 .hs-name.mid h1 {
-  translate: 0 calc(var(--u) * 1.2);
+  translate: -50% calc(-50% + var(--mid));
+  scale: 1;
+  transition: none;
+}
+.hs-say p {
+  margin: clamp(1rem, 1.8vw, 1.8rem) 0 0;
+  font-family: var(--serif) !important;
+  font-size: clamp(2.2rem, 5.6vw, 6.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.hs-say em {
+  display: block;
+  font-family: var(--serif) !important;
+  font-size: 1.22em; /* the promise, in letters: yours is the big one */
+  line-height: 1;
+  padding-bottom: 0.14em;
+  font-style: inherit;
+  color: transparent;
+  background: var(--tints);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hs-say .hs-btns {
+  justify-content: center;
+}
+.hs-say .hs-btn.hs-btn {
+  margin-top: clamp(0.8rem, 1.6vw, 1.6rem);
+  pointer-events: auto;
+}
+.hs-say > * {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity 0.9s ease 0.5s,
+    translate 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s,
+    visibility 0s 0.5s;
+}
+.hs-say > .hs-btns {
+  transition-delay: 0.75s;
+}
+.hs-say.in > * {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
 }
 .hs-row {
   position: absolute;
@@ -125,6 +187,64 @@ html.lenis body {
   right: 0;
   bottom: 0;
   background: linear-gradient(315deg, #9b0b38, #d42a34);
+}
+
+/* ---------- moving backgrounds (story/Field.jsx) ---------- */
+.hs-hero,
+.hs-dark,
+.hs-white {
+  isolation: isolate;
+}
+.hs-field {
+  --cell: 80px;
+  --pitch: 32px;
+  --page-bg: #000;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  pointer-events: none;
+  animation: hs-field-in 1.4s ease both;
+}
+@keyframes hs-field-in {
+  from {
+    opacity: 0;
+  }
+}
+.hs-hero .hs-field,
+.hs-white .hs-field {
+  left: 0;
+  width: 100%;
+  margin: 0;
+}
+.hs-field canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hs-field.grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+.hs-field.dots {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.36) 1px, transparent 1.8px);
+  background-size: var(--pitch) var(--pitch);
+}
+.hs-field.light {
+  --page-bg: #fff;
+  background-image: radial-gradient(circle, rgba(40, 30, 50, 0.24) 1px, transparent 1.7px);
+}
+/* the pattern melts into the page at its top and bottom */
+.hs-field:not(.nodes)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--page-bg), transparent 11rem calc(100% - 11rem), var(--page-bg));
 }
 
 /* ---------- shared ---------- */
@@ -989,6 +1109,9 @@ html.lenis body {
 @media (max-width: 767px) {
   .hs-hero {
     --u: calc(100vw / 7);
+  }
+  .hs-name h1 {
+    scale: 0.52;
   }
   .hs-row {
     left: calc(var(--u) * -4);

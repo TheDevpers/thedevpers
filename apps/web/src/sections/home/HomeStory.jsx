@@ -9,22 +9,9 @@ import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../
 import { SERVICES } from "../../data/services.js";
 import { pageHref } from "../../lib/router.js";
 import { Ball, Disc, Pinwheel, Plane, Ring, Stage, Tube } from "./story/art.jsx";
+import { Field } from "./story/Field.jsx";
+import { Go } from "./story/Go.jsx";
 import { gsap, useScenes } from "./story/motion.js";
-
-/** A button that opens another page of the site. */
-const Go = ({ to, go, solid = false, children }) => (
-  <a
-    href={pageHref(to)}
-    className={`hs-btn ${solid ? "solid" : ""}`}
-    onClick={(e) => {
-      e.preventDefault();
-      go(to);
-    }}
-  >
-    {children}
-    {!solid && <ArrowRightIcon />}
-  </a>
-);
 
 /** Shorthand for a scene that follows the scroll from `start` to `end`. */
 const follow = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
@@ -57,6 +44,7 @@ function About({ go }) {
         <b aria-hidden="true">{"}"}</b>
       </p>
       <section className="hs-sec hs-two" data-flow="">
+        <Field kind="dots" />
         <div className="hs-text">
           <p className="hs-eb">About us</p>
           <h2>
@@ -107,6 +95,7 @@ function Build({ go }) {
   });
   return (
     <section ref={ref} className="hs-sec hs-two" data-flow="">
+      <Field kind="grid" />
       <div className="hs-text">
         <p className="hs-eb">Websites &amp; apps</p>
         <h2>
@@ -218,6 +207,7 @@ function AnyScreen() {
   return (
     <section ref={ref} className="hs-anywrap" data-flow="">
       <div className="hs-anypin">
+        <Field kind="nodes" />
         <h2 className="hs-any" aria-label="Any screen size">
           <b aria-hidden="true">Any</b>
           <span className="hs-screen">
@@ -274,6 +264,7 @@ function Market({ go }) {
   return (
     <div ref={ref}>
       <section className="hs-sec hs-air" data-flow="">
+        <Field kind="grid" />
         <div className="hs-text">
           <p className="hs-eb">Digital marketing</p>
           <h2>
@@ -318,6 +309,7 @@ function Brand({ go }) {
   });
   return (
     <section ref={ref} className="hs-sec hs-two" data-flow="">
+      <Field kind="dots" />
       <div className="hs-text">
         <p className="hs-eb">Branding</p>
         <h2>
@@ -465,6 +457,7 @@ function Safe({ go }) {
   });
   return (
     <section ref={ref} className="hs-sec hs-two" data-flow="">
+      <Field kind="grid" />
       <div className="hs-text">
         <p className="hs-eb">Security &amp; hosting</p>
         <h2>
@@ -540,6 +533,7 @@ function Ready({ go }) {
   });
   return (
     <section ref={ref} className="hs-sec hs-ready" data-flow="">
+      <Field kind="nodes" />
       <h2 className="hs-hop" aria-label="Ready when you are.">
         {LINES.map((l, i) => (
           <Fragment key={l}>
@@ -600,6 +594,7 @@ function Cards({ go }) {
   });
   return (
     <section ref={ref} data-light="" data-flow="" className="hs-white">
+      <Field kind="dots light" />
       <h2>Everything your business needs online</h2>
       <div className="hs-cards">
         {CARDS.map(([name, art, text]) => (

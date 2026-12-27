@@ -16,7 +16,7 @@ export function HomePage({ go, playIntro, onIntroDone }) {
   }, [playIntro]);
   return (
     <Fragment>
-      <HomeHero playIntro={playIntro} onDone={onIntroDone} />
+      <HomeHero go={go} playIntro={playIntro} onDone={onIntroDone} />
       <HomeStory go={go} />
       <ContactSheet go={go} />
     </Fragment>

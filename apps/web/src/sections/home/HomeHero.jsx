@@ -3,23 +3,43 @@ import { tdMark } from "../../components/brand/assets.js";
 import { FONT_DISPLAY, FONT_MONO, HERO_NAME_CLASS } from "../../lib/theme.js";
 import { HeroWords } from "./HeroWords.jsx";
 import { Ball } from "./story/art.jsx";
+import { Field } from "./story/Field.jsx";
+import { Go } from "./story/Go.jsx";
 import { gsap, useScenes } from "./story/motion.js";
 
 /**
  * Home, first screen. The loading screen (counter + Code/Create/Elevate, the TD icon drops and
- * bounces, Devpers slides in and pushes it aside), then the name over a row of shapes that move
- * with the scroll.
+ * bounces, Devpers slides in and pushes it aside), then the small name, our phrase and two buttons
+ * over a row of shapes that move with the scroll.
  */
-export function HomeHero({ playIntro, onDone }) {
+export function HomeHero({ go, playIntro, onDone }) {
   const stage = useRef(null);
   const nm = useRef(null);
   const row = useRef(null);
+  const [mid, setMid] = useState(0); // loading: how far the middle of the screen is from the small name
   const [shown, setShown] = useState(!playIntro);
   const [ph, setPh] = useState(playIntro ? 0 : 9);
   const [cnt, setCnt] = useState(playIntro ? 0 : 10);
   const [dx, setDx] = useState(0);
   const dev = useRef(null);
   const IW = ["Code", "Create", "Elevate"];
+  // While loading, the name plays big in the middle of the screen; then it shrinks into its place.
+  useLayoutEffect(() => {
+    if (!playIntro) {
+      return;
+    }
+    const measure = () => {
+      const s = stage.current.getBoundingClientRect();
+      const l = nm.current.querySelector(".hs-label").getBoundingClientRect();
+      setMid(s.top + s.height / 2 - (l.top + l.height / 2));
+    };
+    let on = true;
+    measure();
+    document.fonts?.ready.then(() => on && measure());
+    return () => {
+      on = false;
+    };
+  }, []);
   // Intro lockup: sizes measured from the real "Devpers" so the icon matches it.
   const [lock, setLock] = useState(null);
   const [enter, setEnter] = useState(false); // Devpers sliding in (ph 5)
@@ -160,7 +180,7 @@ export function HomeHero({ playIntro, onDone }) {
       .to(q(".hs-r-right"), { x: () => 0.7 * u() }, 0)
       .to(q(".hs-r-up"), { y: () => -0.5 * u() }, 0)
       .to(q(".hs-r-down"), { y: () => 0.4 * u() }, 0)
-      .to(q(".hs-name"), { yPercent: 45 }, 0)
+      .to(q(".hs-name"), { yPercent: 16 }, 0)
       // the ball rolls off the short bar, drops on the long one and rolls away
       .to(q(".hs-hop-x"), { x: () => 4.1 * u(), duration: 0.8 }, 0)
       .to(q(".hs-hop-y"), { y: () => -0.35 * u(), duration: 0.16, ease: "power2.out" }, 0.1)
@@ -190,35 +210,52 @@ export function HomeHero({ playIntro, onDone }) {
     });
   return (
     <div ref={stage} className="hs-hero">
+      {ph >= 9 && <Field kind="nodes" />}
       <div className="absolute inset-0">
         <HeroWords active={ph >= 9} stage={stage} frame={nm} floor={row} />
       </div>
-      <div className={`hs-name ${playIntro && ph < 6 ? "mid" : ""}`}>
-        <h1
-          ref={nm}
-          aria-label="The Devpers"
-          className={`tdp-name ${FONT_DISPLAY} ${HERO_NAME_CLASS} whitespace-nowrap font-bold text-[#FFFFFF]`}
-          style={{ padding: "0.3em 0.4em" }}
-        >
-          <span aria-hidden="true">{chars("The", 0, "var(--tdp-nc,#FFFFFF)")}</span>
-          <span
-            ref={dev}
-            aria-hidden="true"
-            className="ml-[0.22em] inline-block"
-            style={{
-              transform: ph === 5 ? `translateX(${enter ? dx : dx + window.innerWidth * 0.6}px)` : "none",
-              transition:
-                ph === 5 && enter
-                  ? "transform .8s cubic-bezier(.45,0,.15,1)"
-                  : ph >= 6
-                    ? "transform 1.25s cubic-bezier(.75,0,.2,1)"
-                    : "none",
-            }}
-          >
-            {chars("Dev", 0, "var(--tdp-nc,#FFFFFF)", ph >= 5, 0)}
-            {chars("pers", 3, undefined, ph >= 5, 0, "tdp-cloth")}
-          </span>
-        </h1>
+      <div className={`hs-name ${playIntro && ph < 6 ? "mid" : ""}`} style={{ "--mid": `${mid}px` }}>
+        <div ref={nm} className="hs-lead-in">
+          <div className="hs-label">
+            <h1
+              aria-label="The Devpers"
+              className={`tdp-name ${FONT_DISPLAY} ${HERO_NAME_CLASS} whitespace-nowrap font-bold text-[#FFFFFF]`}
+              style={{ padding: "0.3em 0.4em" }}
+            >
+              <span aria-hidden="true">{chars("The", 0, "var(--tdp-nc,#FFFFFF)")}</span>
+              <span
+                ref={dev}
+                aria-hidden="true"
+                className="ml-[0.22em] inline-block"
+                style={{
+                  transform: ph === 5 ? `translateX(${enter ? dx : dx + window.innerWidth * 0.6}px)` : "none",
+                  transition:
+                    ph === 5 && enter
+                      ? "transform .8s cubic-bezier(.45,0,.15,1)"
+                      : ph >= 6
+                        ? "transform 1.25s cubic-bezier(.75,0,.2,1)"
+                        : "none",
+                }}
+              >
+                {chars("Dev", 0, "var(--tdp-nc,#FFFFFF)", ph >= 5, 0)}
+                {chars("pers", 3, undefined, ph >= 5, 0, "tdp-cloth")}
+              </span>
+            </h1>
+          </div>
+          <div className={`hs-say ${shown ? "in" : ""}`}>
+            <p>
+              Our name stays small, <em>so yours gets big.</em>
+            </p>
+            <div className="hs-btns">
+              <Go to="about" go={go}>
+                About us
+              </Go>
+              <Go to="services" go={go} solid>
+                Services
+              </Go>
+            </div>
+          </div>
+        </div>
       </div>
       <div ref={row} aria-hidden="true" className={`hs-row ${shown ? "in" : ""}`}>
         {ROW.map(([x, y, w, h, kind, move], i) => (

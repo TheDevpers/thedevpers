@@ -53,7 +53,7 @@ export function HeroWords({ active, stage, frame, floor }) {
       const H = sb.height;
       const small = W < 640;
       // keep-out zones (stage coordinates)
-      const pad = 4; // the name has its own space around it
+      const pad = 28; // px kept free around the name, phrase and buttons
       const no = [
         {
           l: fb.left - sb.left - pad,

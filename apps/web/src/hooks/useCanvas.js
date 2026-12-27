@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useInView } from "./useInView.js";
-export function useCanvas(e) {
+/** Draws every frame while on screen: draw(ctx, width, height, seconds, state). state.mouse is the mouse inside it. */
+export function useCanvas(e, sharp = 2) {
   const t = useRef(null);
   const a = useRef(e);
   a.current = e;
@@ -21,10 +22,11 @@ export function useCanvas(e) {
     let i = 0;
     let d = 0;
     let g = 0;
+    let at = null; // the mouse on the screen
     const c = performance.now() - (u.elapsed || 0) * 1000;
     const x = () => {
       const A = r.getBoundingClientRect();
-      const p = Math.min(window.devicePixelRatio || 1, 2);
+      const p = Math.min(window.devicePixelRatio || 1, sharp);
       i = A.width;
       d = A.height;
       r.width = Math.max(1, Math.round(i * p));
@@ -34,25 +36,28 @@ export function useCanvas(e) {
     x();
     const v = new ResizeObserver(() => {
       x();
-      if (s || !o) {
+      if (i && d && (s || !o)) {
         a.current(l, i, d, u.elapsed || 0, u);
       }
     });
     v.observe(r);
     const h = (A) => {
       u.elapsed = (A - c) / 1000;
-      a.current(l, i, d, u.elapsed, u);
+      if (at) {
+        // read again every frame: the page also moves under a mouse that stands still
+        const p = r.getBoundingClientRect();
+        u.mouse = { x: at[0] - p.left, y: at[1] - p.top };
+      }
+      if (i && d) {
+        a.current(l, i, d, u.elapsed, u); // no size = the page is being closed
+      }
       if (!s && o) {
         g = requestAnimationFrame(h);
       }
     };
     g = requestAnimationFrame(h);
     const w = (A) => {
-      const p = r.getBoundingClientRect();
-      u.mouse = {
-        x: A.clientX - p.left,
-        y: A.clientY - p.top,
-      };
+      at = [A.clientX, A.clientY];
     };
     window.addEventListener("pointermove", w, {
       passive: true,
@@ -60,6 +65,7 @@ export function useCanvas(e) {
     // mouse left the window, or the finger was lifted: nothing to react to
     const out = (A) => {
       if (A.type === "pointerleave" || A.pointerType !== "mouse") {
+        at = null;
         u.mouse = { x: -9999, y: -9999 };
       }
     };
