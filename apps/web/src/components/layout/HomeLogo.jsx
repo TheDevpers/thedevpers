@@ -19,7 +19,7 @@ export function HomeLogo({ go, hidden = false }) {
       // the logo sits in the top ~100px: hide it as soon as the footer gets there
       // (not under the navbar: it always keeps its logo)
       setOverFooter(
-        !!f && f.getBoundingClientRect().top < 110 && !window.matchMedia("(min-width: 900px)").matches,
+        !!f && f.getBoundingClientRect().top < 110 && !window.matchMedia("(min-width: 1000px)").matches,
       );
     };
     const onScroll = () => {

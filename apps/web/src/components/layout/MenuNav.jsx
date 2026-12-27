@@ -60,7 +60,7 @@ function Panels({ id, more, pick }) {
 }
 
 /**
- * The navbar (navbar.css): opens from the logo to the right once `hidden` turns false. Resting on a
+ * The navbar (navbar.css): the page names in the middle, between the logo and Dev; opens from the logo to the right once `hidden` turns false. Resting on a
  * page name, or its arrow, opens what the page is about.
  */
 function Bar({ page, pick, hidden }) {
@@ -91,7 +91,6 @@ function Bar({ page, pick, hidden }) {
     setMore(null);
     pick(to);
   };
-  const links = MENU_ITEMS.filter((m) => m.to !== "contact");
   const mouse = (fn) => (ev) => ev.pointerType === "mouse" && fn();
   return (
     <header
@@ -102,7 +101,7 @@ function Bar({ page, pick, hidden }) {
       onPointerLeave={mouse(() => later(null, 220))}
     >
       <nav aria-label="Main" className="tdp-bar-row">
-        {links.map((m, i) => (
+        {MENU_ITEMS.map((m, i) => (
           <div
             key={m.to}
             className={`tdp-bar-item ${m.more ? "" : "plain"}`}
@@ -134,20 +133,6 @@ function Bar({ page, pick, hidden }) {
             )}
           </div>
         ))}
-        <div
-          className="tdp-bar-item"
-          style={{ "--i": links.length }}
-          onPointerEnter={mouse(() => later(null, 90))}
-        >
-          <a
-            href={pageHref("contact")}
-            onClick={open("contact")}
-            aria-current={page === "contact" ? "page" : undefined}
-            className="tdp-bar-cta"
-          >
-            Contact
-          </a>
-        </div>
       </nav>
       <div className="tdp-bar-panels">{used && <Panels id="tdp-bar-more" more={more} pick={pick} />}</div>
     </header>

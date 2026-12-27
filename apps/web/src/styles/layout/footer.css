@@ -33,7 +33,7 @@
   -webkit-text-stroke: 1.2px rgba(155, 11, 56, 0.95) !important;
 }
 .group:hover .tdp-footicon {
-  color: #F6ECE7;
+  color: #f6ece7;
   filter: drop-shadow(0 0 10px rgba(155, 11, 56, 0.55)) drop-shadow(0 0 28px rgba(155, 11, 56, 0.3));
 }
 

@@ -3,7 +3,7 @@
 .tdp-bar {
   display: none;
 }
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   :root {
     --bar: 68px;
   }
@@ -35,10 +35,9 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: clamp(0.2rem, 0.9vw, 1rem);
+    justify-content: center; /* the logo and Dev have the corners */
+    gap: clamp(0rem, 0.9vw, 1rem);
     height: var(--bar);
-    padding: 0 1.5rem 0 7rem;
     background: rgba(0, 0, 0, 0.93);
     border-bottom: 1px solid var(--line);
     transition:
@@ -105,22 +104,6 @@
   }
   .tdp-bar-drop.on svg {
     transform: rotate(180deg);
-  }
-  .tdp-bar-cta {
-    margin-left: 0.6rem;
-    padding: 0.62rem 1.35rem;
-    border-radius: 999px;
-    background: var(--burg-fill);
-    font-size: 1rem;
-    font-weight: 600;
-    color: #fff;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease;
-  }
-  .tdp-bar-cta:hover {
-    background: var(--ink);
-    color: #9b0b38;
   }
   .tdp-bar :is(a, button):focus-visible {
     outline: 2px solid #ff8a5c;
