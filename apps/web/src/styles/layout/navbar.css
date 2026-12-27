@@ -38,7 +38,7 @@
     justify-content: center; /* the logo and Dev have the corners */
     gap: clamp(0rem, 0.9vw, 1rem);
     height: var(--bar);
-    background: rgba(0, 0, 0, 0.93);
+    background: var(--dark-bar);
     border-bottom: 1px solid var(--line);
     transition:
       background-color 0.35s ease,
@@ -109,10 +109,10 @@
     outline: 2px solid #ff8a5c;
     outline-offset: 2px;
   }
-  /* the dropdown under it is black on every page */
+  /* the dropdown under it is dark on every page */
   .tdp-bar-panels {
     color: #fff;
-    background: #000;
+    background: var(--dark);
     box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
   }
   .tdp-bar-panels .tdp-mn-title {

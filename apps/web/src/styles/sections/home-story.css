@@ -21,23 +21,12 @@ html.lenis body {
   justify-content: center;
   pointer-events: none;
 }
-/* the small name, our phrase and two buttons */
+/* our phrase and two buttons */
 .hs-say {
   text-align: center;
 }
-.hs-say h1 {
-  font-size: clamp(1.75rem, 3vw, 3.4rem);
-  line-height: 1.2;
-}
-.hs-say .tdp-name-end {
-  padding-bottom: 0.2em;
-  color: transparent;
-  background: var(--logo-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 .hs-say p {
-  margin: clamp(0.5rem, 1vw, 1rem) 0 0;
+  margin: 0;
   font-family: var(--serif) !important;
   font-size: clamp(2.2rem, 5.6vw, 6.2rem);
   line-height: 1.02;
@@ -71,9 +60,6 @@ html.lenis body {
     opacity 0.9s ease 0.5s,
     translate 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s,
     visibility 0s 0.5s;
-}
-.hs-say > h1 {
-  transition-delay: 0.3s;
 }
 .hs-say > .hs-btns {
   transition-delay: 0.75s;
@@ -189,7 +175,7 @@ html.lenis body {
 .hs-field {
   --cell: 80px;
   --pitch: 32px;
-  --page-bg: #000;
+  --page-bg: var(--dark);
   position: absolute;
   top: 0;
   bottom: 0;

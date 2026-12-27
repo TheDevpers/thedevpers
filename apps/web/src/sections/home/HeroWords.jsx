@@ -23,7 +23,7 @@ const FONT = '400 {S}px "Newsreader", Georgia, serif';
 
 /**
  * Soft grey service words that pop up one by one around the hero, at random spots
- * that never touch the "The Devpers" frame, the logo/menu (top) or the row of shapes at the bottom (`floor`).
+ * that never touch our phrase, the logo/menu (top) or the row of shapes at the bottom (`floor`).
  * `active` = intro finished; `stage` / `frame` = refs to the hero stage and the name frame.
  */
 export function HeroWords({ active, stage, frame, floor }) {

@@ -246,7 +246,7 @@ export function MenuNav({ page, go, hidden = false }) {
         className={`tdp-mn fixed inset-x-0 top-0 z-[90] flex max-h-[100svh] flex-col overflow-y-auto tdp-glow-still text-white ${open ? "on" : ""}`}
       >
         {/* top row: room for the TD logo on the left, close on the right */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-black py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-[var(--dark)] py-4 pl-[76px] pr-4 sm:py-5 sm:pl-[104px] sm:pr-6">
           <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.26em] text-white/45`}>Menu</span>
           <button
             type="button"

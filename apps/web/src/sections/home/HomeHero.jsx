@@ -7,7 +7,7 @@ import { gsap, useScenes } from "./story/motion.js";
 import { hop, travel } from "./story/route.js";
 
 /**
- * Home, first screen: the small name, our phrase and two buttons over a row of shapes that move with
+ * Home, first screen: our phrase and two buttons over a row of shapes that move with
  * the scroll. Waits for the loading screen (components/layout/Intro.jsx) while `playIntro` is true.
  */
 export function HomeHero({ go, playIntro }) {
@@ -52,11 +52,10 @@ export function HomeHero({ go, playIntro }) {
       <div className="absolute inset-0">
         <HeroWords active={shown} stage={stage} frame={nm} floor={row} />
       </div>
+      {/* not shown: for search engines and screen readers */}
+      <h1 className="sr-only">The Devpers</h1>
       <div className="hs-name">
         <div ref={nm} className={`hs-say ${shown ? "in" : ""}`}>
-          <h1 aria-label="The Devpers" className="tdp-name">
-            The Dev<span className="tdp-name-end">pers</span>
-          </h1>
           <p>
             Our name stays small, <em>so yours gets big.</em>
           </p>

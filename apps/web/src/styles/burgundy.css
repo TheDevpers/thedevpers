@@ -12,24 +12,32 @@
   --tints: linear-gradient(95deg, #2f95d6 0%, #8f82d0 24%, #a5124a 50%, #d42a34 72%, #ff5a1f 100%);
   /* the background of every light section on the site */
   --page: #fff;
+  /* the background of every dark section; Home has the loading screen's colour (below) */
+  --dark: #000;
+  --dark-bar: rgba(0, 0, 0, 0.93);
   /* one flat dark burgundy: no texture, no sheen */
   --burg-fill: #9b0b38;
   /* the logo, and "pers" on the home page: blue, lilac, burgundy, orange */
   --logo-fill: linear-gradient(100deg, #4066a1 0%, #903a75 24%, #9b0b38 46%, #9b0b38 60%, #ed471e 100%);
 }
 
+html.tdp-athome {
+  --dark: #11110e;
+  --dark-bar: rgba(17, 17, 14, 0.94);
+}
+
 /* ---------- dark backgrounds ---------- */
-/* Every dark section is plain black (.tdp-glow, .tdp-glow-still: the names are from when they
+/* Every dark section is one flat colour, var(--dark) (.tdp-glow, .tdp-glow-still: the names are from when they
    carried a coloured glow). */
 html {
-  background-color: #000;
+  background-color: var(--dark);
 }
 body {
   background-color: transparent;
 }
 .tdp-glow,
 .tdp-glow-still {
-  background-color: #000;
+  background-color: var(--dark);
 }
 #root > .tdp-glow {
   background-color: transparent;

@@ -34,7 +34,7 @@ assets/                  brand PNGs, service photos, project photo slot
 
 ## Home page scroll story (`sections/home/HomeStory.jsx`)
 Lenis glides the real scrollbar; GSAP ScrollTrigger ties every scene to it (`story/motion.js`).
-1. `HomeHero`: after the loading screen (`Intro`: our three words, the icon with the name, the icon slides into the corner and the navbar opens from it), the small name, the phrase and two buttons
+1. `HomeHero`: after the loading screen (`Intro`: our three words, the icon with the name, the icon slides into the corner and the navbar opens from it), the phrase and two buttons
    over a row of shapes. Moving backgrounds (flying nodes, grid, dots) are `story/Field.jsx`.
 2. Scenes, top to bottom: About (square frame), Build (tube), Steps (wheel stays, steps go by), AnyScreen,
    Market (paper plane, then the bars), Brand (boards), Works (pictures at different speeds), Safe (towers),
