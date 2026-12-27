@@ -8,7 +8,7 @@
 .tdp-in-bg {
   position: absolute;
   inset: 0;
-  background: #11110e;
+  background: var(--dark);
 }
 .tdp-in-words,
 .tdp-in-lockup {

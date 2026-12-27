@@ -66,7 +66,7 @@ export const ProcessCard = forwardRef(function ProcessCard({ step, index, lit, o
         }}
         onFocus={onHover}
         onBlur={onLeave}
-        className="tdp-pc-card relative h-full w-full cursor-pointer overflow-hidden rounded-[26px] bg-[#0f0f11] outline-none focus-visible:ring-2 focus-visible:ring-[#F6ECE7] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+        className="tdp-pc-card relative h-full w-full cursor-pointer overflow-hidden rounded-[26px] bg-[#1b1b18] outline-none focus-visible:ring-2 focus-visible:ring-[#F6ECE7] focus-visible:ring-offset-4 focus-visible:ring-offset-black"
       >
         {/* photo */}
         <div className="tdp-pc-photo absolute inset-0">

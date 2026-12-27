@@ -10,13 +10,13 @@ import { CONTAINER, FONT_MONO, FONT_SCRIPT, FONT_SERIF } from "../lib/theme.js";
 /** Promise tiles: one calm dark style; the photo-free middle tile carries the burgundy. */
 const TILE = [
   {
-    box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
+    box: "bg-[#1b1b18] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
     icon: "bg-[#9B0B38] text-white",
   },
   { box: "bg-[#9B0B38] text-white", sub: "text-white/85", icon: "bg-[#121214] text-white" },
   {
-    box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
+    box: "bg-[#1b1b18] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
     icon: "bg-[#9B0B38] text-white",
   },
