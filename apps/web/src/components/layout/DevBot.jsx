@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, XIcon } from "lucide-react";
-import { ask, HELLO, STARTERS } from "../../data/dev.js";
+import { ask, FIRST, HELLO } from "../../data/dev.js";
 import { pageHref } from "../../lib/router.js";
 
 /** Dev's face, drawn in code, in the colours of the robot on Home (home/story/robot.js). His eyes follow the mouse (see DevBot) and blink. */
@@ -33,7 +33,7 @@ function Robot({ id }) {
 /** Dev, the robot in the top right corner: a button and a small chat (what he knows: data/dev.js). */
 export function DevBot({ go, hidden = false }) {
   const [open, setOpen] = useState(false);
-  const [log, setLog] = useState([{ ...HELLO, chips: STARTERS }]);
+  const [log, setLog] = useState([{ ...HELLO, chips: FIRST }]);
   const [busy, setBusy] = useState(false);
   const root = useRef(null);
   const button = useRef(null);
@@ -136,7 +136,7 @@ export function DevBot({ go, hidden = false }) {
             {log.map((m, i) => (
               <div key={i} className={m.me ? "me" : "it"}>
                 <p>{m.text}</p>
-                {m.links && (
+                {m.links?.length > 0 && (
                   <div className="tdp-dev-links">
                     {m.links.map((k) =>
                       k.href ? (

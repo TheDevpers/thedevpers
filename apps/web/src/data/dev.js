@@ -1,4 +1,5 @@
 import { EMAIL, PHONE, whatsapp } from "./contact.js";
+import { ABOUT_ME, ABOUT_US, TALK } from "./devTalk.js";
 import { FAQ } from "./faq.js";
 import { CURRENCY, TRACKS } from "./pricing.js";
 import { PROCESS_STEPS } from "./process.js";
@@ -8,14 +9,14 @@ import { SERVICES } from "./services.js";
 /**
  * What Dev, the robot in the top right corner, knows. There is no server and no outside AI: he
  * recognises words in the question and answers from the site's own data, so his prices and times
- * always match the pages. What he doesn't know he passes on to WhatsApp.
+ * always match the pages. Questions about himself and the company are in data/devTalk.js. What he doesn't know he passes on to WhatsApp.
  */
 const faq = (start) => FAQ.find((f) => f.q.startsWith(start)).a;
 const page = (label, to) => ({ label, to });
 const chat = (text) => ({ label: "WhatsApp us", href: whatsapp(text) });
 
 export const HELLO = {
-  text: "Hi, I'm Dev, the robot of The Devpers. Ask me about services, prices, timings or our work.",
+  text: "Hi, I'm Dev, the robot of The Devpers. Ask me about services, prices, timings, our work or our company.",
 };
 export const STARTERS = [
   "What do you make?",
@@ -23,6 +24,8 @@ export const STARTERS = [
   "How long does it take?",
   "Talk to a person",
 ];
+/** The buttons under his first message. */
+export const FIRST = [...STARTERS.slice(0, 3), "Who are you?", ABOUT_US[1], STARTERS[3]];
 
 // [title in SERVICES, words people use, name in the price list]
 const KINDS = [
@@ -87,13 +90,36 @@ function near(a, b) {
   );
 }
 
-/** The answer to a question: { text, links: [{ label, to | href }] } */
-export function ask(question) {
-  const said = question.toLowerCase().match(/[a-z0-9-]+/g) || [];
+// how people type in a hurry
+const SHORT = {
+  u: "you",
+  ya: "you",
+  ur: "your",
+  r: "are",
+  whats: "what",
+  hows: "how",
+  wat: "what",
+  hw: "how",
+};
+
+/** The answer to one question, or null when Dev doesn't know. */
+function answer(question) {
+  const said = (question.toLowerCase().match(/[a-z0-9-]+/g) || []).map((w) => SHORT[w] ?? w);
   const has = (words) => said.some((w) => words.some((x) => near(w, x)));
   const kind = KINDS.find((k) => has(k.words));
   const s = kind?.service;
   const is = (k) => has(WORDS[k]);
+
+  const talk = TALK.find(
+    (t) =>
+      (t.price || !is("price")) &&
+      !(t.skill && kind) &&
+      !said.some((w) => t.not.includes(w)) &&
+      t.when.some((line) => line.every(has)),
+  );
+  if (talk) {
+    return { text: talk.text, links: talk.links, chips: talk.chips };
+  }
 
   if (is("price")) {
     const p = kind && PRICES.find((o) => o.id === kind.id);
@@ -172,7 +198,7 @@ export function ask(question) {
     };
   }
   if (is("hello")) {
-    return { text: "Namaste! What are you planning to build?", chips: STARTERS };
+    return { text: "Namaste! What are you planning to build?", hello: true, chips: STARTERS };
   }
   if (is("thanks")) {
     return { text: "Any time. I'm in this corner if you need me." };
@@ -180,11 +206,36 @@ export function ask(question) {
   if (is("who")) {
     return {
       text: "I'm Dev, a small robot helper. I answer from what is on this website, and pass the rest to the team.",
-      chips: STARTERS,
+      chips: ABOUT_ME,
     };
   }
+  return null;
+}
+
+/**
+ * The answer to a message: { text, links: [{ label, to | href }], chips: [question] }.
+ * Several questions in one message ("who are you? who made you?") are answered one after the other.
+ */
+export function ask(message) {
+  const parts = message.split(/[?!\n]+/).filter((p) => /[a-z0-9]/i.test(p));
+  let got = parts.map(answer).filter(Boolean);
+  if (got.length > 1) {
+    got = got.filter((a) => !a.hello); // "Hi! How much is …": straight to the answer
+  }
+  got = got.filter((a, i) => got.findIndex((b) => b.text === a.text) === i).slice(0, 3);
+  if (got.length < 2) {
+    got = [answer(message) ?? got[0]].filter(Boolean);
+  }
+  if (!got.length) {
+    return {
+      text: "Good question! The team can answer that one best. Send it to them:",
+      links: [chat(message), page("Contact page", "contact")],
+    };
+  }
+  const links = got.flatMap((a) => a.links ?? []);
   return {
-    text: "I don't know that one yet, but the team does. Send them your question:",
-    links: [chat(question), page("Contact page", "contact")],
+    text: got.map((a) => a.text).join("\n\n"),
+    links: links.filter((l, i) => links.findIndex((x) => x.label === l.label) === i).slice(0, 3),
+    chips: got.at(-1).chips,
   };
 }

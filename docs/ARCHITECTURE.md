@@ -62,3 +62,7 @@ See `apps/api/README.md`. First endpoint: `POST /api/contact` to replace the mai
 ## Partners and testimonials on Home
 
 `sections/home/HomeClients.jsx`, just before Contact: the names come from `CLIENTS` (`data/projects.js`), the cards from `TESTIMONIALS` (`data/testimonials.js`). A client's `video` plays only while their card is hovered (tapped on touch screens); without one the card says it is coming soon. How to add a video: `assets/videos/testimonials/README.md`.
+
+## Dev's answers
+
+`data/devTalk.js` holds what Dev says about himself and the company (who made you, is it good, trust, work culture ...); `data/dev.js` answers services, prices and times from the site's data and puts it all together. Keep the answers friendly and true.
