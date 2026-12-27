@@ -1,7 +1,7 @@
 import { PAGES } from "../data/navigation.js";
 
 /** Old page addresses that now live under a new name (keeps shared links working). */
-const ALIASES = { portfolio: "works", stack: "packages", team: "about" };
+const ALIASES = { portfolio: "works", stack: "packages", team: "about", "privacy-policy": "privacy" };
 const canon = (v) => {
   const p = ALIASES[v] ?? v;
   return PAGES.includes(p) ? p : null;

@@ -1,4 +1,4 @@
-export const PAGES = ["home", "about", "services", "works", "process", "packages", "contact"];
+export const PAGES = ["home", "about", "services", "works", "process", "packages", "contact", "privacy", "terms"];
 export const NAV_LINKS = [
   {
     label: "Services",
@@ -93,6 +93,12 @@ export const MENU_ITEMS = [
       photos: ["04b", "x1-macbook"],
     },
   },
+];
+
+/** The small links next to the © line at the very bottom. */
+export const LEGAL_LINKS = [
+  { label: "Privacy Policy", to: "privacy" },
+  { label: "Terms & Conditions", to: "terms" },
 ];
 
 /** Footer links, in the order shown on every page. */

@@ -4,7 +4,7 @@ import { InstagramIcon } from "lucide-react";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 import { FooterMark } from "./FooterMark.jsx";
 import { NavLink } from "../ui/NavLink.jsx";
-import { FOOTER_LINKS } from "../../data/navigation.js";
+import { FOOTER_LINKS, LEGAL_LINKS } from "../../data/navigation.js";
 import { CONTAINER, FONT_MONO } from "../../lib/theme.js";
 /**
  * Full-height site footer: links, contact e-mail, and the big outlined name with Dev and the ball on it (FooterMark).
@@ -12,7 +12,7 @@ import { CONTAINER, FONT_MONO } from "../../lib/theme.js";
 export function Footer({ go }) {
   return (
     <footer className="tdp-foot tdp-glow relative overflow-hidden border-t border-white/10">
-      <div className={`${CONTAINER} grid gap-12 py-16 lg:grid-cols-[1.2fr_2fr]`}>
+      <div className={`${CONTAINER} grid gap-8 lg:gap-12 lg:grid-cols-[1.2fr_2fr]`}>
         <div>
           <NavLink to="home" go={go} className="inline-block" aria-label="TheDevPers home">
             <Wordmark size={27} className="tdp-wordmark" />
@@ -35,7 +35,7 @@ export function Footer({ go }) {
               {PHONE}
             </a>
           </p>
-          <p className="mt-4 flex gap-2.5">
+          <p className="mt-4 hidden gap-2.5 sm:flex">
             <a
               href={whatsapp()}
               target="_blank"
@@ -58,7 +58,7 @@ export function Footer({ go }) {
             )}
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-4 sm:gap-8">
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">Explore</h4>
             <ul className="mt-4 space-y-2.5">
@@ -118,9 +118,18 @@ export function Footer({ go }) {
       <FooterMark />
       <div className="border-t border-white/5">
         <div
-          className={`${CONTAINER} flex flex-col items-center justify-between gap-3 py-6 text-xs text-[#A1A1AA] sm:flex-row`}
+          className={`${CONTAINER} flex flex-col items-center justify-between gap-2 py-4 text-xs text-[#A1A1AA] sm:flex-row`}
         >
-          <span>© {new Date().getFullYear()} TheDevPers. All rights reserved.</span>
+          <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+            <span className="w-full text-center sm:w-auto">
+              © {new Date().getFullYear()} TheDevPers. All rights reserved.
+            </span>
+            {LEGAL_LINKS.map((l) => (
+              <NavLink key={l.to} to={l.to} go={go} className="py-1 underline-offset-4 hover:underline">
+                {l.label}
+              </NavLink>
+            ))}
+          </p>
           <span className={`${FONT_MONO} tracking-[0.3em]`}>
             CODE <span className="text-[#CFE7EA]">•</span> CREATE <span className="text-[#CFE7EA]">•</span>{" "}
             ELEVATE

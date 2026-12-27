@@ -5,20 +5,16 @@ import { blend, CROUCH, FALL, HELLO, STAND } from "../../sections/home/story/rob
 import { Speech } from "../../sections/home/story/Speech.jsx";
 
 /*
- * The big name at the end of every page: the TD icon and "The Devpers" in one drawing, so they always
- * stand on the same line, outlined in the colours of the blocks on Home. When it comes into view, Dev
- * jumps down onto the letters, the ball rolls up to him, and he says goodbye.
+ * The big name at the end of every page, outlined in the colours of the blocks on Home; under the
+ * mouse it fills with the brand colours. When it comes into view, Dev jumps down onto the letters,
+ * the ball rolls up to him, and he says goodbye.
  */
 
-// the drawing: letters of 200, standing on BASE; the icon is as tall as a capital
-const [X, W, H] = [-3, 1246, 204];
+// the drawing: letters of 200, standing on BASE, capitals CAP high
+const [X, W, H] = [-4, 1036, 204];
 const BASE = 150;
 const CAP = 137;
 const ROOF = BASE - 94; // top of the small letters: there he stands
-const NAME = 211; // where the name begins
-const MARK =
-  "M60 2.12L113.66 2.12C150.51 2.12 183.96 33.52 183.96 76.89C183.96 115.55 156.91 144.86 116.76 144.86L102.47 144.86Q101.67 144.86 101.67 144.06L101.67 126.13Q101.67 125.33 102.47 125.33L116.60 125.33C145.65 125.33 163.68 104.23 163.68 75.60C163.68 43.17 138.47 19.80 110.63 19.80L19.76 19.80Q18.96 19.80 18.96 20.60L18.96 34.08Q18.96 34.88 19.76 34.88L105.93 34.88C122.16 34.88 132.76 42.60 140.45 52.89Q140.75 53.29 139.85 53.29L53.79 53.29Q52.99 53.29 52.99 54.09L52.99 177.16Q52.99 177.96 52.19 177.96L33.29 177.96Q32.49 177.96 32.49 177.16L32.49 54.09Q32.49 53.29 31.69 53.29L0.80 53.29Q0.00 53.29 0.00 52.49L0.00 2.92Q0.00 2.12 0.80 2.12ZM69.25 120L69.25 71.02Q69.25 70.22 70.05 70.22L88.78 70.22Q89.58 70.22 89.58 71.02L89.58 158.99Q89.58 159.79 90.38 159.79L123.86 159.79C165.85 159.79 196.24 124.03 196.24 80.72C196.24 56.52 186.37 34.53 176.06 22.85Q175.74 21.66 176.33 21.96C198.13 32.26 214.01 60.40 214.01 89.76C214.01 138.30 173.88 177.96 125.32 177.96L70.05 177.96Q69.25 177.96 69.25 177.16Z";
-const SCALE = CAP / 175.84;
 // the blocks of the first screen, from the top down
 const BLOCKS = {
   sky: ["#b9d8f6", "#4a8fd6", "#5a6fd0"],
@@ -45,7 +41,7 @@ const SAY = [
   "Any question? Click my face at the top.",
   "See you soon!",
 ];
-const [HE, IT] = [905, 256]; // his place on the letters; the ball's place next to him in robot units
+const [HE, IT] = [694, 256]; // his place on the letters; the ball's place next to him in robot units
 const LAND = 0.75; // seconds he falls
 const ROLL = [0.9, 2.5]; // the ball comes in
 
@@ -61,7 +57,7 @@ export function FooterMark() {
     let m = {};
     const measure = () => {
       const s = el.offsetWidth / W;
-      const d = s * (window.innerWidth < 768 ? 160 : 118); // the ball
+      const d = s * (window.innerWidth < 768 ? 140 : 112); // the ball
       const k = d / 260;
       const x = (HE - X) * s;
       const left = el.getBoundingClientRect().left;
@@ -176,24 +172,24 @@ export function FooterMark() {
                 <stop offset="1" stopColor={c} />
               </linearGradient>
             ))}
-            <linearGradient id="foot-mark" x1="0" x2="1" y1="0" y2="0.6">
+            <linearGradient id="foot-brand" gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">
               <stop stopColor="#4a8fd6" />
-              <stop offset="0.35" stopColor="#8f7fd0" />
-              <stop offset="0.65" stopColor="#c01c42" />
+              <stop offset="0.26" stopColor="#8f7fd0" />
+              <stop offset="0.5" stopColor="#9b0b38" />
+              <stop offset="0.74" stopColor="#d42a34" />
               <stop offset="1" stopColor="#ff5a1f" />
             </linearGradient>
           </defs>
-          <path
-            d={MARK}
-            transform={`translate(0 ${BASE - CAP - 2.12 * SCALE}) scale(${SCALE})`}
-            stroke="url(#foot-mark)"
-            style={{ strokeWidth: 5 / SCALE }}
-          />
-          <text x={NAME} y={BASE}>
+          <text y={BASE}>
             {LETTERS.map(([l, block], i) => (
               <tspan key={i} stroke={`url(#foot-${block})`}>
                 {l}
               </tspan>
+            ))}
+          </text>
+          <text y={BASE} className="fill">
+            {LETTERS.map(([l], i) => (
+              <tspan key={i}>{l}</tspan>
             ))}
           </text>
         </svg>

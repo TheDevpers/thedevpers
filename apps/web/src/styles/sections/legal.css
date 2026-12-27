@@ -1,0 +1,111 @@
+/* Privacy Policy and Terms & Conditions (pages/LegalPage.jsx). */
+.tdp-lg-top > div,
+.tdp-lg > div {
+  width: min(72rem, 100% - 2.5rem);
+  margin: 0 auto;
+}
+.tdp-lg-top {
+  padding: clamp(8rem, 22vh, 12rem) 0 clamp(3rem, 8vh, 5rem);
+}
+.tdp-lg-top h1 {
+  font-size: clamp(2.8rem, 8vw, 6.4rem);
+  color: #fff;
+}
+.tdp-lg-top p {
+  max-width: 38rem;
+  margin-top: 1.4rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #c9c9ce;
+}
+.tdp-lg-top .date {
+  font-size: 1rem;
+  color: #a1a1aa;
+}
+.tdp-lg {
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(4rem, 9vw, 7rem);
+  background: #fff;
+  color: #121214;
+}
+.tdp-lg nav b {
+  font-weight: 600;
+}
+.tdp-lg nav ol {
+  margin-top: 0.9rem;
+}
+.tdp-lg nav a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #55555c;
+}
+.tdp-lg nav a:hover,
+.tdp-lg-other {
+  color: #8f0b36;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tdp-lg article {
+  max-width: 44rem;
+}
+.tdp-lg article > div + div {
+  margin-top: 2.8rem;
+}
+.tdp-lg h2 {
+  scroll-margin-top: 6.5rem;
+  outline: none;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.tdp-lg h2 span {
+  color: #9b0b38;
+}
+.tdp-lg article :is(p, li) {
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: #3a3a40;
+  overflow-wrap: anywhere;
+}
+.tdp-lg article p {
+  margin-top: 0.8rem;
+}
+.tdp-lg article ul {
+  margin-top: 0.7rem;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+.tdp-lg article li {
+  padding-left: 0.2rem;
+}
+.tdp-lg article li + li {
+  margin-top: 0.3rem;
+}
+.tdp-lg article li::marker {
+  color: #9b0b38;
+}
+.tdp-lg-other {
+  display: inline-block;
+  margin-top: 3rem;
+  font-weight: 600;
+}
+@media (min-width: 900px) {
+  .tdp-lg > div {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: 5rem;
+  }
+  .tdp-lg nav {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+}
+@media (max-width: 899px) {
+  .tdp-lg nav {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(18, 18, 20, 0.14);
+  }
+}

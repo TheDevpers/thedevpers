@@ -10,6 +10,7 @@ import { useStackedSections } from "./hooks/useStackedSections.js";
 import { getPage as getPageFromHash, pageHref } from "./lib/router.js";
 import { SEO, pageUrl } from "./data/seo.js";
 import { HomePage } from "./pages/HomePage.jsx";
+import { LegalPage } from "./pages/LegalPage.jsx";
 import { PackagesPage } from "./pages/PackagesPage.jsx";
 import { PortfolioPage } from "./pages/PortfolioPage.jsx";
 import { ProcessPage } from "./pages/ProcessPage.jsx";
@@ -123,6 +124,8 @@ export function App() {
             packages: <PackagesPage go={g} contactWith={c} />,
             about: <TeamPage go={g} contactWith={c} />,
             contact: <ContactSheet go={g} full={true} prefill={u} />,
+            privacy: <LegalPage page="privacy" go={g} />,
+            terms: <LegalPage page="terms" go={g} />,
           }[e]
         }
       </main>

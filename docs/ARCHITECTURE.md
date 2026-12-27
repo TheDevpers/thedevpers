@@ -54,3 +54,7 @@ With "reduce motion" switched on nothing moves and everything is still readable.
 
 ## Backend (planned) — `apps/api`
 See `apps/api/README.md`. First endpoint: `POST /api/contact` to replace the mailto form.
+
+## Privacy Policy and Terms
+
+`pages/LegalPage.jsx` shows both (`/privacy/`, `/terms/`); the text is in `data/legal.js`. Change it, and its date, when the site changes what it does with information: another host, analytics, a new form service, online payment.

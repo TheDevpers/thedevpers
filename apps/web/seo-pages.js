@@ -138,7 +138,7 @@ export const seoPages = {
     const today = new Date().toISOString().slice(0, 10);
     const urls = PAGES.map(
       (p) =>
-        `  <url><loc>${pageUrl(p)}</loc><lastmod>${today}</lastmod><priority>${p === "home" ? "1.0" : "0.8"}</priority></url>`,
+        `  <url><loc>${pageUrl(p)}</loc><lastmod>${today}</lastmod><priority>${p === "home" ? "1.0" : p === "privacy" || p === "terms" ? "0.2" : "0.8"}</priority></url>`,
     ).join("\n");
     writeFileSync(
       join(dist, "sitemap.xml"),

@@ -1,22 +1,24 @@
-/* Full-height footer. */
+/* The footer fills the screen from just below the navbar to the last line. */
 .tdp-foot {
+  /* the big name takes the room that is left, so everything fits on one screen */
+  --name: min(58rem, 100vw - 3rem, max(22rem, (100svh - 29rem) * 2.65));
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 .tdp-foot > div:first-child {
-  padding-top: clamp(5rem, 14vh, 9rem) !important;
+  padding-top: calc(var(--bar, 68px) + 2rem);
 }
 
 /* the big outlined name with Dev and the ball on it (FooterMark.jsx) */
 .tdp-footmark {
   user-select: none;
-  padding: 8rem 1.5rem clamp(1rem, 3vh, 2.5rem);
+  padding: calc(var(--name) * 0.17 + 0.5rem) 0 0.8rem;
 }
 .tdp-footmark > div {
   position: relative;
-  max-width: 60rem;
+  width: var(--name);
   margin: 0 auto;
 }
 .tdp-footmark svg {
@@ -25,7 +27,7 @@
   overflow: visible;
 }
 /* the outline lies behind the dark filling, so no lines cross inside the letters */
-.tdp-footmark :is(text, path) {
+.tdp-footmark text {
   fill: var(--dark);
   paint-order: stroke;
   stroke-width: 5;
@@ -34,6 +36,16 @@
 .tdp-footmark text {
   font-size: 200px;
   white-space: pre;
+}
+/* the same name in the brand colours, drawn from left to right under the mouse */
+.tdp-footmark text.fill {
+  fill: url(#foot-brand);
+  stroke: url(#foot-brand);
+  clip-path: inset(-10% 101% -10% -2%);
+  transition: clip-path 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tdp-footmark svg:hover text.fill {
+  clip-path: inset(-10% -2% -10% -2%);
 }
 .tdp-footmark .hs-ball {
   position: absolute;
@@ -45,6 +57,7 @@
 }
 @media (max-width: 699px) {
   .tdp-footmark {
-    padding: 6rem 1rem 1.5rem;
+    --name: calc(100vw - 2rem);
+    padding: 7.6rem 0 0.8rem;
   }
 }

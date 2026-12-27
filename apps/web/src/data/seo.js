@@ -56,6 +56,18 @@ export const SEO = {
       "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or email info@thedevpers.tech.",
     heading: "Contact us",
   },
+  privacy: {
+    title: "Privacy Policy | The Devpers",
+    description:
+      "What information The Devpers gets when you use this website or contact us, why we need it, and what you can ask us to do.",
+    heading: "Privacy Policy",
+  },
+  terms: {
+    title: "Terms & Conditions | The Devpers",
+    description:
+      "The rules for using The Devpers website and for working with us: quotes, payment, timelines and who owns the work.",
+    heading: "Terms & Conditions",
+  },
 };
 
 /** The public address of a page (home is the site root). */
