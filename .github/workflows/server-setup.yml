@@ -16,10 +16,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run setup twice (it must be safe to repeat)
         run: |
-          sudo bash deploy/setup.sh
-          sudo bash deploy/setup.sh
+          set -o pipefail
+          sudo bash deploy/setup.sh 2>&1 | tee -a /tmp/log
+          sudo bash deploy/setup.sh 2>&1 | tee -a /tmp/log
       - name: Check the website it serves
         run: |
+          exec > >(tee -a /tmp/log) 2>&1
           set -eux
           get() { curl -sS -o /tmp/body -w '%{http_code} %{redirect_url}' -H "Host: ${2:-thedevpers.tech}" "http://127.0.0.1$1"; }
           [ "$(get /)" = "200 " ] && grep -q 'canonical" href="https://thedevpers.tech/"' /tmp/body
@@ -36,3 +38,7 @@ jobs:
           systemctl is-active devpers-update.timer devpers-https.timer nginx
           sudo systemctl start devpers-update.service devpers-https.service
           sudo journalctl -u devpers-https --no-pager | tail -5
+      - name: Show what went wrong
+        if: failure()
+        run: |
+          echo "::error::$(tail -n 40 /tmp/log | cut -c1-220 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
