@@ -33,6 +33,10 @@
   .tdp-rwg > .tdp-rwc:nth-child(5):last-child .tdp-rwi {
     aspect-ratio: 16 / 8 !important;
   }
+  /* its picture has the logo at the top */
+  .tdp-rwg > .tdp-rwc:nth-child(5):last-child img {
+    object-position: top;
+  }
 }
 .tdp-rwc {
   display: block;
@@ -324,7 +328,7 @@
 }
 
 /* Pinned title: stays at the top while the project tiles scroll beneath it,
-   then leaves with the last row. Top padding clears the fixed logo and Menu button. */
+   until Contact slides over the section. Top padding clears the fixed logo and Menu button. */
 .tdp-rwhead {
   position: sticky;
   top: 0;

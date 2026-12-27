@@ -1,0 +1,32 @@
+/* Works page background: grey line grid + drifting nodes (NodeField.jsx). */
+.tdp-nodes {
+  --cell: 80px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: 50% 0;
+}
+.tdp-nodes canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* stays on screen while the page scrolls over it, and takes no space */
+.tdp-nodes.pinned {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100lvh;
+}
+@media (max-width: 639px) {
+  .tdp-nodes {
+    --cell: 56px;
+  }
+}

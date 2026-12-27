@@ -57,7 +57,20 @@ export function useCanvas(e) {
     window.addEventListener("pointermove", w, {
       passive: true,
     });
+    // mouse left the window, or the finger was lifted: nothing to react to
+    const out = (A) => {
+      if (A.type === "pointerleave" || A.pointerType !== "mouse") {
+        u.mouse = { x: -9999, y: -9999 };
+      }
+    };
+    const root = document.documentElement;
+    root.addEventListener("pointerleave", out);
+    window.addEventListener("pointerup", out);
+    window.addEventListener("pointercancel", out);
     return () => {
+      root.removeEventListener("pointerleave", out);
+      window.removeEventListener("pointerup", out);
+      window.removeEventListener("pointercancel", out);
       cancelAnimationFrame(g);
       v.disconnect();
       window.removeEventListener("pointermove", w);

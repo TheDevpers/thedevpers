@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { tdMark } from "../../components/brand/assets.js";
 import { NavLink } from "../../components/ui/NavLink.jsx";
 import { TESTIMONIALS } from "../../data/testimonials.js";
+import { NodeField } from "../../components/ui/NodeField.jsx";
 import { useInView } from "../../hooks/useInView.js";
 import { clamp01, easeInOutCubic, lerp } from "../../lib/math.js";
 import { FONT_DISPLAY, FONT_MONO, FONT_SERIF } from "../../lib/theme.js";
@@ -199,8 +200,7 @@ export function PortfolioRing({ go, onOpen }) {
       j.disconnect();
     };
   }, [u]);
-  const x =
-    "underline decoration-[#9B0B38] decoration-2 underline-offset-[6px] tdp-hovercloth";
+  const x = "underline decoration-[#9B0B38] decoration-2 underline-offset-[6px] tdp-hovercloth";
   return (
     <section
       ref={t}
@@ -210,6 +210,7 @@ export function PortfolioRing({ go, onOpen }) {
       }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <NodeField />
         <div
           ref={a}
           className="absolute inset-0"

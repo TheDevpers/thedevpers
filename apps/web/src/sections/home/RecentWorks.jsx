@@ -10,7 +10,6 @@ import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../
 export function RecentWorks({ go }) {
   const ttl = useRef(null);
   const [tn, setTn] = useState(0);
-  const sec = useRef(null);
   const dot = useRef(null);
   const cards = useRef([]);
   const cta = useRef(null);
@@ -18,34 +17,6 @@ export function RecentWorks({ go }) {
   const trail = useRef(null);
   const [hov, setHov] = useState(-1);
   const [seen, setSeen] = useState([]);
-  const pin = useRef(null);
-  const head = useRef(null);
-  // Fade the pinned title out as the last row of tiles reaches it, so it never
-  // gets pushed up under the fixed logo / Menu button on the way to Contact.
-  useEffect(() => {
-    const p = pin.current;
-    const h = head.current;
-    if (!p || !h) {
-      return;
-    }
-    const upd = () => {
-      const vh = window.innerHeight;
-      // Distance left before the title would be pushed up by the end of the tiles...
-      const room = p.getBoundingClientRect().bottom - h.offsetHeight;
-      // ...or before this section stops and Contact starts sliding over it.
-      const left = sec.current ? sec.current.getBoundingClientRect().bottom - vh : room;
-      const fade = Math.min(1, Math.max(0, Math.min(room, left) / (vh * 0.35)));
-      h.style.opacity = String(fade);
-      h.style.visibility = fade === 0 ? "hidden" : "";
-    };
-    upd();
-    window.addEventListener("scroll", upd, { passive: true });
-    window.addEventListener("resize", upd);
-    return () => {
-      window.removeEventListener("scroll", upd);
-      window.removeEventListener("resize", upd);
-    };
-  }, []);
   useEffect(() => {
     const el = ttl.current;
     if (!el) {
@@ -234,7 +205,6 @@ export function RecentWorks({ go }) {
     });
   return (
     <section
-      ref={sec}
       className="tdp-glow relative"
       style={{
         color: "#fff",
@@ -247,8 +217,9 @@ export function RecentWorks({ go }) {
           paddingRight: "max(16px,1.35vw)",
         }}
       >
-        <div ref={pin} className="tdp-rwpin">
-          <div ref={head} className="tdp-glow tdp-rwhead">
+        {/* the title stays at the top through this whole block, until Contact slides over it */}
+        <div className="tdp-rwpin">
+          <div className="tdp-glow tdp-rwhead">
             <h2 ref={ttl} className="tdp-rwh" aria-label="Our recent works">
               {"Our recent works".split("").map((ch, i) => (
                 <span
@@ -323,37 +294,37 @@ export function RecentWorks({ go }) {
               );
             })}
           </div>
-        </div>
-        <div ref={cta} className="tdp-rwcta">
-          <canvas ref={trail} aria-hidden="true" className="tdp-rwtrail" />
-          <button type="button" data-no-burst="" onClick={() => go?.("works")} className="tdp-rwall">
-            See it all{" "}
-            <ArrowRightIcon
-              style={{
-                width: "14px",
-                height: "14px",
-              }}
-            />
-          </button>
-          <p className="tdp-rwq">
-            {W_("Curious to see more?")}
-            <br />
-            {W_("Or maybe to see yourself here?")}
-            <br />
-            {W_("Say hello at:")}
-            <br />
-            <a href={`mailto:${EMAIL}`} className="tdp-rwmail">
-              {W_(EMAIL)}
-            </a>
-            <br />
-            <a href={`mailto:${EMAIL_2}`} className="tdp-rwmail">
-              {W_(EMAIL_2)}
-            </a>
-            <br />
-            <a href={PHONE_TEL} className="tdp-rwmail">
-              {W_(PHONE)}
-            </a>
-          </p>
+          <div ref={cta} className="tdp-rwcta">
+            <canvas ref={trail} aria-hidden="true" className="tdp-rwtrail" />
+            <button type="button" data-no-burst="" onClick={() => go?.("works")} className="tdp-rwall">
+              See it all{" "}
+              <ArrowRightIcon
+                style={{
+                  width: "14px",
+                  height: "14px",
+                }}
+              />
+            </button>
+            <p className="tdp-rwq">
+              {W_("Curious to see more?")}
+              <br />
+              {W_("Or maybe to see yourself here?")}
+              <br />
+              {W_("Say hello at:")}
+              <br />
+              <a href={`mailto:${EMAIL}`} className="tdp-rwmail">
+                {W_(EMAIL)}
+              </a>
+              <br />
+              <a href={`mailto:${EMAIL_2}`} className="tdp-rwmail">
+                {W_(EMAIL_2)}
+              </a>
+              <br />
+              <a href={PHONE_TEL} className="tdp-rwmail">
+                {W_(PHONE)}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
       <div ref={dot} aria-hidden="true" className={"tdp-rwdot" + (hov >= 0 ? " on" : "")}>
