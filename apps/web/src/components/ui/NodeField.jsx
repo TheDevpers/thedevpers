@@ -30,7 +30,7 @@ function makeNode(W, H) {
   };
 }
 
-function draw(ctx, W, H, time, st) {
+function draw(ctx, W, H, time, st, light) {
   const want = Math.round(Math.min(76, Math.max(22, (W * H) / 17000)));
   st.nodes ||= [];
   while (st.nodes.length < want) {
@@ -79,7 +79,7 @@ function draw(ctx, W, H, time, st) {
         continue;
       }
       const k = 1 - d / LINK;
-      line(a.x, a.y, b.x, b.y, `rgba(190,190,200,${k * 0.3})`, 1);
+      line(a.x, a.y, b.x, b.y, light ? `rgba(70,88,102,${k * 0.34})` : `rgba(190,190,200,${k * 0.3})`, 1);
       const lit = Math.min(a.lit, b.lit);
       if (lit > 0.02) {
         line(a.x, a.y, b.x, b.y, `rgba(${tint((a.x + b.x) / 2 / W)},${Math.min(1, lit * 1.8) * k})`, 1.2);
@@ -90,7 +90,7 @@ function draw(ctx, W, H, time, st) {
     }
   }
   for (const n of st.nodes) {
-    ctx.fillStyle = "rgba(200,200,208,0.62)";
+    ctx.fillStyle = light ? "rgba(70,88,102,0.6)" : "rgba(200,200,208,0.62)";
     ctx.beginPath();
     ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
     ctx.fill();
@@ -108,8 +108,11 @@ function draw(ctx, W, H, time, st) {
  * are joined by a line; nodes near the mouse (or a finger) drift to it and join up in colour.
  * Fills its parent, which must be positioned. Stands still for people who ask for less motion.
  */
-export function NodeField({ className = "" }) {
-  const cv = useCanvas(draw);
+const drawLight = (...a) => draw(...a, true);
+const drawDark = (...a) => draw(...a, false);
+
+export function NodeField({ className = "", light = false }) {
+  const cv = useCanvas(light ? drawLight : drawDark);
   return (
     <div aria-hidden="true" className={`tdp-nodes ${className}`}>
       <canvas ref={cv} />

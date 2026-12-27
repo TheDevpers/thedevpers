@@ -95,7 +95,7 @@ export function WorksGallery() {
   return (
     <section
       ref={sec}
-      className="tdp-wg tdp-onnodes relative z-[2] tdp-glow text-white"
+      className="tdp-wg tdp-onnodes relative z-[2]"
       aria-labelledby="tdp-wg-title"
     >
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">

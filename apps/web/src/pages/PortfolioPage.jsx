@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { NodeField } from "../components/ui/NodeField.jsx";
 import { PortfolioRing } from "../sections/portfolio/PortfolioRing.jsx";
 import { WorksGallery } from "../sections/portfolio/WorksGallery.jsx";
@@ -14,11 +13,11 @@ export function PortfolioPage({ go }) {
     go("about");
   };
   return (
-    <Fragment>
+    <div data-light="" className="tdp-glacier">
       {/* one background behind the whole page: it stands still while everything scrolls over it */}
-      <NodeField className="pinned" />
+      <NodeField className="pinned" light />
       <PortfolioRing go={go} onOpen={openTestimonial} />
       <WorksGallery />
-    </Fragment>
+    </div>
   );
 }

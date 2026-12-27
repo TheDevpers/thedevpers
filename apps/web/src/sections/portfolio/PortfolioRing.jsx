@@ -228,7 +228,7 @@ export function PortfolioRing({ go, onOpen }) {
     <section
       ref={t}
       data-flow=""
-      className="tdp-onnodes tdp-glow relative z-[1] text-[#FFFFFF]"
+      className="tdp-onnodes relative z-[1]"
       style={{
         height: "320vh",
       }}
@@ -270,22 +270,22 @@ export function PortfolioRing({ go, onOpen }) {
           ref={r}
           className="pointer-events-none absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3"
         >
-          <span className={`${FONT_MONO} text-[10px] uppercase tracking-[0.35em] text-[#A1A1AA]`}>
+          <span className={`${FONT_MONO} text-[10px] uppercase tracking-[0.35em] text-[#53606A]`}>
             Scroll to explore
           </span>
-          <span className="relative h-10 w-px overflow-hidden bg-white/10">
+          <span className="relative h-10 w-px overflow-hidden bg-black/10">
             <span className="absolute inset-0 bg-gradient-to-b from-[#FFE2CC] to-[#9B0B38] motion-safe:animate-[tdp-scrollcue_2.2s_ease-in-out_infinite]" />
           </span>
         </div>
         <div
           ref={l}
-          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-black/70 via-black/40 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
+          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-[#E9F1F5] via-[#E9F1F5]/70 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
           style={{
             opacity: 0,
           }}
         >
           <p
-            className={`${FONT_SERIF} max-w-2xl text-[clamp(1.25rem,2.2vw,1.9rem)] leading-tight text-[#FFFFFF]`}
+            className={`${FONT_SERIF} max-w-2xl text-[clamp(1.25rem,2.2vw,1.9rem)] leading-tight`}
           >
             We build products for{" "}
             <NavLink to="contact" go={go} className={x}>
@@ -307,7 +307,7 @@ export function PortfolioRing({ go, onOpen }) {
           </p>
           <div className="flex flex-col items-start gap-1 sm:items-end">
             <span
-              className={`${FONT_MONO} flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]`}
+              className={`${FONT_MONO} flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#53606A]`}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#9B0B38] bg-fabric motion-safe:animate-pulse" />{" "}
               <span className="only-fine">Click</span>
@@ -317,7 +317,7 @@ export function PortfolioRing({ go, onOpen }) {
               <span className={`${FONT_DISPLAY} text-3xl font-semibold tabular-nums sm:text-4xl`}>
                 {TESTIMONIALS.length}
               </span>
-              <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]`}>
+              <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#53606A]`}>
                 Happy clients
               </span>
             </span>
