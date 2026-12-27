@@ -1,4 +1,4 @@
-import { EMAIL, EMAIL_2, PHONE } from "./contact.js";
+import { EMAIL, EMAIL_2, PHONES_TEXT } from "./contact.js";
 
 /**
  * Privacy Policy and Terms & Conditions. Keep them true: change the text when the site changes
@@ -7,7 +7,7 @@ import { EMAIL, EMAIL_2, PHONE } from "./contact.js";
  */
 export const UPDATED = "28 December 2026";
 
-const CONTACT = `Email ${EMAIL} or ${EMAIL_2}, or call or WhatsApp +977 ${PHONE}.`;
+const CONTACT = `Email ${EMAIL} or ${EMAIL_2}, or call or WhatsApp ${PHONES_TEXT}.`;
 
 export const LEGAL = {
   privacy: {

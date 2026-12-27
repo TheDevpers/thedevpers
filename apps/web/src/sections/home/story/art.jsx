@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { curve } from "./route.js";
 
 /*
  * The shapes of the home page. Everything is drawn once (the tubes on a canvas); while scrolling
@@ -67,9 +68,7 @@ function Drawing({ w, h, left = 0, paint, className = "" }) {
 export function Tube({ d, r, w, h, left = 0, from = 0, to = 1 }) {
   const paint = useRef(null);
   paint.current ||= (ctx, k) => {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", d);
-    const len = path.getTotalLength();
+    const { len, at } = curve(d);
     const R = Math.ceil(r * k);
     const dot = document.createElement("canvas");
     dot.width = dot.height = R * 2 + 2;
@@ -92,8 +91,8 @@ export function Tube({ d, r, w, h, left = 0, from = 0, to = 1 }) {
         g.arc(R + 1, R + 1, R, 0, Math.PI * 2);
         g.fill();
       }
-      const p = path.getPointAtLength(t * len);
-      ctx.drawImage(dot, (p.x + left) * k - R - 1, p.y * k - R - 1);
+      const [x, y] = at(t);
+      ctx.drawImage(dot, (x + left) * k - R - 1, y * k - R - 1);
     }
   };
   return <Drawing w={w} h={h} left={left} paint={paint.current} />;

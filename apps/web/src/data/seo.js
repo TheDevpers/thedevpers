@@ -42,7 +42,7 @@ export const SEO = {
     title: "About Us — The Team Behind The Devpers",
     description:
       "Who we are: The Devpers is a web and digital agency in Nepal. Meet our team, read our clients' stories and testimonials, and get answers to common questions about websites, SEO and branding.",
-    heading: "We are The Devpers. One team for everything tech."
+    heading: "We are The Devpers. One team for everything tech.",
   },
   packages: {
     title: "Packages & Pricing — Website, Marketing & Security Plans in Nepal | The Devpers",
@@ -53,7 +53,7 @@ export const SEO = {
   contact: {
     title: "Contact The Devpers — Get a Free Quote for Your Website",
     description:
-      "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or email info@thedevpers.tech.",
+      "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or +977 9818070497, or email info@thedevpers.tech.",
     heading: "Contact us",
   },
   privacy: {

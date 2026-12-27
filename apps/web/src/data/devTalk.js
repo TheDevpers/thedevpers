@@ -1,4 +1,4 @@
-import { EMAIL, PHONE, whatsapp } from "./contact.js";
+import { EMAIL, PHONES_TEXT, whatsapp } from "./contact.js";
 import { CLIENTS } from "./projects.js";
 import { HEADS } from "./team.js";
 
@@ -32,7 +32,7 @@ export const TALK = [
   },
   {
     when: ["complaint|complain|complaints|refund|unhappy|disappointed|problem|issue"],
-    text: `We want to make it right. Tell the team what happened on +977 ${PHONE} or ${EMAIL} and a real person will help you.`,
+    text: `We want to make it right. Tell the team what happened on ${PHONES_TEXT} or ${EMAIL} and a real person will help you.`,
     links: [chat, page("Contact page", "contact")],
   },
   {

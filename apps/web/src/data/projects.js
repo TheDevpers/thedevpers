@@ -36,7 +36,13 @@ export const WORK_CATEGORIES = [
 export const WORKS = [
   { category: "websites", name: "Bathnroom", kind: "Bathroom products website", image: bathnroomSite },
   { category: "websites", name: "Subha Yatra", kind: "Bus, Hiace & jeep booking website", image: subhaYatra },
-  { category: "websites", name: "Sahuji", kind: "CRM for restaurants & barber shops", image: sahuji, concept: true },
+  {
+    category: "websites",
+    name: "Sahuji",
+    kind: "CRM for restaurants & barber shops",
+    image: sahuji,
+    concept: true,
+  },
   { category: "branding", name: "HANGR", kind: "Clothing brand", image: hangr, concept: true },
   { category: "branding", name: "Bathnroom", kind: "Bathroom products brand", image: bathnroomBrand },
   { category: "branding", name: "Tapari", kind: "Restaurant brand identity", image: tapari, concept: true },

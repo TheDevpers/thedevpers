@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { EMAIL, EMAIL_2, PHONE, PHONE_TEL } from "../../data/contact.js";
+import { EMAIL, EMAIL_2 } from "../../data/contact.js";
+import { Phones } from "../ui/Phones.jsx";
 import { LIMITS, clean, sendEnquiry } from "../../lib/enquiry.js";
 import { SocialButtons } from "./SocialButtons.jsx";
 import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react";
@@ -330,7 +331,7 @@ export function ContactSheet({ go, full = false, prefill }) {
               <span aria-hidden="true"> · </span>
               <a href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a>
               <span aria-hidden="true"> · </span>
-              <a href={PHONE_TEL}>{PHONE}</a>
+              <Phones />
             </p>
             <SocialButtons className="tdp-ctsocial" />
             <div className="tdp-ctrow">
@@ -534,7 +535,9 @@ function ThanksPopup({ onClose }) {
         </span>
         <h3 id="tdp-thx-t">Thank you!!</h3>
         <p>We'll reply to you shortly.</p>
-        <p className="tdp-thx-sign">— <b className="tdp-name">The Devpers</b></p>
+        <p className="tdp-thx-sign">
+          — <b className="tdp-name">The Devpers</b>
+        </p>
         <div className="tdp-thx-btns">
           <button type="button" className="tdp-thx-ok" onClick={onClose}>
             Done

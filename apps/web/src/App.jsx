@@ -5,7 +5,7 @@ import { HomeLogo } from "./components/layout/HomeLogo.jsx";
 import { DevBot } from "./components/layout/DevBot.jsx";
 import { Intro } from "./components/layout/Intro.jsx";
 import { MenuNav } from "./components/layout/MenuNav.jsx";
-import { DONE, PageCurtain, SWAP } from "./components/layout/PageCurtain.jsx";
+import { LIFT, PageCurtain, REST, SWAP } from "./components/layout/PageCurtain.jsx";
 import { useStackedSections } from "./hooks/useStackedSections.js";
 import { getPage as getPageFromHash, pageHref } from "./lib/router.js";
 import { SEO, pageUrl } from "./data/seo.js";
@@ -71,11 +71,21 @@ export function App() {
       }
       d.current = true;
       s({ from: e, to, white: !onWhite() });
-      setTimeout(swap, SWAP);
       setTimeout(() => {
-        s(null);
-        d.current = false;
-      }, DONE);
+        swap();
+        // two frames later the new page is built and drawn, however long that took (Home is a big one)
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            setTimeout(() => {
+              s((trip) => ({ ...trip, lift: true }));
+              setTimeout(() => {
+                s(null);
+                d.current = false;
+              }, LIFT);
+            }, REST),
+          ),
+        );
+      }, SWAP);
     },
     [e],
   );

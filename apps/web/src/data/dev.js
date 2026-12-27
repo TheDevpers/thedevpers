@@ -1,4 +1,4 @@
-import { EMAIL, PHONE, whatsapp } from "./contact.js";
+import { EMAIL, PHONES_TEXT, whatsapp } from "./contact.js";
 import { move } from "./devGo.js";
 import { ABOUT_ME, ABOUT_US, TALK } from "./devTalk.js";
 import { FAQ } from "./faq.js";
@@ -176,7 +176,7 @@ function answer(question, here) {
   }
   if (is("human")) {
     return {
-      text: `Call or WhatsApp +977 ${PHONE}, or write to ${EMAIL}.`,
+      text: `Call or WhatsApp ${PHONES_TEXT}, or write to ${EMAIL}.`,
       links: [chat(""), page("Contact page", "contact")],
     };
   }

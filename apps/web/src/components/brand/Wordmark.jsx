@@ -17,10 +17,7 @@ export function Wordmark({ size = 30, className = "", style }) {
       <BrandMark mono={true} className="h-[1.62em] w-auto" />
       <span aria-hidden="true" className="h-[1.72em] w-px bg-current opacity-80" />
       <span aria-hidden="true" className="flex flex-col">
-        <span
-          className="tdp-name"
-          style={{ fontSize: "1em", letterSpacing: "-0.01em", lineHeight: 1 }}
-        >
+        <span className="tdp-name" style={{ fontSize: "1em", letterSpacing: "-0.01em", lineHeight: 1 }}>
           thedev<span className="tdp-name-tint">pers</span>
         </span>
         <span

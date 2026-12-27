@@ -1,4 +1,14 @@
-export const PAGES = ["home", "about", "services", "works", "process", "packages", "contact", "privacy", "terms"];
+export const PAGES = [
+  "home",
+  "about",
+  "services",
+  "works",
+  "process",
+  "packages",
+  "contact",
+  "privacy",
+  "terms",
+];
 export const NAV_LINKS = [
   {
     label: "Services",
@@ -45,7 +55,12 @@ export const MENU_ITEMS = [
     more: {
       title: "Everything your business needs online",
       text: "From a first website to apps, marketing and cyber security, built and looked after by one team.",
-      points: ["Websites & web apps", "Mobile apps & UI/UX", "Digital marketing & SEO", "Cyber security & cloud"],
+      points: [
+        "Websites & web apps",
+        "Mobile apps & UI/UX",
+        "Digital marketing & SEO",
+        "Cyber security & cloud",
+      ],
       photos: ["01-business-websites", "08-cyber-security"],
     },
   },

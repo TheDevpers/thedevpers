@@ -1,8 +1,9 @@
 import { Wordmark } from "../brand/Wordmark.jsx";
-import { EMAIL, EMAIL_2, PHONE, PHONE_TEL, instagramUrl, whatsapp } from "../../data/contact.js";
+import { EMAIL, EMAIL_2, instagramUrl, whatsapp } from "../../data/contact.js";
 import { InstagramIcon } from "lucide-react";
 import { WhatsAppIcon } from "../contact/SocialButtons.jsx";
 import { FooterMark } from "./FooterMark.jsx";
+import { Phones } from "../ui/Phones.jsx";
 import { NavLink } from "../ui/NavLink.jsx";
 import { FOOTER_LINKS, LEGAL_LINKS } from "../../data/navigation.js";
 import { CONTAINER, FONT_MONO } from "../../lib/theme.js";
@@ -31,9 +32,7 @@ export function Footer({ go }) {
             </a>
           </p>
           <p className="mt-1.5 text-sm text-[#FFFFFF]">
-            <a href={PHONE_TEL} className="tdp-hovercloth">
-              {PHONE}
-            </a>
+            <Phones className="tdp-hovercloth" />
           </p>
           <p className="mt-4 hidden gap-2.5 sm:flex">
             <a

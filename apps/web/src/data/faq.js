@@ -1,3 +1,5 @@
+import { PHONES_TEXT } from "./contact.js";
+
 /**
  * About us → Q&A: what clients usually ask before they start. Also sent to Google as an FAQ
  * (seo-pages.js), so keep the answers true to how we work. Edit freely.
@@ -37,6 +39,6 @@ export const FAQ = [
   },
   {
     q: "How do we get started?",
-    a: "Send us a message on the Contact page, call or WhatsApp +977 9741669109. We will talk about what you need and send you a free quote.",
+    a: `Send us a message on the Contact page, or call or WhatsApp ${PHONES_TEXT}. We will talk about what you need and send you a free quote.`,
   },
 ];

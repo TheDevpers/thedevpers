@@ -18,22 +18,31 @@ export const fall = (a, b, t = 1) => ({
   at: (f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f * f],
 });
 
-/** Roll along an SVG path. */
-export const along = (d, t = 1) => {
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", d);
-  const len = path.getTotalLength();
-  const n = 240;
-  const pts = Array.from({ length: n + 1 }, (_, i) => path.getPointAtLength((i / n) * len));
-  return {
-    t,
-    at: (f) => {
+const curves = new Map();
+
+/**
+ * An SVG path as { len, at(f) }: its length, and the point [x, y] when a part f (0-1) of it is done.
+ * Asking the browser for a point is slow (it made Home open late), so each path is measured once.
+ */
+export const curve = (d) => {
+  if (!curves.has(d)) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    const len = path.getTotalLength();
+    const n = 240;
+    const pts = Array.from({ length: n + 1 }, (_, i) => path.getPointAtLength((i / n) * len));
+    const at = (f) => {
       const i = Math.min(n - 1, Math.floor(f * n));
       const k = f * n - i;
       return [pts[i].x + (pts[i + 1].x - pts[i].x) * k, pts[i].y + (pts[i + 1].y - pts[i].y) * k];
-    },
-  };
+    };
+    curves.set(d, { len, at });
+  }
+  return curves.get(d);
 };
+
+/** Roll along an SVG path. */
+export const along = (d, t = 1) => ({ t, at: curve(d).at });
 
 /** Just outside the left and right of the screen, in the units of a box that is `w` units wide. */
 export const edges = (box, w = box.offsetWidth, room = 80) => {

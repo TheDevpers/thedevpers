@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { PAGES } from "./src/data/navigation.js";
 import { SEO, SITE_NAME, SITE_URL, pageUrl } from "./src/data/seo.js";
-import { EMAIL, INSTAGRAM, PHONE } from "./src/data/contact.js";
+import { EMAIL, INSTAGRAM, PHONES } from "./src/data/contact.js";
 import { FAQ } from "./src/data/faq.js";
 
 /** What we offer, for Google's business details. */
@@ -20,7 +20,8 @@ const SERVICES = [
   "Motion design and video editing",
 ];
 
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = (s) =>
+  s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Business details Google reads (shown on the home page). */
 function schema() {
@@ -36,7 +37,7 @@ function schema() {
         image: `${SITE_URL}og-image.png`,
         description: SEO.home.description,
         email: EMAIL,
-        telephone: `+977${PHONE}`,
+        telephone: PHONES.map((n) => n.replace(/ /g, "-")),
         address: { "@type": "PostalAddress", addressCountry: "NP" },
         areaServed: { "@type": "Country", name: "Nepal" },
         sameAs: INSTAGRAM ? [`https://www.instagram.com/${INSTAGRAM}/`] : [],
@@ -48,7 +49,10 @@ function schema() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services",
-          itemListElement: SERVICES.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+          itemListElement: SERVICES.map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
         },
       },
       { "@type": "WebSite", "@id": `${SITE_URL}#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "en" },
@@ -62,7 +66,11 @@ function faqSchema() {
   const data = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: FAQ.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 }
@@ -134,7 +142,10 @@ export const seoPages = {
       );
     }
     // GitHub Pages shows 404.html for unknown addresses; it may be at any depth, so links are absolute
-    writeFileSync(join(dist, "404.html"), render(base, "home", { prefix: new URL(SITE_URL).pathname, index: false }));
+    writeFileSync(
+      join(dist, "404.html"),
+      render(base, "home", { prefix: new URL(SITE_URL).pathname, index: false }),
+    );
     const today = new Date().toISOString().slice(0, 10);
     const urls = PAGES.map(
       (p) =>
@@ -144,6 +155,9 @@ export const seoPages = {
       join(dist, "sitemap.xml"),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     );
-    writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /email/\n\nSitemap: ${SITE_URL}sitemap.xml\n`);
+    writeFileSync(
+      join(dist, "robots.txt"),
+      `User-agent: *\nAllow: /\nDisallow: /email/\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
+    );
   },
 };

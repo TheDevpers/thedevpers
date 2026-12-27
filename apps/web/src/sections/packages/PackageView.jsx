@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { DownloadIcon, InstagramIcon, MailIcon, Share2Icon, XIcon } from "lucide-react";
-import { EMAIL, INSTAGRAM, whatsapp } from "../../data/contact.js";
+import { EMAIL, INSTAGRAM, whatsapp, PHONES } from "../../data/contact.js";
 import { money } from "../../data/pricing.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { WhatsAppIcon } from "../../components/contact/SocialButtons.jsx";
@@ -128,8 +128,8 @@ async function drawPackage(track, est, ref) {
   g.font = `400 22px ${sans}`;
   g.fillText("An estimate, not a final quote. We confirm the price after a free call.", pad, H - 92);
   g.fillStyle = "#ffffff";
-  g.font = `500 22px ${mono}`;
-  g.fillText(`${EMAIL}  ·  WhatsApp 9741669109  ·  @${INSTAGRAM || "thedevpers"}`, pad, H - 50);
+  g.font = `500 19px ${mono}`;
+  g.fillText(`${EMAIL}  ·  ${PHONES.join("  ·  ")}  ·  @${INSTAGRAM || "thedevpers"}`, pad, H - 50);
 
   return new Promise((res) => c.toBlob((b) => res(b), "image/png"));
 }
