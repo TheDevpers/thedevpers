@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Heading that types itself out (burgundy cursor, letters flash burgundy) when it
  * scrolls into view — the same effect as "Our recent works" on the home page.
- * Reuses the .tdp-rwch styles from recent-works.css.
+ * Reuses the .tdp-rwch styles from typed-heading.css.
  */
 export function TypedHeading({ text, as: Tag = "h2", className = "", speed = 55 }) {
   const el = useRef(null);

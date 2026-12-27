@@ -69,6 +69,7 @@ export function App() {
       if (d.current) {
         return;
       }
+      window.dispatchEvent(new Event("tdp:leave")); // stops a page that is still gliding
       const h = () => {
         t(v);
         try {

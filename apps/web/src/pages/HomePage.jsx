@@ -1,13 +1,23 @@
-import { Fragment } from "react";
+import { Fragment, useEffect } from "react";
 import { ContactSheet } from "../components/contact/ContactSheet.jsx";
-import { HeroJourney } from "../sections/home/HeroJourney.jsx";
-import { RecentWorks } from "../sections/home/RecentWorks.jsx";
-/** Home: hero intro + About us + What we do (HeroJourney) -> Our recent works -> Contact. */
+import { HomeHero } from "../sections/home/HomeHero.jsx";
+import { HomeStory } from "../sections/home/HomeStory.jsx";
+import { ScrollTrigger, useSmoothScroll } from "../sections/home/story/motion.js";
+/** Home: loading screen + hero (HomeHero) -> the scroll story (HomeStory) -> Contact. */
 export function HomePage({ go, playIntro, onIntroDone }) {
+  useSmoothScroll(!playIntro);
+  // fonts and pictures change heights: measure the scenes again once everything has loaded
+  useEffect(() => {
+    let on = true;
+    document.fonts?.ready.then(() => on && ScrollTrigger.refresh());
+    return () => {
+      on = false;
+    };
+  }, [playIntro]);
   return (
     <Fragment>
-      <HeroJourney playIntro={playIntro} onDone={onIntroDone} go={go} />
-      <RecentWorks go={go} />
+      <HomeHero playIntro={playIntro} onDone={onIntroDone} />
+      <HomeStory go={go} />
       <ContactSheet go={go} />
     </Fragment>
   );

@@ -2,11 +2,7 @@
 @import "./global.css";
 @import "./layout/menu.css";
 @import "./layout/footer.css";
-@import "./layout/scroll-cue.css";
-@import "./sections/about.css";
-@import "./sections/about-values.css";
-@import "./sections/what-we-do.css";
-@import "./sections/recent-works.css";
+@import "./sections/typed-heading.css";
 @import "./sections/contact.css";
 @import "./sections/services-touch.css";
 @import "./sections/price-builder.css";
@@ -17,4 +13,5 @@
 @import "./sections/about.page.css";
 @import "./sections/intro.css";
 @import "./burgundy.css";
+@import "./sections/home-story.css";
 @import "./sections/works-light.css";

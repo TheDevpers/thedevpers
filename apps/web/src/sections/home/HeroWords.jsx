@@ -23,10 +23,10 @@ const FONT = '400 {S}px "Newsreader", Georgia, serif';
 
 /**
  * Soft grey service words that pop up one by one around the hero, at random spots
- * that never touch the "The Devpers" frame, the logo/menu (top) or the scroll cue (bottom).
+ * that never touch the "The Devpers" frame, the logo/menu (top) or the row of shapes at the bottom (`floor`).
  * `active` = intro finished; `stage` / `frame` = refs to the hero stage and the name frame.
  */
-export function HeroWords({ active, stage, frame }) {
+export function HeroWords({ active, stage, frame, floor }) {
   const [words, setWords] = useState([]);
   const live = useRef([]);
   const idx = useRef(0);
@@ -53,7 +53,7 @@ export function HeroWords({ active, stage, frame }) {
       const H = sb.height;
       const small = W < 640;
       // keep-out zones (stage coordinates)
-      const pad = small ? 18 : 44;
+      const pad = 4; // the name has its own space around it
       const no = [
         {
           l: fb.left - sb.left - pad,
@@ -63,7 +63,7 @@ export function HeroWords({ active, stage, frame }) {
         },
       ];
       const top = small ? 84 : 100;
-      const bottom = H - (small ? 110 : 130);
+      const bottom = H - (floor.current?.offsetHeight ?? 0) * 1.5;
       const text = WORDS[idx.current++ % WORDS.length];
       const size = Math.round((small ? 16 : 22) + Math.random() * (small ? 7 : 14));
       const w = measure(text, size);
@@ -97,7 +97,7 @@ export function HeroWords({ active, stage, frame }) {
       clearTimeout(first);
       clearInterval(iv);
     };
-  }, [active, stage, frame]);
+  }, [active, stage, frame, floor]);
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]">

@@ -13,8 +13,8 @@ main.jsx                 entry: mounts <App/>, loads styles, starts the scroll c
 App.jsx                  page state, hash routing, page transition, footer
 pages/                   one file per page (Home, Services, Works, Process, Packages — Tech Stack now lives inside Packages)
 sections/
-  home/                  HeroJourney (intro → rectangle → About us → What we do → zoom),
-                         RecentWorks, serviceCards (layout + photos for the What we do cards)
+  home/                  HomeHero (loading screen + first screen), HomeStory (the scroll scenes),
+                         story/art.jsx (tubes, ring, wheel, ball), story/motion.js (GSAP + Lenis)
   services/              ServiceShelf (bookshelf), BookCover, BookSpine, Wafer, ServiceDetail
   portfolio/             PortfolioRing (3D ring), RingCard, ProjectDetail, ProjectGallery
 components/
@@ -32,14 +32,14 @@ styles/                  global.css (Tailwind + keyframes) + layout/ + sections/
 assets/                  brand PNGs, service photos, project photo slot
 ```
 
-## Home page scroll story (`sections/home/HeroJourney.jsx`)
-One sticky "stage" driven by scroll position:
-1. Intro (first visit): Create → Code → Elevate → Devpers + 0–10 counter, "Devpers" joins "The".
-2. Rectangle grows to full screen → **About us** on paper background, text types in.
-3. Name glides to the centre; **What we do** cards scroll past with colour-split glitch.
-4. Name zooms in from its middle until the screen is the ink colour → **Our recent works**.
-The stage writes `data-state="rest"|"anim"` so the floating Scroll cue (`lib/scrollCue.js`)
-only appears when a section's animation has finished.
+## Home page scroll story (`sections/home/HomeStory.jsx`)
+Lenis glides the real scrollbar; GSAP ScrollTrigger ties every scene to it (`story/motion.js`).
+1. `HomeHero`: loading screen (Code, Create, Elevate, the icon, 0-10), then the name over a row of shapes.
+2. Scenes, top to bottom: About (ring), Build (tube), Steps (wheel stays, steps go by), AnyScreen,
+   Market (paper plane, tube), Brand (rings), Works (pictures at different speeds), Safe (towers),
+   Ready (the ball becomes the full stop), Cards (white).
+Shapes are drawn once (`story/art.jsx`); scrolling only changes transform, opacity and clip-path.
+With "reduce motion" switched on nothing moves and everything is still readable.
 
 ## Conventions
 - Components: PascalCase files, named exports. Data/helpers: camelCase `.js`.
