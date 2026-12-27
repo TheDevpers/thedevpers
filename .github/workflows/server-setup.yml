@@ -1,0 +1,38 @@
+# Runs the server setup script on a fresh Ubuntu machine, so it is known to work before it is used.
+name: Test server setup
+
+on:
+  push:
+    paths: ["deploy/**", ".github/workflows/server-setup.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run setup twice (it must be safe to repeat)
+        run: |
+          sudo bash deploy/setup.sh
+          sudo bash deploy/setup.sh
+      - name: Check the website it serves
+        run: |
+          set -eux
+          get() { curl -sS -o /tmp/body -w '%{http_code} %{redirect_url}' -H "Host: ${2:-thedevpers.tech}" "http://127.0.0.1$1"; }
+          [ "$(get /)" = "200 " ] && grep -q 'canonical" href="https://thedevpers.tech/"' /tmp/body
+          js="$(grep -o 'assets/index-[^"]*\.js' /tmp/body | head -1)"
+          [ "$(get "/$js")" = "200 " ]
+          for p in about services works process packages contact; do [ "$(get "/$p/")" = "200 " ]; done
+          [ "$(get /no-such-page)" = "404 " ]
+          [ "$(get /.htaccess)" = "404 " ]
+          [ "$(get /.well-known/security.txt)" = "200 " ]
+          get /contact/ www.thedevpers.tech | grep -q '^301 https://thedevpers.tech/contact/$'
+          get /.well-known/acme-challenge/x www.thedevpers.tech | grep -q '^404'
+          curl -sSI -H 'Host: thedevpers.tech' http://127.0.0.1/ | tee /tmp/h
+          grep -qi '^content-security-policy: .*formsubmit' /tmp/h
+          systemctl is-active devpers-update.timer devpers-https.timer nginx
+          sudo systemctl start devpers-update.service devpers-https.service
+          sudo journalctl -u devpers-https --no-pager | tail -5

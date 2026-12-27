@@ -3,9 +3,14 @@
  * site's public address. Used by the app (while browsing) and by the build (vite.config.js),
  * which writes a real page for each address with these tags already in it.
  *
- * If the site moves to its own domain (e.g. https://thedevpers.com/), change SITE_URL only.
+ * The server build sets its own address with the SITE_URL environment variable (see
+ * deploy/setup.sh); without it, this is the GitHub Pages address.
  */
-export const SITE_URL = "https://thedevpers.github.io/thedevpers/";
+/* global __SITE_URL__ */
+export const SITE_URL =
+  (typeof __SITE_URL__ !== "undefined" && __SITE_URL__) ||
+  globalThis.process?.env?.SITE_URL ||
+  "https://thedevpers.github.io/thedevpers/";
 export const SITE_NAME = "The Devpers";
 
 export const SEO = {

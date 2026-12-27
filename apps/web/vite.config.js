@@ -45,6 +45,7 @@ const securityMeta = {
 // base "./" so the production build also works when opened from disk or a sub-folder.
 export default defineConfig({
   base: "./",
+  define: { __SITE_URL__: JSON.stringify(process.env.SITE_URL || "") },
   plugins: [react(), securityMeta, seoPages],
   server: { port: 5173, open: false },
   build: { outDir: "dist", assetsInlineLimit: 0, sourcemap: false },
