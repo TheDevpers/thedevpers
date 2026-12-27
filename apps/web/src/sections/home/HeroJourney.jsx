@@ -743,7 +743,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
             transition: "opacity 1.1s ease .9s",
           }}
         >
-          {/* burgundy glow behind the hero; fades out as the page turns white */}
+          {/* plain black behind the hero; fades out as the page turns white */}
           <div ref={glow} aria-hidden="true" className="tdp-glow absolute inset-0" />
           {[
             <div

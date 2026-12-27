@@ -24,18 +24,7 @@
   stroke-dasharray: 0.1 16;
 }
 
-/* colour glow and the big role word behind the head in the middle */
-.tdp-tl-glow {
-  position: absolute;
-  left: 50%;
-  width: min(90vw, 900px);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 30%, transparent), transparent);
-  pointer-events: none;
-  transition: background 0.6s ease;
-}
+/* the big role word behind the head in the middle */
 .tdp-tl-ghost {
   position: absolute;
   left: 50%;

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ContactSheet } from "./components/contact/ContactSheet.jsx";
 import { Footer } from "./components/layout/Footer.jsx";
 import { HomeLogo } from "./components/layout/HomeLogo.jsx";
@@ -30,6 +30,10 @@ export function App() {
       o(true);
     }
   }, [e]);
+  // the coloured background belongs to the loading screen only (see styles/burgundy.css)
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("tdp-loading", !a);
+  }, [a]);
   useStackedSections(e);
   // each page's own title, description and canonical address (for search engines and tabs)
   useEffect(() => {

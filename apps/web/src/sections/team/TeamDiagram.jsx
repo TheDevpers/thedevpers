@@ -166,7 +166,6 @@ export function TeamDiagram() {
         style={{ "--accent": accent, backgroundPositionX: `${-cam * L.S * 0.25}px` }}
       >
         {/* soft colour glow and a big role word behind the head in the middle */}
-        <div className="tdp-tl-glow" style={{ top: L.lineY, opacity: glow * 0.9 }} aria-hidden="true" />
         {HEADS.map((h, i) => (
           <span
             key={h.id}
