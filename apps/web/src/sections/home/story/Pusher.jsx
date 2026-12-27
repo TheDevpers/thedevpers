@@ -52,7 +52,8 @@ const SAY = {
 /** The actors inside `el`: `measure` fits them to the screen, `draw` shows the moment at `now.s` px of scroll. */
 function cast(el, wide) {
   const ball = el.querySelector(".hs-pushball");
-  const robot = painter(el.querySelector(".hs-robot"));
+  const figure = el.querySelector(".hs-robot");
+  const robot = painter(figure);
   const talk = talker(el.querySelector(".hs-speech"));
   const open = el.closest(".hs-open");
   const pin = el.closest(".hs-pin");
@@ -273,6 +274,8 @@ function cast(el, wide) {
         x -= ease(air) * u * (wide ? 1.1 : 0.4);
       }
     }
+    // once he has fallen out of the screen he is gone, or he would wait further down the page
+    figure.style.visibility = away > vh * 0.72 ? "hidden" : "";
     robot.paint(p, x, y, time, shine);
   };
 

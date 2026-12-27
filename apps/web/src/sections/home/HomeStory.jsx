@@ -6,7 +6,6 @@ import tapariBrand from "../../assets/images/projects/tapari-branding.webp";
 import searchPhoto from "../../assets/images/services/photos/09-seo.jpg";
 import sitePhone from "../../assets/images/home/bathnroom-phone.webp";
 import siteComputer from "../../assets/images/home/bathnroom-computer.webp";
-import { PROCESS_STEPS } from "../../data/process.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
 import { pageHref } from "../../lib/router.js";
@@ -141,28 +140,30 @@ function About({ go }) {
   );
 }
 
-/* ---------- websites: the ball rolls down a tube and falls onto the wheel ---------- */
+/* ---------- websites: the ball rolls down a tube and bounces off a wheel ---------- */
 
 const SLIDE =
-  "M600 62V120A80 80 0 0 1 520 200H190A100 100 0 0 0 190 400H640A100 100 0 0 1 640 600H350A90 90 0 0 0 260 690V850";
+  "M600 62V120A80 80 0 0 1 520 200H190A100 100 0 0 0 190 400H640A100 100 0 0 1 640 600H350A90 90 0 0 0 260 690V735";
 
 function Build({ go }) {
   const ref = useRef(null);
   useScenes(ref, ({ q, wide }) => {
     const box = q(".hs-slide")[0];
+    gsap.fromTo(
+      q(".hs-wheel"),
+      { rotation: 0 },
+      { rotation: 540, ease: "none", scrollTrigger: follow(box, "top 96%", "bottom 4%") },
+    );
     // in from the left, down the tube, off the wheel below and out on the right
     return travel(
       q(".hs-slide .hs-ball")[0],
       () => {
         const [L, R] = edges(box, 700);
-        const r = box.getBoundingClientRect();
-        const k = r.width / 700;
-        const w = document.querySelector(".hs-spin").getBoundingClientRect();
-        const wheel = [(w.left + w.width / 2 - r.left) / k, (w.top - r.top) / k - 30];
+        const wheel = [260, 806]; // on top of the wheel under the tube
         return [
           hop([L, wide ? -40 : 0], [600, 62], wide ? 130 : 40, 1.5),
           along(SLIDE, 6),
-          fall([260, 850], wheel, 0.9),
+          fall([260, 735], wheel, 0.5),
           hop(wheel, [R, wheel[1] - 60], 150, 1.1),
         ];
       },
@@ -198,55 +199,11 @@ function Build({ go }) {
           </Go>
         </div>
       </div>
-      <Stage w={700} h={910} className="hs-slide">
+      <Stage w={700} h={1020} className="hs-slide">
         <Tube d={SLIDE} r={48} w={800} h={910} />
+        <Pinwheel />
         <Ball className="big" />
       </Stage>
-    </section>
-  );
-}
-
-/* ---------- how we work: the wheel stays and spins while the steps go by ---------- */
-
-function Steps({ go }) {
-  const ref = useRef(null);
-  useScenes(ref, ({ q, el }) => {
-    gsap
-      .timeline({ defaults: { ease: "none" }, scrollTrigger: follow(el, "top 60%", "bottom 40%") })
-      .to(q(".hs-wheel"), { rotation: 900 });
-    q(".hs-step").forEach((s) =>
-      gsap.from(s, { opacity: 0.18, ease: "none", scrollTrigger: follow(s, "top 88%", "top 58%") }),
-    );
-  });
-  return (
-    <section ref={ref} className="hs-sec hs-two hs-steps" data-flow="">
-      <div className="hs-text">
-        <p className="hs-eb">How we work</p>
-        <h2>
-          Plan, design, <em>launch</em>
-        </h2>
-        <p>Nothing gets built until you approve it, and you see real progress every week.</p>
-        <ol>
-          {PROCESS_STEPS.map((s) => (
-            <li className="hs-step" key={s.title}>
-              <small>{s.when}</small>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </li>
-          ))}
-        </ol>
-        <Go to="process" go={go}>
-          See the full process
-        </Go>
-      </div>
-      <div className="hs-spin" aria-hidden="true">
-        <span className="hs-mark top">First call</span>
-        <div className="hs-stick">
-          <Pinwheel />
-          <i />
-        </div>
-        <span className="hs-mark end">Live</span>
-      </div>
     </section>
   );
 }
@@ -350,7 +307,7 @@ function AnyScreen() {
 
 /* ---------- marketing: a paper plane, then the ball climbs the bars ---------- */
 
-const FLIGHT = "M-90 250C40 420 330 470 430 300C500 170 330 90 290 230C250 400 520 560 1420 700";
+const FLIGHT = "M-90 170C40 300 330 340 430 215C500 120 330 60 290 160C250 290 520 400 1420 470";
 // the bars the ball climbs: name, height, colours
 const BARS = [
   ["SEO", 118, "#4a8fd6, #3a4fae"],
@@ -410,8 +367,8 @@ function Market({ go }) {
             Get found. <em>Get chosen.</em>
           </h2>
         </div>
-        <Stage w={1240} h={720} className="hs-sky">
-          <svg viewBox="0 0 1240 720" width="1240" height="720">
+        <Stage w={1240} h={480} className="hs-sky">
+          <svg viewBox="0 0 1240 480" width="1240" height="480">
             <path className="hs-trail" d={FLIGHT} pathLength="1000" />
           </svg>
           <Plane />
@@ -522,11 +479,9 @@ function Brand({ go }) {
 
 // where each picture sits: left %, top (screens), width %, speed (1 = normal, more = faster)
 const SPOTS = [
-  [6, 0.35, 27, 1.18],
-  [66, 0.62, 25, 0.82],
-  [36, 1.15, 26, 1.42],
-  [4, 1.62, 25, 0.86],
-  [67, 1.72, 27, 1.2],
+  [3, 0.3, 24, 1.18],
+  [73, 0.5, 24, 0.86],
+  [37, 1.12, 26, 1.3],
 ];
 // small drops that trail behind: left %, top %, speed
 const DROPS = Array.from({ length: 16 }, (_, i) => [
@@ -595,7 +550,7 @@ function Works({ go }) {
         </Go>
       </div>
       <div className="hs-worksgrid">
-        {RECENT_WORKS.map(([name, , what], i) => {
+        {RECENT_WORKS.slice(0, SPOTS.length).map(([name, , what], i) => {
           const live = projectLink(name);
           const [left, top, width] = SPOTS[i];
           return (
@@ -687,81 +642,20 @@ function Safe({ go }) {
   );
 }
 
-/* ---------- white: everything we do, as cards ---------- */
-
-const CARDS = [
-  ["Websites", "arches", "Business websites, web apps and phone apps, tested on every device."],
-  ["Online stores", "switch", "Simple to browse and quick to check out, with orders and stock in one place."],
-  ["Branding", "clover", "Logo, colours, fonts and a voice that look the same everywhere."],
-  ["Marketing", "bars", "SEO, social media, ads and video that bring the right people to you."],
-  ["Security", "lock", "Check-ups, fixes and monitoring that keep your business safe."],
-  ["Hosting", "stack", "Fast, backed up every night and looked after by us."],
-];
-
-function Cards({ go }) {
-  const ref = useRef(null);
-  useScenes(ref, ({ q }) => {
-    q(".hs-card").forEach((c, i) =>
-      gsap.from(c, {
-        opacity: 0,
-        y: 70,
-        duration: 0.8,
-        ease: "power3.out",
-        delay: (i % 3) * 0.08,
-        scrollTrigger: { trigger: c, start: "top 92%" },
-      }),
-    );
-  });
-  return (
-    <section ref={ref} data-light="" data-flow="" className="hs-white">
-      <Field kind="dots light" />
-      <h2>Everything your business needs online</h2>
-      <div className="hs-cards">
-        {CARDS.map(([name, art, text]) => (
-          <a
-            className="hs-card"
-            href={pageHref("services")}
-            onClick={(e) => {
-              e.preventDefault();
-              go("services");
-            }}
-            key={name}
-          >
-            <b>
-              <i>{"{"}</i>
-              {name}
-              <i>{"}"}</i>
-            </b>
-            <span className={`hs-ico ${art}`} aria-hidden="true">
-              <u />
-              <u />
-              <u />
-              <u />
-            </span>
-            <span>{text}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /** Home, below the first screen: one scroll through what we do (every scene follows the scroll). */
 export function HomeStory({ go }) {
   return (
     <div className="hs">
       <div className="tdp-glow hs-dark">
         <About go={go} />
+        <Works go={go} />
         <Build go={go} />
-        <Steps go={go} />
         <AnyScreen />
         <Market go={go} />
         <Brand go={go} />
-        <Works go={go} />
         <Safe go={go} />
         <Ready go={go} />
       </div>
-      <Cards go={go} />
     </div>
   );
 }
