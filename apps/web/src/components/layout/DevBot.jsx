@@ -3,16 +3,15 @@ import { ArrowUpIcon, XIcon } from "lucide-react";
 import { ask, HELLO, STARTERS } from "../../data/dev.js";
 import { pageHref } from "../../lib/router.js";
 
-/** Dev's face, drawn in code. His eyes follow the mouse (see DevBot) and blink. */
+/** Dev's face, drawn in code, in the colours of the robot on Home (home/story/robot.js). His eyes follow the mouse (see DevBot) and blink. */
 function Robot({ id }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" className="tdp-dev-face">
       <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#6f8fe0" />
-          <stop offset="0.35" stopColor="#a8447f" />
-          <stop offset="0.6" stopColor="#c0144a" />
-          <stop offset="1" stopColor="#ff5a1f" />
+        <linearGradient id={id} x1="0.3" y1="0" x2="0.5" y2="1">
+          <stop offset="0" stopColor="#ff8450" />
+          <stop offset="0.45" stopColor="#fc5018" />
+          <stop offset="1" stopColor="#d2380a" />
         </linearGradient>
       </defs>
       <g fill={`url(#${id})`}>
@@ -23,7 +22,7 @@ function Robot({ id }) {
         <rect x="5" y="11" width="38" height="32" rx="12" />
       </g>
       <rect x="10" y="17" width="28" height="20" rx="8" fill="#0b0b0d" />
-      <g className="tdp-dev-eyes" fill="#fff">
+      <g className="tdp-dev-eyes" fill="#fff6f0">
         <rect x="16" y="22" width="5" height="9" rx="2.5" />
         <rect x="27" y="22" width="5" height="9" rx="2.5" />
       </g>
