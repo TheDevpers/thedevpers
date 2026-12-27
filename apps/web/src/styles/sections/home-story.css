@@ -421,22 +421,44 @@ html.lenis body {
   clip-path: polygon(98% -32%, -2% 128%, 140% 128%, 140% -32%);
 }
 .hs-side.hs-side {
-  padding: 0 0 6rem;
+  padding: 1rem 0 7rem;
 }
-.hs-side ul {
+.hs-side dl {
+  margin: 0;
+}
+/* one big word, then its keywords in columns that line up from row to row */
+.hs-craft {
   display: grid;
-  gap: 1.1rem;
-  max-width: 32rem;
-  margin: 0 0 0 auto;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(1.4rem, 2.4vw, 2.2rem);
-  line-height: 1.22;
-  color: #b9b9bf;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 1.2rem;
+  padding: 1.8rem 0 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
-.hs-side b {
-  font-weight: 500;
+.hs-craft:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.hs-craft dt {
+  grid-column: 1 / -1;
+  font-size: clamp(3.4rem, 7.4vw, 7.4rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
   color: #fff;
+}
+.hs-craft dd {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.6rem);
+  line-height: 1.25;
+  color: #c9c9ce;
+}
+@media (min-width: 768px) {
+  .hs-craft {
+    grid-template-columns: 2.3fr repeat(4, 1fr);
+    align-items: baseline;
+    padding: 2rem 0 2.6rem;
+  }
+  .hs-craft dt {
+    grid-column: auto;
+  }
 }
 
 /* ---------- websites ---------- */

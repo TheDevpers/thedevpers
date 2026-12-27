@@ -210,7 +210,7 @@ export function HomeHero({ go, playIntro, onDone }) {
     });
   return (
     <div ref={stage} className="hs-hero">
-      {ph >= 9 && <Field kind="nodes" />}
+      {ph >= 9 && <Field kind="grid" />}
       <div className="absolute inset-0">
         <HeroWords active={ph >= 9} stage={stage} frame={nm} floor={row} />
       </div>

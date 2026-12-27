@@ -3,7 +3,6 @@ import { ArrowRightIcon } from "lucide-react";
 import sitePhone from "../../assets/images/home/bathnroom-phone.webp";
 import siteComputer from "../../assets/images/home/bathnroom-computer.webp";
 import { whatsapp } from "../../data/contact.js";
-import { VALUES } from "../../data/home.js";
 import { PROCESS_STEPS } from "../../data/process.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
@@ -18,6 +17,12 @@ const follow = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
 
 /* ---------- who we are: brackets, then a ball through a ring ---------- */
 
+// what we do, in keywords only
+const CRAFT = [
+  ["Code", "Websites", "Web apps", "Mobile apps", "Online stores"],
+  ["Create", "Brand identity", "Logos", "UI/UX", "Video"],
+  ["Elevate", "SEO", "Social media", "Security", "Hosting"],
+];
 const THROUGH = "M20 60C120 130 200 210 300 300S470 470 640 520";
 
 function About({ go }) {
@@ -28,6 +33,15 @@ function About({ go }) {
       .from(q(".hs-tag b:first-child"), { x: () => q(".hs-tag")[0].offsetWidth * 0.44 }, 0)
       .from(q(".hs-tag b:last-child"), { x: () => q(".hs-tag")[0].offsetWidth * -0.44 }, 0)
       .from(q(".hs-tag span"), { opacity: 0, scale: 0.86 }, 0.08);
+    q(".hs-craft").forEach((row) => {
+      const parts = gsap.utils.toArray(row.children);
+      gsap.from(parts, {
+        opacity: 0,
+        x: (i) => (i ? 40 + i * 26 : -50),
+        ease: "none",
+        scrollTrigger: follow(row, "top 96%", "top 66%"),
+      });
+    });
     const ring = q(".hs-ringbox")[0];
     gsap
       .timeline({ defaults: { ease: "none" }, scrollTrigger: follow(ring, "top 78%", "bottom 25%") })
@@ -67,13 +81,16 @@ function About({ go }) {
         </Stage>
       </section>
       <section className="hs-sec hs-side" data-flow="">
-        <ul>
-          {VALUES.map((v) => (
-            <li key={v.word}>
-              <b>{v.word}.</b> {v.desc}
-            </li>
+        <dl>
+          {CRAFT.map(([word, ...keys]) => (
+            <div className="hs-craft" key={word}>
+              <dt>{word}</dt>
+              {keys.map((k) => (
+                <dd key={k}>{k}</dd>
+              ))}
+            </div>
           ))}
-        </ul>
+        </dl>
       </section>
     </div>
   );
@@ -95,7 +112,7 @@ function Build({ go }) {
   });
   return (
     <section ref={ref} className="hs-sec hs-two" data-flow="">
-      <Field kind="grid" />
+      <Field kind="nodes" />
       <div className="hs-text">
         <p className="hs-eb">Websites &amp; apps</p>
         <h2>
