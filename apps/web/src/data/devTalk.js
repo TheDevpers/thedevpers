@@ -127,7 +127,7 @@ export const TALK = [
       "ke|k garchau|garchhau|garnuhuncha",
     ],
     not: "devpers|company|team|make|build|culture|price|sell|offer|provide|service|services",
-    text: "I help visitors here. Ask me about our services, prices, timings, works or team and I answer straight away, day or night. The Devpers team does the big work: websites, apps, branding, marketing and security.",
+    text: "I help visitors here. Ask me about our services, prices, timings, works or team, or tell me a page and I take you there. The Devpers team does the big work: websites, apps, branding, marketing and security.",
     chips: ["What do you make?", "How much is a website?", ...ABOUT_US.slice(0, 2)],
   },
   {

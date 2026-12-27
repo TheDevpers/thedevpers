@@ -31,7 +31,7 @@ function Robot({ id }) {
 }
 
 /** Dev, the robot in the top right corner: a button and a small chat (what he knows: data/dev.js). */
-export function DevBot({ go, hidden = false }) {
+export function DevBot({ page, go, hidden = false }) {
   const [open, setOpen] = useState(false);
   const [log, setLog] = useState([{ ...HELLO, chips: FIRST }]);
   const [busy, setBusy] = useState(false);
@@ -40,6 +40,14 @@ export function DevBot({ go, hidden = false }) {
   const field = useRef(null);
   const list = useRef(null);
   const wait = useRef(0);
+  const been = useRef([]); // the pages before this one, for "go back"
+  const now = useRef(page);
+  useEffect(() => {
+    if (now.current !== page) {
+      been.current.push(now.current);
+      now.current = page;
+    }
+  }, [page]);
 
   useEffect(() => () => clearTimeout(wait.current), []);
   // the eyes look at the mouse
@@ -94,6 +102,34 @@ export function DevBot({ go, hidden = false }) {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
   }, [log, busy]);
 
+  /** Takes the visitor to a page, a section of it, or the top or bottom of this one. */
+  const travel = ({ to, part, scroll }) => {
+    if (window.innerWidth < 1000) {
+      setOpen(false); // on phones the chat would cover the page
+    }
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const behavior = calm ? "auto" : "smooth";
+    if (scroll) {
+      const screen = window.innerHeight * 0.85;
+      const top = {
+        top: 0,
+        up: window.scrollY - screen,
+        down: window.scrollY + screen,
+        bottom: document.documentElement.scrollHeight,
+      }[scroll];
+      window.scrollTo({ top, behavior });
+      return;
+    }
+    if (to !== page) {
+      go(to);
+    }
+    if (part) {
+      // a new page appears behind the curtain after 0.79 s (App.jsx)
+      const show = (how) => document.getElementById(part)?.scrollIntoView({ behavior: how });
+      wait.current = setTimeout(() => show(to === page ? behavior : "auto"), to === page ? 0 : 860);
+    }
+  };
+
   const send = (text) => {
     const q = text.trim();
     if (!q || busy) {
@@ -102,8 +138,17 @@ export function DevBot({ go, hidden = false }) {
     setLog((l) => [...l, { me: true, text: q }]);
     setBusy(true);
     wait.current = setTimeout(() => {
-      setLog((l) => [...l, ask(q)]);
+      const a = ask(q, page);
+      if (a.go?.back) {
+        const to = been.current.pop();
+        a.go = to && { to };
+        a.text = to ? "Going back." : "This is the first page you opened, so there is nothing to go back to.";
+      }
+      setLog((l) => [...l, a]);
       setBusy(false);
+      if (a.go) {
+        wait.current = setTimeout(() => travel(a.go), 700); // time to read his answer
+      }
     }, 550);
   };
 

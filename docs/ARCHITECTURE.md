@@ -65,4 +65,4 @@ See `apps/api/README.md`. First endpoint: `POST /api/contact` to replace the mai
 
 ## Dev's answers
 
-`data/devTalk.js` holds what Dev says about himself and the company (who made you, is it good, trust, work culture ...); `data/dev.js` answers services, prices and times from the site's data and puts it all together. Keep the answers friendly and true.
+`data/devTalk.js` holds what Dev says about himself and the company (who made you, is it good, trust, work culture ...); `data/dev.js` answers services, prices and times from the site's data and puts it all together. Keep the answers friendly and true. `data/devGo.js` holds the places he can take people to ("take me to works", "go back", "scroll down"): add a new page there too.

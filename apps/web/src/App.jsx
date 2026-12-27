@@ -111,7 +111,7 @@ export function App() {
       <div aria-hidden="true" className="tdp-topfade" />
       <HomeLogo go={g} hidden={!a} />
       <MenuNav page={e} go={g} hidden={!a} />
-      <DevBot go={g} hidden={!a} />
+      <DevBot page={e} go={g} hidden={!a} />
       <main data-stack="" className="relative z-[1]" key={e}>
         {/* pages whose design has no visible main heading still get one for search engines and screen readers */}
         {e === "contact" && <h1 className="sr-only">{SEO[e].heading}</h1>}
