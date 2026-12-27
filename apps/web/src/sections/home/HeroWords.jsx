@@ -1,15 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 
 const WORDS = [
-  "Website",
+  "Brand Identity",
+  "Development",
   "Digital Marketing",
+  "Brand Growth",
+  "Websites",
   "SEO",
+  "Branding",
+  "Social Media",
+  "Mobile Apps",
+  "Logo Design",
   "Cyber Security",
+  "Online Stores",
+  "UI/UX Design",
   "Video Editing",
   "IT Support",
-  "Tech",
 ];
-const EVERY = 3000; // a new word every 3 s
+const EVERY = 2000; // a new word every 2 s
 const LIFE = 4600; // how long each word stays (pop in, hold, fade out)
 const FONT = '400 {S}px "Newsreader", Georgia, serif';
 
