@@ -5,6 +5,11 @@
   color: #111;
   z-index: 2;
 }
+/* on Home: glacier white, like the sections above it (the fields stay white) */
+.tdp-ct.ice,
+.tdp-ct.ice .tdp-ctsheet {
+  background: var(--ice);
+}
 .tdp-ctpad {
   padding-left: max(16px, 2.2vw);
   padding-right: max(16px, 2.2vw);

@@ -1,6 +1,5 @@
 /* Works page on glacier white. */
 .tdp-glacier {
-  --ice: #e9f1f5;
   background: var(--ice);
   color: #121214;
 }

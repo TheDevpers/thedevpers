@@ -38,7 +38,6 @@ export function HeroJourney({ playIntro, onDone, go }) {
   const nmTop = useRef(null);
   const nmBot = useRef(null);
   const mfade = useRef(null);
-  const grain = useRef(null);
   const glow = useRef(null);
   const tg = useRef(null);
   const sec = useRef(null);
@@ -387,15 +386,10 @@ export function HeroJourney({ playIntro, onDone, go }) {
       }
       const lt = cl((g - 0.3) / 0.5);
       const mx = (x, y) => Math.round(x + (y - x) * lt);
-      const wq = cl(q / 0.7);
-      const wm = (x, y) => Math.round(x + (y - x) * wq);
-      // About background: near-white paper (was a warm cream 231,227,216)
-      layer.current.style.background = `rgb(${wm(mx(10, 247), 255)},${wm(mx(11, 246), 255)},${wm(mx(12, 243), 255)})`;
+      // About us and What we do: glacier white (--ice, 233 241 245)
+      layer.current.style.background = `rgb(${mx(10, 233)},${mx(11, 241)},${mx(12, 245)})`;
       if (glow.current) {
         glow.current.style.opacity = String(1 - lt);
-      }
-      if (grain.current) {
-        grain.current.style.opacity = String(lt * (1 - wq));
       }
       nm.current.style.setProperty("--tdp-nc", `rgb(${mx(255, 18)},${mx(255, 18)},${mx(255, 20)})`);
       frame.current.style.borderColor = `rgba(${mx(255, 0)},${mx(255, 0)},${mx(255, 0)},${0.35 - lt * 0.2})`;
@@ -747,14 +741,6 @@ export function HeroJourney({ playIntro, onDone, go }) {
           <div ref={glow} aria-hidden="true" className="tdp-glow absolute inset-0" />
           {[
             <div
-              ref={grain}
-              aria-hidden="true"
-              className="tdp-paper pointer-events-none absolute inset-0"
-              style={{
-                opacity: 0,
-              }}
-            />,
-            <div
               ref={inner}
               className="relative flex h-full items-center justify-center"
               style={{
@@ -1090,7 +1076,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
           style={{
             height: "33%",
             opacity: 0,
-            background: "linear-gradient(#fff 62%,rgba(255,255,255,0))",
+            background: "linear-gradient(var(--ice) 62%,rgba(233,241,245,0))",
           }}
         />
         <div

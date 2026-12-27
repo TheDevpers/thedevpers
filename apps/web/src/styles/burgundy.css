@@ -12,6 +12,8 @@
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --tints: linear-gradient(95deg, #2f95d6 0%, #8f82d0 24%, #a5124a 50%, #d42a34 72%, #ff5a1f 100%);
   --weave: url("../assets/images/brand/fabric.webp");
+  /* glacier white: the background of the light sections on Home and Works */
+  --ice: #e9f1f5;
   --sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 34%),
     linear-gradient(345deg, rgba(255, 122, 26, 0.15), rgba(255, 122, 26, 0) 42%);
   --fabric: var(--sheen), var(--weave);
