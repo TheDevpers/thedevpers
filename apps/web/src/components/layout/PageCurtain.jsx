@@ -1,24 +1,36 @@
+import { LEGAL_LINKS, MENU_ITEMS } from "../../data/navigation.js";
+
 /**
- * Dark sheet with a glowing curved edge that sweeps across the screen between pages.
+ * Times of a page change in ms, from the click: the page is swapped once everything is covered, and
+ * the visitor sees it from the last columns on. The animations are in styles/layout/curtain.css.
  */
-export function PageCurtain({ phase }) {
+export const SWAP = 1150;
+export const DONE = 2150;
+
+const label = (page) => [...MENU_ITEMS, ...LEGAL_LINKS].find((l) => l.to === page)?.label;
+
+/**
+ * Between two pages: four dark columns rise over the page, its name rolls over to the name of the
+ * next one, and the columns lift away. `trip`: { from, to } while a change is running, or null.
+ */
+export function PageCurtain({ trip }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[100] overflow-hidden ${phase ? "" : "invisible"}`}
-    >
-      {phase === "in" && (
-        <div className="absolute left-1/2 top-0 h-[320vh] w-[240vw] -translate-x-1/2 animate-[tdp-sheet-in_.75s_cubic-bezier(.65,0,.35,1)_both]">
-          <div className="absolute inset-[-6vh] rounded-[50%] bg-[#CFE7EA]/70 blur-[60px]" />
-          <div className="absolute inset-0 rounded-[50%] bg-[var(--dark)] blur-[18px]" />
-        </div>
-      )}
-      {phase === "out" && (
-        <div className="absolute left-1/2 top-0 h-[260vh] w-[150vw] -translate-x-1/2 animate-[tdp-sheet-out_.95s_cubic-bezier(.55,0,.25,1)_both]">
-          <div className="absolute inset-[-5vh] rounded-[50%] bg-[#CFE7EA]/60 blur-[60px]" />
-          <div className="absolute inset-0 rounded-[50%] bg-[var(--dark)] blur-[18px]" />
-        </div>
-      )}
-    </div>
+    trip && (
+      <div aria-hidden="true" className="tdp-trip">
+        <i />
+        <i />
+        <i />
+        <i />
+        <p>
+          <span>
+            The Dev<b>pers</b>
+          </span>
+          <span className="roll">
+            <span>{label(trip.from)}</span>
+            <span>{label(trip.to)}</span>
+          </span>
+        </p>
+      </div>
+    )
   );
 }

@@ -3,6 +3,7 @@
 @import "./layout/menu.css";
 @import "./layout/navbar.css";
 @import "./layout/dev-bot.css";
+@import "./layout/curtain.css";
 @import "./layout/footer.css";
 @import "./sections/typed-heading.css";
 @import "./sections/contact.css";

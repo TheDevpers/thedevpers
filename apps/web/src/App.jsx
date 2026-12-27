@@ -5,7 +5,7 @@ import { HomeLogo } from "./components/layout/HomeLogo.jsx";
 import { DevBot } from "./components/layout/DevBot.jsx";
 import { Intro } from "./components/layout/Intro.jsx";
 import { MenuNav } from "./components/layout/MenuNav.jsx";
-import { PageCurtain } from "./components/layout/PageCurtain.jsx";
+import { DONE, PageCurtain, SWAP } from "./components/layout/PageCurtain.jsx";
 import { useStackedSections } from "./hooks/useStackedSections.js";
 import { getPage as getPageFromHash, pageHref } from "./lib/router.js";
 import { SEO, pageUrl } from "./data/seo.js";
@@ -49,13 +49,53 @@ export function App() {
   const [l, s] = useState(null);
   const [u, i] = useState(null);
   const d = useRef(false);
+  /** The change from this page to `to` behind the curtain; `swap` puts the new page in place. */
+  const travel = useCallback(
+    (to, swap) => {
+      window.dispatchEvent(new Event("tdp:leave")); // stops a page that is still gliding
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        swap();
+        return;
+      }
+      d.current = true;
+      s({ from: e, to });
+      setTimeout(swap, SWAP);
+      setTimeout(() => {
+        s(null);
+        d.current = false;
+      }, DONE);
+    },
+    [e],
+  );
+  // the browser's own back and forward buttons: the same change, back to where the visitor was
   useEffect(() => {
-    const v = () => t(getPageFromHash());
+    const v = (ev) => {
+      const to = getPageFromHash();
+      if (d.current || to === e) {
+        return; // a running change reads the address itself when it swaps
+      }
+      const y = ev.state?.y ?? 0;
+      travel(to, () => {
+        t(getPageFromHash());
+        setTimeout(() => window.scrollTo({ top: y, behavior: "instant" }), 60);
+      });
+    };
     window.addEventListener("popstate", v);
     window.addEventListener("hashchange", v);
     return () => {
       window.removeEventListener("popstate", v);
       window.removeEventListener("hashchange", v);
+    };
+  }, [e, travel]);
+  // we scroll ourselves (or the old page would jump before the curtain); a reload keeps its place
+  useEffect(() => {
+    const by = (mode) => () => (window.history.scrollRestoration = mode);
+    const auto = by("auto");
+    by("manual")();
+    window.addEventListener("pagehide", auto);
+    return () => {
+      window.removeEventListener("pagehide", auto);
+      auto();
     };
   }, []);
   const g = useCallback(
@@ -70,30 +110,18 @@ export function App() {
       if (d.current) {
         return;
       }
-      window.dispatchEvent(new Event("tdp:leave")); // stops a page that is still gliding
-      const h = () => {
-        t(v);
+      travel(v, () => {
         try {
+          window.history.replaceState({ y: window.scrollY }, "");
           window.history.pushState(null, "", pageHref(v));
-        } catch {}
-        window.scrollTo(0, 0);
-      };
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        h();
-        return;
-      }
-      d.current = true;
-      s("in");
-      setTimeout(() => {
-        h();
-        s("out");
-        setTimeout(() => {
-          s(null);
-          d.current = false;
-        }, 980);
-      }, 790);
+        } catch {
+          /* opened from disk in a strict browser: the address just stays */
+        }
+        t(v);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
     },
-    [e],
+    [e, travel],
   );
   const c = useCallback(
     (v) => {
@@ -133,7 +161,7 @@ export function App() {
         <Footer go={g} />
       </div>
       {intro && e === "home" && <Intro onDone={r} />}
-      <PageCurtain phase={l} />
+      <PageCurtain trip={l} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon, XIcon } from "lucide-react";
 import { ask, FIRST, HELLO } from "../../data/dev.js";
 import { pageHref } from "../../lib/router.js";
+import { SWAP } from "./PageCurtain.jsx";
 
 /** Dev's face, drawn in code, in the colours of the robot on Home (home/story/robot.js). His eyes follow the mouse (see DevBot) and blink. */
 function Robot({ id }) {
@@ -124,9 +125,9 @@ export function DevBot({ page, go, hidden = false }) {
       go(to);
     }
     if (part) {
-      // a new page appears behind the curtain after 0.79 s (App.jsx)
+      // a new page is put in place behind the curtain
       const show = (how) => document.getElementById(part)?.scrollIntoView({ behavior: how });
-      wait.current = setTimeout(() => show(to === page ? behavior : "auto"), to === page ? 0 : 860);
+      wait.current = setTimeout(() => show(to === page ? behavior : "auto"), to === page ? 0 : SWAP + 80);
     }
   };
 

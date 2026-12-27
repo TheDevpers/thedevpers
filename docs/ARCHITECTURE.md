@@ -5,7 +5,7 @@
 - **Tailwind CSS 3.4** for utility classes + plain CSS files for the big custom animations
 - **lucide-react** icons, Google Fonts (Unbounded, Bricolage Grotesque, JetBrains Mono, Playfair Display, …)
 - No router library: pages are switched by URL hash (`#services`, `#contact` …) in `App.jsx`
-  with an animated curtain transition (`components/layout/PageCurtain.jsx`).
+  with an animated transition: four dark columns and the name of the next page (`components/layout/PageCurtain.jsx`).
 
 ## Source layout (`apps/web/src`)
 ```

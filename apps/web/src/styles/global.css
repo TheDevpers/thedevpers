@@ -204,22 +204,6 @@
     clip-path: inset(0 0 0 0);
   }
 }
-@keyframes tdp-sheet-in {
-  from {
-    transform: translate(-50%, -335vh);
-  }
-  to {
-    transform: translate(-50%, -170vh);
-  }
-}
-@keyframes tdp-sheet-out {
-  from {
-    transform: translate(-50%, -62vh);
-  }
-  to {
-    transform: translate(-50%, 112vh);
-  }
-}
 /* The site's cursor: an outlined arrow with a small dot at its tip; the arrow fills with colour over
    anything clickable. A real browser cursor, so it can never lag behind the mouse. */
 @media (hover: hover) and (pointer: fine) {

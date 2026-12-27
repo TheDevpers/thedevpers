@@ -1,0 +1,95 @@
+/* The change from one page to the next (components/layout/PageCurtain.jsx, which also has the times). */
+.tdp-trip {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  color: #fff;
+}
+.tdp-trip > i {
+  margin-right: -1px; /* no gaps between the columns */
+  background: var(--dark);
+  border-right: 1px solid #24241f;
+  will-change: transform;
+  animation:
+    tdp-trip-in 0.55s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s) both,
+    tdp-trip-out 0.6s cubic-bezier(0.7, 0, 0.2, 1) calc(1.4s + var(--d, 0s)) forwards;
+}
+.tdp-trip > i:nth-child(2) {
+  --d: 0.1s;
+}
+.tdp-trip > i:nth-child(3) {
+  --d: 0.05s;
+}
+.tdp-trip > i:nth-child(4) {
+  --d: 0.15s;
+}
+@keyframes tdp-trip-in {
+  from {
+    transform: translateY(101%);
+  }
+}
+@keyframes tdp-trip-out {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+/* the names meet at the middle line, like two columns of a list */
+.tdp-trip p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  font-size: min(5.6vw, 4rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  animation:
+    tdp-trip-show 0.3s ease 0.38s both,
+    tdp-trip-hide 0.25s ease 1.3s forwards;
+}
+.tdp-trip p,
+.tdp-trip p * {
+  font-family: var(--serif) !important;
+  font-weight: 400;
+}
+.tdp-trip p > span {
+  padding: 0 0.32em;
+}
+.tdp-trip p > span:first-child {
+  text-align: right;
+}
+.tdp-trip b {
+  color: transparent;
+  background: var(--logo-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.tdp-trip .roll {
+  height: 1.3em;
+  overflow: hidden;
+}
+.tdp-trip .roll span {
+  display: block;
+  animation: tdp-trip-roll 0.5s cubic-bezier(0.7, 0, 0.2, 1) 0.62s both;
+}
+@keyframes tdp-trip-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tdp-trip-hide {
+  to {
+    opacity: 0;
+    transform: translateY(-1.2rem);
+  }
+}
+@keyframes tdp-trip-roll {
+  to {
+    transform: translateY(-100%);
+  }
+}
