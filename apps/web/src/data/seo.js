@@ -29,7 +29,7 @@ export const SEO = {
   works: {
     title: "Our Work — Website & Branding Projects | The Devpers",
     description:
-      "See the websites and branding projects by The Devpers, a web and digital agency in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and more.",
+      "See the websites and branding projects by The Devpers, a web and digital agency in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
     heading: "Our work: websites & branding",
   },
   process: {

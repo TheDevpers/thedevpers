@@ -8,6 +8,8 @@ import hangrTall from "../assets/images/projects/hangr-branding-tall.webp";
 import sahuji from "../assets/images/projects/sahuji-website.webp";
 import sahujiTall from "../assets/images/projects/sahuji-website-tall.webp";
 import sahujiBrand from "../assets/images/projects/sahuji-branding.webp";
+import tapari from "../assets/images/projects/tapari-branding.webp";
+import tapariTall from "../assets/images/projects/tapari-branding-tall.webp";
 
 /** Every client we have worked with (the scrolling name strip on the Services page). */
 export const CLIENTS = [
@@ -37,7 +39,7 @@ export const WORKS = [
   { category: "websites", name: "Sahuji", kind: "CRM for restaurants & barber shops", image: sahuji, concept: true },
   { category: "branding", name: "HANGR", kind: "Clothing brand", image: hangr, concept: true },
   { category: "branding", name: "Bathnroom", kind: "Bathroom products brand", image: bathnroomBrand },
-  { category: "branding", name: "Restaurant", kind: "Restaurant brand identity", image: null, soon: true },
+  { category: "branding", name: "Tapari", kind: "Restaurant brand identity", image: tapari, concept: true },
   { category: "branding", name: "Sahuji", kind: "CRM brand identity", image: sahujiBrand, concept: true },
 ];
 
@@ -47,10 +49,10 @@ export const RECENT_WORKS = [
   ["Subha Yatra", "Website", "Bus, Hiace & jeep booking"],
   ["HANGR", "Branding", "Clothing brand, our own concept"],
   ["Sahuji", "Website", "Restaurant & barber CRM, our own concept"],
-  ["Restaurant", "Branding", "In progress"],
+  ["Tapari", "Branding", "Nepali restaurant, our own concept"],
 ];
 /** Add a project photo here (same order as above) to replace its placeholder. */
-export const RECENT_WORK_IMAGES = [bathnroomSiteTall, subhaYatraTall, hangrTall, sahujiTall, null];
+export const RECENT_WORK_IMAGES = [bathnroomSiteTall, subhaYatraTall, hangrTall, sahujiTall, tapariTall];
 
 /**
  * Live websites of our projects (shown as "Visit …" links). Add the others here when they
