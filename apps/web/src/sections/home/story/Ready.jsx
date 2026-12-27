@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { whatsapp } from "../../../data/contact.js";
-import { BALL, ease, lerp, painter, part, pose, talker, wave } from "./actor.js";
+import { BALL, ease, lerp, painter, part, pose, talker, unit, wave } from "./actor.js";
 import { Ball } from "./art.jsx";
 import { Field } from "./Field.jsx";
 import { Go } from "./Go.jsx";
@@ -27,7 +27,7 @@ const ASIDE = 256; // the ball's place next to him, in robot units
 
 /** Sizes that hang on the screen: px for one robot unit, the ball's width and his place in the section. */
 function room(el) {
-  const u = document.querySelector(".hs-row").offsetHeight / 2;
+  const u = unit(document.querySelector(".hs-row"));
   const spot = el.querySelector(".hs-spot");
   return { k: (BALL * u) / 260, d: BALL * u, x: spot.offsetLeft, y: spot.offsetTop };
 }

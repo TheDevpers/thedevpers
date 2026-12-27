@@ -10,13 +10,14 @@ export const DONE = 2150;
 const label = (page) => [...MENU_ITEMS, ...LEGAL_LINKS].find((l) => l.to === page)?.label;
 
 /**
- * Between two pages: four dark columns rise over the page, its name rolls over to the name of the
- * next one, and the columns lift away. `trip`: { from, to } while a change is running, or null.
+ * Between two pages: four columns, like piano keys, rise over the page, its name rolls over to the name of the
+ * next one, and the columns lift away. They are white over a dark page and dark over a white
+ * one (`trip.white`), so they always stand out. `trip`: { from, to, white } while a change is running, or null.
  */
 export function PageCurtain({ trip }) {
   return (
     trip && (
-      <div aria-hidden="true" className="tdp-trip">
+      <div aria-hidden="true" className={`tdp-trip${trip.white ? " white" : ""}`}>
         <i />
         <i />
         <i />

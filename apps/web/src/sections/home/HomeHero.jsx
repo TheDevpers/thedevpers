@@ -87,10 +87,11 @@ const ROW = [
   [1, 0, 1, 2, "cup b", "hs-r-down"],
   [2, 1, 2, 1, "pill c", "hs-r-left"],
   [2, 0, 1, 1, "leaf d", "hs-r-up"],
-  [4.15, 0, 2, 2, "flower", ""],
-  [6.3, 1, 4.25, 1, "stand e", ""], // the robot's: story/Pusher.jsx knows its place
-  [10.55, 1.55, 0.95, 0.45, "box", ""], // the ball bounces on it, then it is gone (Pusher.jsx)
-  [11.5, 0, 1, 2, "arch g", "hs-r-down"],
-  [12.5, 0, 1.5, 1, "leaf h", "hs-r-up"],
-  [12.5, 1, 1.5, 1, "pill i", "hs-r-right"],
+  [5.5, 0, 2, 2, "flower", ""],
+  [8.4, 1, 5.67, 1, "stand e", ""], // the robot's: story/Pusher.jsx knows its place
+  [14.07, 1.4, 1.27, 0.6, "box", ""], // the ball bounces on it, then it is gone (Pusher.jsx)
+  [15.34, 0, 1, 2, "arch g", "hs-r-down"],
+  [16.34, 0, 1.5, 1, "leaf h", "hs-r-up"],
+  [16.34, 1, 1.5, 1, "pill i", "hs-r-right"],
+  [17.84, 0, 1, 2, "cup b", "hs-r-down"],
 ];

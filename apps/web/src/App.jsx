@@ -16,6 +16,18 @@ import { PortfolioPage } from "./pages/PortfolioPage.jsx";
 import { ProcessPage } from "./pages/ProcessPage.jsx";
 import { TeamPage } from "./pages/TeamPage.jsx";
 import { ServicesPage } from "./pages/ServicesPage.jsx";
+/** Is the visitor looking at a white part of the page? (the middle of the screen decides) */
+function onWhite() {
+  const main = document.querySelector("main[data-stack]");
+  const x = window.innerWidth / 2;
+  const at = [0.35, 0.5, 0.65].map((y) =>
+    document
+      .elementsFromPoint(x, window.innerHeight * y)
+      .find((el) => main.contains(el) || el.closest(".tdp-foot")),
+  );
+  return at.filter((el) => el?.closest("[data-light]")).length > 1;
+}
+
 /**
  * Root component: page switching (real addresses like /services/; #services from disk) with the curtain transition, menu, footer.
  * The home intro plays only on a fresh visit to the home page.
@@ -58,7 +70,7 @@ export function App() {
         return;
       }
       d.current = true;
-      s({ from: e, to });
+      s({ from: e, to, white: !onWhite() });
       setTimeout(swap, SWAP);
       setTimeout(() => {
         s(null);

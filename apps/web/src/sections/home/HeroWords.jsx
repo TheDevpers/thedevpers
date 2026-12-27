@@ -63,7 +63,7 @@ export function HeroWords({ active, stage, frame, floor }) {
         },
       ];
       const top = small ? 84 : 100;
-      const bottom = H - (floor.current?.offsetHeight ?? 0) * 1.5;
+      const bottom = H - (floor.current?.offsetHeight ?? 0) * 2;
       const text = WORDS[idx.current++ % WORDS.length];
       const size = Math.round((small ? 16 : 22) + Math.random() * (small ? 7 : 14));
       const w = measure(text, size);

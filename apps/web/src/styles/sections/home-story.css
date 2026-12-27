@@ -16,7 +16,7 @@ html.lenis body {
   position: sticky;
   top: 0;
   z-index: 3; /* the robot leaves it and jumps into the next section */
-  --u: calc(100vw / 14);
+  --u: calc(100vw / 18.67); /* one block of the row of shapes */
 }
 /* the robot and his ball: sized and moved by story/Pusher.jsx */
 .hs-robot,
@@ -97,7 +97,7 @@ html.lenis body {
 }
 .hs-name {
   position: absolute;
-  inset: 0 0 calc(var(--u) * 2.4);
+  inset: 0 0 calc(var(--u) * 3.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1282,10 +1282,10 @@ html.lenis body {
 /* phones: fewer, bigger blocks in the hero */
 @media (max-width: 767px) {
   .hs-pin {
-    --u: calc(100vw / 7);
+    --u: calc(100vw / 9.33);
   }
   .hs-row {
-    left: calc(var(--u) * -4.55);
+    left: calc(var(--u) * -6.07);
     right: auto;
     width: 100vw;
   }

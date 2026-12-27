@@ -4,7 +4,9 @@ import { drawRobot, blend } from "./robot.js";
 
 // the drawing: robot units (see robot.js) around the point under his hips
 const [W, UP, DOWN] = [640, 620, 200];
-export const BALL = 0.86; // the ball, in blocks of the hero's row
+export const BALL = 0.86; // the ball, in units
+/** Dev's and the ball's unit of size in px: a third more than one block of the hero's row. */
+export const unit = (row) => row.offsetHeight / 2 / 0.75;
 
 export const clamp = (v) => Math.min(1, Math.max(0, v));
 /** How far v is between a and b, 0-1; `ease` starts and stops softly. */

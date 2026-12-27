@@ -6,12 +6,19 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   overflow: hidden;
+  --tile: var(--dark);
+  --line: #24241f;
   color: #fff;
+}
+.tdp-trip.white {
+  --tile: #fff;
+  --line: #e4e4e6;
+  color: #121214;
 }
 .tdp-trip > i {
   margin-right: -1px; /* no gaps between the columns */
-  background: var(--dark);
-  border-right: 1px solid #24241f;
+  background: var(--tile);
+  border-right: 1px solid var(--line);
   will-change: transform;
   animation:
     tdp-trip-in 0.55s cubic-bezier(0.7, 0, 0.2, 1) var(--d, 0s) both,

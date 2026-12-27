@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { BALL, ease, lerp, painter, part, pose, talker, wave } from "./actor.js";
+import { BALL, ease, lerp, painter, part, pose, talker, unit, wave } from "./actor.js";
 import { Ball } from "./art.jsx";
 import { gsap, ScrollTrigger, useScenes } from "./motion.js";
 import { blend, CROUCH, FALL, HELLO, LEAP, PUSH, SIT, STAND, WATCH, WIPE } from "./robot.js";
@@ -14,8 +14,8 @@ import { Speech } from "./Speech.jsx";
  */
 
 // the stand, the gap next to it and the arch, in blocks of the hero's row (ROW in HomeHero.jsx)
-const [START, EDGE, GAP, ARCH] = [8.05, 10.55, 11.03, 12];
-const BOX = 0.45; // height of the box in the gap
+const [START, EDGE, GAP, ARCH] = [10.73, 14.07, 14.71, 15.84];
+const BOX = 0.45; // height of the box in the gap, in units (as all sizes below: actor.js)
 const PRESS = 0.5; // how flat the ball presses it
 const REACH = 233; // from his hips to the middle of the ball, in robot units
 const STEP = 96; // one step, in robot units
@@ -65,7 +65,8 @@ function cast(el, wide) {
   const eyes = { x: 0, y: 0, in: 0 };
 
   const measure = () => {
-    const u = row.offsetHeight / 2;
+    const u = unit(row);
+    const block = row.offsetHeight / 2;
     const vh = pin.offsetHeight;
     const hold = open.offsetHeight - vh;
     const k = (BALL * u) / 260;
@@ -82,9 +83,10 @@ function cast(el, wide) {
     const off = seat[1] - vh * 0.4;
     // the ball: off the stand, down the gap, up over the arch and out on the right
     const r = (BALL * u) / 2;
-    const floor = vh - u;
-    const [x1, gap, arch] = [EDGE - 0.5, GAP, ARCH].map((b) => left + b * u);
-    const sink = (0.4 * u * hold * 0.7) / (hold + vh); // the arch slides down a little (HomeHero.jsx)
+    const floor = vh - block;
+    const [edge, gap, arch] = [EDGE, GAP, ARCH].map((b) => left + b * block);
+    const x1 = edge - 0.5 * u;
+    const sink = (0.4 * block * hold * 0.7) / (hold + vh); // the arch slides down a little (HomeHero.jsx)
     const legs = [
       {
         t: 0.32,
@@ -95,15 +97,15 @@ function cast(el, wide) {
       },
       fall([gap, floor - r * Math.cos(1.35)], [gap, vh - BOX * u - r], 0.2),
       { t: 0.2, at: (f) => [gap, vh - BOX * u * (1 - PRESS * Math.sin((f * Math.PI) / 2)) - r] },
-      hop([gap, vh - BOX * u * (1 - PRESS) - r], [arch, vh - 2 * u - r + sink], 0.55 * u, 0.7),
-      hop([arch, vh - 2 * u - r + sink], [left + 15.2 * u, vh - 1.6 * u], 0.75 * u, 0.9),
+      hop([gap, vh - BOX * u * (1 - PRESS) - r], [arch, vh - 2 * block - r + sink], 0.55 * u, 0.7),
+      hop([arch, vh - 2 * block - r + sink], [left + 20.3 * block, vh - 2.4 * block], 0.75 * u, 0.9),
     ];
-    Object.assign(m, { u, vh, hold, k, seat, left, floor, drop, off, legs, r, x1 });
+    Object.assign(m, { u, block, vh, hold, k, seat, left, floor, drop, off, legs, r, x1 });
   };
 
   const moveBall = (v) => {
-    const { u, left, floor, legs, r, x1 } = m;
-    let x = lerp(left + START * u, x1, part(v, 0, T.push));
+    const { block, left, floor, legs, r, x1 } = m;
+    let x = lerp(left + START * block, x1, part(v, 0, T.push));
     let y = floor - r;
     let flat = 1;
     if (v > T.push) {
@@ -124,7 +126,7 @@ function cast(el, wide) {
   };
 
   const draw = (time) => {
-    const { u, vh, hold, k, seat, left, floor, drop, off } = m;
+    const { u, block, vh, hold, k, seat, left, floor, drop, off } = m;
     const v = part(now.s, 0, hold);
     const past = now.s - hold;
     const landed = past - drop; // px since he landed
@@ -153,7 +155,7 @@ function cast(el, wide) {
     );
     if (v < T.push) {
       // walking: a foot stands still on the ground while the other one swings forward
-      const way = (x - (left + START * u - REACH * k)) / k;
+      const way = (x - (left + START * block - REACH * k)) / k;
       const foot = (o, rest) => {
         const t = (((way / STEP + o) % 2) + 2) % 2;
         const g = ease(part(t, 1, 2));
@@ -200,7 +202,7 @@ function cast(el, wide) {
         f,
       );
       kick(p, part(f, 0.05, 0.3) * (1 - part(f, 0.8, 0.95)));
-      const gap = wide ? left + (GAP + 0.6) * u : x + 0.4 * u;
+      const gap = wide ? left + GAP * block + 0.6 * u : x + 0.4 * u;
       x = lerp(lerp(x, gap, ease(part(f, 0.02, 0.24))), seat[0], ease(part(f, 0.62, 1)));
       const tall = 560 * k;
       if (wide) {
