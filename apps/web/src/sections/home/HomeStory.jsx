@@ -10,7 +10,7 @@ import { PROCESS_STEPS } from "../../data/process.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
 import { pageHref } from "../../lib/router.js";
-import { Ball, Frame, Pinwheel, Plane, Stage, Tube } from "./story/art.jsx";
+import { Ball, Frame, Pinwheel, Plane, Stage, throughHole, Tube } from "./story/art.jsx";
 import { Field } from "./story/Field.jsx";
 import { Go } from "./story/Go.jsx";
 import { gsap, useScenes } from "./story/motion.js";
@@ -61,9 +61,35 @@ function About({ go }) {
       q(".hs-framebox .hs-ball")[0],
       () => {
         const [L, R] = edges(box, 660);
+        const hole = (z) => {
+          const [x, y, size] = throughHole(a.v, z);
+          return [330 + x, 310 + y, size];
+        };
         return [
-          along(`M${R} -20C${R - 160} 40 500 150 345 300S190 640 20 690`, 3),
-          hop([20, 690], [L, 690], 26, 2),
+          // a bow onto the line through the hole, along it, then down behind the frame
+          {
+            t: 0.8,
+            at: (f) => {
+              const [x, y, size] = hole(330);
+              const [x2, y2] = hole(300);
+              const far = (R - x) / (x - x2); // the same line, longer, at the side of the screen
+              const g = 1 - f;
+              return [x + (R - x) * g, y + (y - y2) * far * g - 190 * g * g, size];
+            },
+          },
+          { t: 1.4, at: (f) => hole(330 - 690 * f) },
+          {
+            t: 0.9,
+            at: (f) => {
+              const [x, y, size] = hole(-360);
+              return [
+                x + (20 - x) * Math.sin((f * Math.PI) / 2),
+                y + (690 - y) * f * f,
+                size + (1 - size) * f,
+              ];
+            },
+          },
+          hop([20, 690], [L, 690], 26, 2.6),
         ];
       },
       follow(box, "top 78%", "bottom 38%"),

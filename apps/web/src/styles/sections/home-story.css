@@ -183,6 +183,10 @@ html.lenis body {
 .hs-shape.stand {
   border-radius: calc(var(--u) * 0.62) calc(var(--u) * 0.62) 0 0;
 }
+.hs-shape.box {
+  background: linear-gradient(180deg, #b9aee6, #8f7fd0 45%, #5a6fd0);
+  transform-origin: 50% 100%;
+}
 .hs-shape.arch {
   border-radius: 999px 999px 0 0;
 }

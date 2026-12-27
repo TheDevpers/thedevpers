@@ -25,6 +25,7 @@ export const STAND = {
   toe: 0.74, // length of the boots: shorter from the front
   sole: 0, // 1 = legs stretched out towards us, we see the soles
   cloth: 0, // 1 = wiping his hands with a cloth
+  bow: 0, // 1 = bent forward, the head comes down
   squash: 0,
   wag: 0, // antenna
 };
@@ -424,19 +425,28 @@ export function drawRobot(c, pose, blink = 0, shine = 0) {
   if (seated) {
     legs();
   }
-  const [hx, hy] = at(196, 0);
+  const arms = () => {
+    if (front) {
+      arm(c, ax, ay, handA, BODY, handA[1] < ay ? -1 : 1);
+    }
+    if (pose.cloth > 0.05) {
+      drawCloth(c, handA, handB, pose.cloth);
+    }
+    arm(c, bx, by, handB, BODY, front && handB[1] >= by ? -1 : 1);
+  };
+  const under = pose.bow > 0.12; // bent down: his arms are behind his head
+  if (under) {
+    arms();
+  }
+  const [hx, hy] = at(196 - pose.bow * 40, 0);
   c.save();
   c.translate(hx + pose.look * 10, hy + pose.lookY * 8);
   c.rotate(pose.head);
   drawHead(c, pose, blink);
   c.restore();
-  if (front) {
-    arm(c, ax, ay, handA, BODY, handA[1] < ay ? -1 : 1);
+  if (!under) {
+    arms();
   }
-  if (pose.cloth > 0.05) {
-    drawCloth(c, handA, handB, pose.cloth);
-  }
-  arm(c, bx, by, handB, BODY, front && handB[1] >= by ? -1 : 1);
   if (shine > 0.02) {
     c.strokeStyle = `rgba(255,255,255,${shine})`;
     c.lineWidth = 7;

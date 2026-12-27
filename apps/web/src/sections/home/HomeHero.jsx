@@ -89,6 +89,7 @@ const ROW = [
   [2, 0, 1, 1, "leaf d", "hs-r-up"],
   [4.15, 0, 2, 2, "flower", ""],
   [6.3, 1, 4.25, 1, "stand e", ""], // the robot's: story/Pusher.jsx knows its place
+  [10.55, 1.55, 0.95, 0.45, "box", ""], // the ball bounces on it, then it is gone (Pusher.jsx)
   [11.5, 0, 1, 2, "arch g", "hs-r-down"],
   [12.5, 0, 1.5, 1, "leaf h", "hs-r-up"],
   [12.5, 1, 1.5, 1, "pill i", "hs-r-right"],

@@ -119,6 +119,14 @@ const SIDES = [
   [3, 0, 0.95, 0], // left: the near side, drawn over the ball
 ];
 
+/** The straight line through the middle of the hole of a frame turned by `angle`: `z` before (+) or
+ * behind (-) it gives [x, y, size], from the middle of the drawing. */
+export function throughHole(angle, z) {
+  const z1 = -z * Math.cos(angle);
+  const f = FAR / (FAR + z1 * Math.cos(PITCH));
+  return [z * Math.sin(angle) * f, -z1 * Math.sin(PITCH) * f, f];
+}
+
 function paintFrame(ctx, k, w, h, angle, near) {
   const [cy, sy, cp, sp] = [Math.cos(angle), Math.sin(angle), Math.cos(PITCH), Math.sin(PITCH)];
   const at = (c, half, z) => {

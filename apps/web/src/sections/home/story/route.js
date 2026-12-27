@@ -3,7 +3,7 @@ import { gsap } from "./motion.js";
 /*
  * The ball's journey. In every section it comes in from the side of the screen it left by, plays its
  * part and leaves again. A route is a list of legs; each leg has a length of time (`t`) and `at(f)`,
- * the place of the ball's middle when a part f (0-1) of the leg is done.
+ * the place of the ball's middle when a part f (0-1) of the leg is done, and its size if that changes.
  */
 
 /** Jump from a to b ([x, y]); `lift` = how much higher than a straight line it flies. */
@@ -53,8 +53,8 @@ export function travel(ball, plan, scrollTrigger) {
     while (i < legs.length - 1 && left > legs[i].t) {
       left -= legs[i++].t;
     }
-    const [x, y] = legs[i].at(Math.min(1, left / legs[i].t));
-    ball.style.transform = `translate3d(${x}px,${y}px,0)`;
+    const [x, y, size = 1] = legs[i].at(Math.min(1, left / legs[i].t));
+    ball.style.transform = `translate3d(${x}px,${y}px,0) scale(${size})`;
   };
   const measure = () => {
     legs = plan();
