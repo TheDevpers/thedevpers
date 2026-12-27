@@ -124,7 +124,7 @@ export const ProcessCard = forwardRef(function ProcessCard({ step, index, lit, o
           <ul className="mt-3 space-y-2.5">
             {step.deliverables.map((d) => (
               <li key={d} className="flex items-start gap-3 text-[14.5px]">
-                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#9B0B38] bg-fabric text-white">
+                <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#9B0B38] text-white">
                   <CheckIcon className="h-3 w-3" strokeWidth={3} />
                 </span>
                 {d}

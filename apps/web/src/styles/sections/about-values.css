@@ -33,7 +33,7 @@
 
 .tdp-pk {
   position: relative;
-  cursor: pointer;
+  cursor: var(--cur-hot), pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }

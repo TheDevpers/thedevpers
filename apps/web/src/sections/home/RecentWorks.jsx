@@ -4,13 +4,11 @@ import { ArrowRightIcon } from "lucide-react";
 import { pageHref } from "../../lib/router.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 /**
- * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others, burgundy
- * "Open" circle follows the cursor), "See it all" button and the scattering "Curious to see more?" text.
+ * "Our recent works": typed title (pinned while the tiles scroll under it), 4-column project grid (hover dims the others), "See it all" button and the scattering "Curious to see more?" text.
  */
 export function RecentWorks({ go }) {
   const ttl = useRef(null);
   const [tn, setTn] = useState(0);
-  const dot = useRef(null);
   const cards = useRef([]);
   const cta = useRef(null);
   const words = useRef([]);
@@ -71,36 +69,6 @@ export function RecentWorks({ go }) {
     );
     cards.current.forEach((c) => c && io.observe(c));
     return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    const el = dot.current;
-    if (!el || !window.matchMedia("(pointer: fine)").matches) {
-      return;
-    }
-    let tx = -200;
-    let ty = -200;
-    let x = -200;
-    let y = -200;
-    let r = 0;
-    const mv = (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      r ||= requestAnimationFrame(tick);
-    };
-    // runs only while the circle is catching up with the mouse
-    const tick = () => {
-      x += (tx - x) * 0.16;
-      y += (ty - y) * 0.16;
-      el.style.transform = `translate(${x - 60}px,${y - 60}px)`;
-      r = Math.hypot(tx - x, ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
-    };
-    window.addEventListener("mousemove", mv, {
-      passive: true,
-    });
-    return () => {
-      cancelAnimationFrame(r);
-      window.removeEventListener("mousemove", mv);
-    };
   }, []);
   useEffect(() => {
     const box = cta.current;
@@ -326,9 +294,6 @@ export function RecentWorks({ go }) {
             </p>
           </div>
         </div>
-      </div>
-      <div ref={dot} aria-hidden="true" className={"tdp-rwdot" + (hov >= 0 ? " on" : "")}>
-        <span>Open</span>
       </div>
     </section>
   );

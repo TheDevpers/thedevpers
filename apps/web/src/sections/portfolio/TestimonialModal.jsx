@@ -92,7 +92,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2f0ec] transition-colors hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2f0ec] transition-colors hover:bg-[#9B0B38] hover:text-white"
             >
               <XIcon className="h-4 w-4" />
             </button>
@@ -142,7 +142,7 @@ export function TestimonialModal({ index, onClose, onPick, contactWith }) {
                   message: `I'd like something like ${t.name}'s ${t.kind.toLowerCase()}.`,
                 });
               }}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#121214] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#9B0B38] hover:bg-fabric"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#121214] px-5 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#9B0B38]"
             >
               Start a similar project
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />

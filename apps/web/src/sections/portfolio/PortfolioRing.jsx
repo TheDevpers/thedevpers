@@ -279,7 +279,7 @@ export function PortfolioRing({ go, onOpen }) {
         </div>
         <div
           ref={l}
-          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-[#E9F1F5] via-[#E9F1F5]/70 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
+          className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 bg-gradient-to-t from-white via-white/70 to-transparent px-4 pb-8 pt-16 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-10"
           style={{
             opacity: 0,
           }}
@@ -309,7 +309,7 @@ export function PortfolioRing({ go, onOpen }) {
             <span
               className={`${FONT_MONO} flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#53606A]`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#9B0B38] bg-fabric motion-safe:animate-pulse" />{" "}
+              <span className="h-1.5 w-1.5 rounded-full bg-[#9B0B38] motion-safe:animate-pulse" />{" "}
               <span className="only-fine">Click</span>
               <span className="only-touch">Tap</span> a client to hear their story
             </span>

@@ -270,42 +270,51 @@ function DotHand({ play, mouse, src, side, delay = 0 }) {
       return r;
     };
     const built = { w: 0, h: 0 };
-    const build = () => {
-      const r = size();
-      built.w = r.width;
-      built.h = r.height;
+    const W = 240;
+    // read the photo once: every dot's place in the picture and its size
+    const trace = () => {
       const s = document.createElement("canvas");
-      const W = 240;
-      const H = Math.round((img.height / img.width) * W);
       s.width = W;
-      s.height = H;
+      s.height = Math.round((img.height / img.width) * W);
       const sc = s.getContext("2d");
-      sc.drawImage(img, 0, 0, W, H);
-      const d = sc.getImageData(0, 0, W, H).data;
-      const k = r.width / W;
-      const oy = (r.height - H * k) / 2;
-      pts = [];
-      for (let y = 0; y < H; y += 2) {
+      sc.drawImage(img, 0, 0, W, s.height);
+      const d = sc.getImageData(0, 0, W, s.height).data;
+      for (let y = 0; y < s.height; y += 2) {
         for (let x = 0; x < W; x += 2) {
           const i = (y * W + x) * 4;
-          const a = d[i + 3];
-          if (a > 90) {
-            const lum = d[i] / 255; // darker = bigger dot
+          if (d[i + 3] > 90) {
             pts.push({
-              x: x * k,
-              y: oy + y * k,
-              r: 0.5 + (1 - lum) * 1.05,
-              sx:
-                side === "right"
-                  ? r.width * (1.2 + Math.random() * 0.6)
-                  : -r.width * (0.2 + Math.random() * 0.6),
-              sy: Math.random() * r.height,
+              u: x,
+              v: y,
+              r: 0.5 + (1 - d[i] / 255) * 1.05, // darker = bigger dot
+              fx: side === "right" ? 1.2 + Math.random() * 0.6 : -(0.2 + Math.random() * 0.6),
+              fy: Math.random(),
               dl: Math.random() * 500,
+              push: 0,
             });
           }
         }
       }
+      return s.height;
     };
+    let H = 0;
+    // fit the dots to the size of the stage
+    const build = () => {
+      const r = size();
+      built.w = r.width;
+      built.h = r.height;
+      const k = r.width / W;
+      const oy = (r.height - H * k) / 2;
+      for (const p of pts) {
+        p.x = p.u * k;
+        p.y = oy + p.v * k;
+        p.sx = p.fx * r.width;
+        p.sy = p.fy * r.height;
+      }
+    };
+    let still = false; // nothing moved in the last frame
+    let lx = 0;
+    let ly = 0;
     const draw = (now) => {
       if (!alive) {
         return;
@@ -315,13 +324,20 @@ function DotHand({ play, mouse, src, side, delay = 0 }) {
         t0 = now;
       }
       if (c.offsetWidth !== built.w || c.offsetHeight !== built.h) {
-        build(); // the stage changed shape (card shrinking): retrace at the new size
+        build(); // the stage changed shape (card shrinking): refit the dots
+        still = false;
       }
-      ctx.clearRect(0, 0, c.offsetWidth, c.offsetHeight);
       ctx.fillStyle = "#121214";
       // pointer position in this canvas
       const mx = (mouse?.current.x ?? -9999) - c.offsetLeft;
       const my = (mouse?.current.y ?? -9999) - c.offsetTop;
+      if (still && mx === lx && my === ly) {
+        return; // the picture is already on screen
+      }
+      lx = mx;
+      ly = my;
+      still = now - t0 > 2700 + delay; // every dot has landed
+      ctx.clearRect(0, 0, built.w, built.h);
       for (const p of pts) {
         const e = Math.min(1, Math.max(0, (now - t0 - 900 - delay - p.dl) / 1300));
         const q = 1 - Math.pow(1 - e, 3);
@@ -332,7 +348,10 @@ function DotHand({ play, mouse, src, side, delay = 0 }) {
         const dy = y - my;
         const d = Math.hypot(dx, dy);
         const want = d < 80 && d > 0 ? (1 - d / 80) * 26 : 0;
-        p.push = (p.push || 0) + (want - (p.push || 0)) * 0.18;
+        if (Math.abs(want - p.push) > 0.05) {
+          p.push += (want - p.push) * 0.18;
+          still = false;
+        }
         if (p.push > 0.05 && d > 0) {
           x += (dx / d) * p.push;
           y += (dy / d) * p.push;
@@ -347,6 +366,7 @@ function DotHand({ play, mouse, src, side, delay = 0 }) {
       }
     };
     img.onload = () => {
+      H = trace();
       build();
       if (play) {
         raf = requestAnimationFrame(draw);

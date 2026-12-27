@@ -86,7 +86,7 @@ export function MenuNav({ page, go, hidden = false }) {
         onClick={() => setOpen(true)}
         aria-label="Open menu"
         aria-expanded={open}
-        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#9B0B38] hover:bg-[#9B0B38] hover:bg-fabric hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6ECE7] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
+        className={`group fixed right-[max(1rem,env(safe-area-inset-right,0px))] top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex h-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-6 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_30px_-12px_rgba(0,0,0,0.35)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-500 hover:border-[#9B0B38] hover:bg-[#9B0B38] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6ECE7] sm:right-6 sm:top-6 ${hidden || open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
       >
         Menu
       </button>
@@ -115,7 +115,7 @@ export function MenuNav({ page, go, hidden = false }) {
             type="button"
             tabIndex={t}
             onClick={() => setOpen(false)}
-            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#9B0B38] hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
+            className="group flex h-12 items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold uppercase tracking-[0.18em] transition-colors hover:border-[#9B0B38] hover:bg-[#9B0B38] hover:text-white"
           >
             <XIcon
               className="h-4 w-4 transition-transform duration-500 group-hover:rotate-90"
@@ -239,7 +239,7 @@ export function MenuNav({ page, go, hidden = false }) {
                 rel="noopener noreferrer"
                 tabIndex={t}
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-[#9B0B38] hover:text-white"
               >
                 <InstagramIcon className="h-[18px] w-[18px]" />
               </a>

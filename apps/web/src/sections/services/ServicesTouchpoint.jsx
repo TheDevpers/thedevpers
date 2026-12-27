@@ -228,7 +228,7 @@ export function ServicesTouchpoint({ contactWith }) {
         {/* the white card (moves from full screen into its slot) */}
         <div
           ref={panel}
-          className="tdp-touch-card absolute z-[3] overflow-hidden bg-[var(--ice)] shadow-[0_30px_80px_-40px_rgba(20,40,50,0.45)]"
+          className="tdp-touch-card absolute z-[3] overflow-hidden bg-white shadow-[0_30px_80px_-40px_rgba(20,40,50,0.45)]"
         >
           <div
             ref={chips}

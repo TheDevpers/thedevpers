@@ -52,7 +52,7 @@ async function drawPackage(track, est, ref) {
   const mono = "'JetBrains Mono', ui-monospace, monospace";
 
   // background + header band
-  g.fillStyle = "#e9f1f5";
+  g.fillStyle = "#ffffff";
   g.fillRect(0, 0, W, H);
   g.fillStyle = "#121214";
   g.fillRect(0, 0, W, 300);
@@ -210,7 +210,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
         onClick={onClose}
         className="tdp-tm-bg absolute inset-0 cursor-default bg-[#121214]/55 backdrop-blur-[6px]"
       />
-      <div className="tdp-tm-panel relative max-h-[94svh] w-full max-w-[560px] overflow-auto rounded-[22px] bg-[var(--ice)] text-[#121214] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)]">
+      <div className="tdp-tm-panel relative max-h-[94svh] w-full max-w-[560px] overflow-auto rounded-[22px] bg-white text-[#121214] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)]">
         {/* the package card */}
         <div className="bg-[#121214] px-6 pb-6 pt-6 text-white sm:px-8">
           <div className="flex items-start justify-between gap-4">
@@ -240,7 +240,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
             Your package
           </h3>
         </div>
-        <div className="h-1 bg-[#9B0B38] bg-fabric" />
+        <div className="h-1 bg-[#9B0B38]" />
         <div className="px-6 pb-6 pt-5 sm:px-8">
           <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.22em] text-[#8F0B36]`}>
             {track.name}
@@ -282,7 +282,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
               type="button"
               onClick={save}
               disabled={busy}
-              className={`${btn} bg-[#121214] text-white hover:bg-[#9B0B38] hover:bg-fabric hover:text-white disabled:opacity-50`}
+              className={`${btn} bg-[#121214] text-white hover:bg-[#9B0B38] hover:text-white disabled:opacity-50`}
             >
               <DownloadIcon className="h-4 w-4" /> {busy ? "Making picture…" : "Save as picture"}
             </button>
@@ -299,7 +299,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
             <button
               type="button"
               onClick={onSend}
-              className={`${btn} bg-[#9B0B38] bg-fabric text-white hover:bg-none hover:bg-[#121214] hover:text-white`}
+              className={`${btn} bg-[#9B0B38] text-white hover:bg-none hover:bg-[#121214] hover:text-white`}
             >
               Send this estimate
             </button>

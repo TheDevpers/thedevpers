@@ -1,7 +1,7 @@
 /* Services page: white card -> photo grid ("Every service, one team"). */
 
 .tdp-touch {
-  background: var(--ice);
+  background: var(--page);
 }
 .tdp-touch-sky {
   /* brand burgundy fading down into the light page */
@@ -12,7 +12,7 @@
     #B3492F 35%,
     #E3B296 45%,
     #F0E5DF 54%,
-    var(--ice) 63%
+    var(--page) 63%
   );
 }
 .tdp-touch-head {
@@ -211,13 +211,13 @@
   transition: opacity 0.8s ease;
 }
 .tdp-film-hands {
-  background: var(--ice); /* glacier white background, black hands */
+  background: var(--page); /* white background, black hands */
 }
 .tdp-film-type {
   background: #0b0b0c;
 }
 .tdp-film-white {
-  background: var(--ice);
+  background: var(--page);
 }
 .tdp-film-hands.on,
 .tdp-film-type.on,

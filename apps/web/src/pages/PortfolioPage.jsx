@@ -13,7 +13,7 @@ export function PortfolioPage({ go }) {
     go("about");
   };
   return (
-    <div data-light="" className="tdp-glacier">
+    <div data-light="" className="tdp-lightpage">
       {/* one background behind the whole page: it stands still while everything scrolls over it */}
       <NodeField className="pinned" light />
       <PortfolioRing go={go} onOpen={openTestimonial} />

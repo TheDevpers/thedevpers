@@ -1,7 +1,7 @@
 /* Contact sheet (home + contact page): sticky title, sliding sheet, form fields. */
 .tdp-ct {
   position: sticky;
-  background: var(--ice); /* the fields stay white */
+  background: var(--page);
   color: #111;
   z-index: 2;
 }
@@ -50,7 +50,7 @@
   position: relative;
   z-index: 2;
   margin-top: -34svh;
-  background: var(--ice);
+  background: var(--page);
   border-top: 1px solid rgba(0, 0, 0, 0.14);
   box-shadow: 0 -30px 60px -40px rgba(0, 0, 0, 0.25);
   padding-bottom: clamp(4rem, 10vh, 7rem);
@@ -194,7 +194,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.9rem;
-  cursor: pointer;
+  cursor: var(--cur-hot), pointer;
 }
 .tdp-ctyn input {
   position: absolute;

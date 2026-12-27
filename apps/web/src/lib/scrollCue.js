@@ -56,7 +56,7 @@ export function initScrollCue() {
     de.classList.toggle("tdp-onsky", !!at && onSky(at, 40));
     el.classList.toggle("lt", lp(innerWidth / 2, innerHeight - 40));
     de.classList.toggle("tdp-light2", lp(innerWidth - 40, 40));
-    de.classList.toggle("tdp-light3", lp(40, 40));
+    de.classList.toggle("tdp-light3", !!at && !!at.closest("[data-light]") && !onSky(at, 40));
     el.classList.toggle("on", show);
   }
   function onS() {

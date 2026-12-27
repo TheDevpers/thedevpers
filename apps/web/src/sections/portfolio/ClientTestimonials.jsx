@@ -41,7 +41,7 @@ function Box({ t, i, onOpen }) {
                 {t.name}
               </span>
             </span>
-            <span className="flex flex-none items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-3 text-[12px] font-medium text-[#121214] backdrop-blur transition-colors group-hover:bg-[#9B0B38] group-hover:bg-fabric group-hover:text-white">
+            <span className="flex flex-none items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-3 text-[12px] font-medium text-[#121214] backdrop-blur transition-colors group-hover:bg-[#9B0B38] group-hover:text-white">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#121214] text-white">
                 <PlayIcon className="ml-[1px] h-3 w-3" />
               </span>
@@ -53,7 +53,7 @@ function Box({ t, i, onOpen }) {
           <span className={`${FONT_MONO} block text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]`}>
             {t.service}
           </span>
-          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#9B0B38] group-hover:bg-[#9B0B38] group-hover:bg-fabric">
+          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/15 text-white transition-colors group-hover:border-[#9B0B38] group-hover:bg-[#9B0B38]">
             <ArrowUpRightIcon className="h-4 w-4" />
           </span>
         </span>

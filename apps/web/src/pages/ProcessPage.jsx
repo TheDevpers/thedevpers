@@ -12,13 +12,13 @@ const TILE = [
   {
     box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
-    icon: "bg-[#9B0B38] bg-fabric text-white",
+    icon: "bg-[#9B0B38] text-white",
   },
-  { box: "bg-[#9B0B38] bg-fabric text-white", sub: "text-white/85", icon: "bg-[#121214] text-white" },
+  { box: "bg-[#9B0B38] text-white", sub: "text-white/85", icon: "bg-[#121214] text-white" },
   {
     box: "bg-[#0f0f11] text-white ring-1 ring-white/10",
     sub: "text-[#A1A1AA]",
-    icon: "bg-[#9B0B38] bg-fabric text-white",
+    icon: "bg-[#9B0B38] text-white",
   },
 ];
 
@@ -50,9 +50,9 @@ export function ProcessPage({ go }) {
           <p
             className={`${FONT_MONO} flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#F6ECE7]`}
           >
-            <span className="h-px w-8 bg-[#9B0B38] bg-fabric" />
+            <span className="h-px w-8 bg-[#9B0B38]" />
             Process
-            <span className="h-px w-8 bg-[#9B0B38] bg-fabric" />
+            <span className="h-px w-8 bg-[#9B0B38]" />
           </p>
           <h1
             className={`${FONT_MONO} mt-6 text-[clamp(2.6rem,9vw,7rem)] font-medium leading-none tracking-tight text-[#FFFFFF]`}

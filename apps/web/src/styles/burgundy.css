@@ -1,38 +1,24 @@
 /*
- * The Devpers burgundy: a dark woven-fabric colour for the logo, buttons, hovers and big accent
- * words, and the blue, burgundy and orange glow behind every black section. No light/pink burgundy anywhere.
- * A faint white and orange sheen sits on the fabric (--sheen); keep it subtle.
+ * The Devpers burgundy: one flat dark colour (#9B0B38) for buttons, hovers and big accent words.
+ * No light/pink burgundy and no texture anywhere.
  *   fill, tag, hover   var(--burg-fill)   always with white text
  *   big words          .tdp-cloth
  *   small text         warm white #F6ECE7 on black, #8F0B36 on white (dark burgundy is unreadable
- *                      at small sizes on black, so small labels sit on a fabric tag instead)
+ *                      at small sizes on black, so small labels sit on a burgundy tag instead)
  */
 /* the background's own colours, left to right; used for accent words and the logo on black */
 :root {
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --tints: linear-gradient(95deg, #2f95d6 0%, #8f82d0 24%, #a5124a 50%, #d42a34 72%, #ff5a1f 100%);
-  --weave: url("../assets/images/brand/fabric.webp");
-  /* glacier white: the background of every light section on the site */
-  --ice: #e9f1f5;
-  --sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 34%),
-    linear-gradient(345deg, rgba(255, 122, 26, 0.15), rgba(255, 122, 26, 0) 42%);
-  --fabric: var(--sheen), var(--weave);
-  --burg-fill: var(--sheen), var(--weave) #9b0b38;
-  --burg-text: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 14%, rgba(255, 255, 255, 0) 42%),
-    linear-gradient(0deg, rgba(255, 122, 26, 0.18) 14%, rgba(255, 122, 26, 0) 46%), var(--weave) #9b0b38;
+  /* the background of every light section on the site */
+  --page: #fff;
+  /* one flat dark burgundy: no texture, no sheen */
+  --burg-fill: #9b0b38;
   --glow: linear-gradient(rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.16)), url("../assets/images/brand/glow.webp");
   /* the glow stays in the lower part of the screen; raise the 54% to let it climb higher */
   --glow-size: cover, 100% 54%;
-  /* the logo: the burgundy weave with tints of the background's blue, lilac and orange */
-  --logo-fill: linear-gradient(
-      100deg,
-      rgba(38, 128, 190, 0.78) 0%,
-      rgba(132, 104, 178, 0.5) 24%,
-      rgba(155, 11, 56, 0) 46%,
-      rgba(155, 11, 56, 0) 60%,
-      rgba(255, 84, 24, 0.82) 100%
-    ),
-    var(--weave) #9b0b38;
+  /* the logo, and "pers" on the home page: blue, lilac, burgundy, orange */
+  --logo-fill: linear-gradient(100deg, #4066a1 0%, #903a75 24%, #9b0b38 46%, #9b0b38 60%, #ed471e 100%);
 }
 
 /* ---------- dark backgrounds ---------- */
@@ -106,7 +92,7 @@ html.tdp-menu-open .tdp-homelogo > span {
   background: var(--logo-fill);
 }
 
-/* ---------- big accent words, cut from the fabric ---------- */
+/* ---------- big accent words ---------- */
 .tdp-ab-h1 span,
 .tdp-ab-h2 span,
 .tdp-ab-cta p span,
@@ -120,7 +106,7 @@ html.tdp-menu-open .tdp-homelogo > span {
 .tdp-mn-link:focus-visible .tdp-mn-word,
 .tdp-mn-link.here .tdp-mn-word {
   color: transparent;
-  background: var(--burg-text);
+  background: var(--burg-fill);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-box-decoration-break: clone;
@@ -136,7 +122,7 @@ html.tdp-menu-open .tdp-homelogo > span {
   box-decoration-break: clone;
 }
 
-/* ---------- small labels: white on a fabric tag ---------- */
+/* ---------- small labels: white on a burgundy tag ---------- */
 .tdp-ab-eyebrow,
 .tdp-mn-eyebrow,
 .tdp-tl-label span,
@@ -160,7 +146,7 @@ html.tdp-menu-open .tdp-homelogo > span {
   stroke-width: 3;
 }
 
-/* ---------- hovers: the fabric, never a lighter colour ---------- */
+/* ---------- hovers: never a lighter colour ---------- */
 .tdp-hovercloth {
   border-radius: 5px;
   transition: box-shadow 0.25s ease;
@@ -195,10 +181,6 @@ html.tdp-menu-open .tdp-homelogo > span {
   text-decoration: underline #9b0b38 3px;
   text-underline-offset: 6px;
 }
-.tdp-brandcur.hot .tdp-brandcur-dot {
-  background: rgba(155, 11, 56, 0.55);
-  box-shadow: 0 0 0 1px #fff;
-}
 .tdp-pc.on .tdp-pc-num {
   -webkit-text-stroke-color: rgba(255, 255, 255, 0.28);
 }
@@ -211,16 +193,11 @@ html.tdp-menu-open .tdp-homelogo > span {
   font-variation-settings: "opsz" 36;
   letter-spacing: -0.025em;
 }
-.tdp-brandcur-tag.tdp-name {
-  font-size: 15px;
-  letter-spacing: 0;
-  padding: 6px 13px 7px;
-}
 /* small, in the footer: plain white next to the burgundy mark */
 .tdp-wordmark .tdp-name {
   color: #fff;
 }
-/* room for the foot of the serif "p", so the fabric fills all of it */
+/* room for the foot of the serif "p", so the colour fills all of it */
 h1.tdp-name .tdp-cloth {
   padding-bottom: 0.3em;
   margin-bottom: -0.3em;
@@ -244,7 +221,9 @@ main .tdp-glow.tdp-glow *,
   font-family: var(--serif) !important;
   font-variation-settings: "opsz" 24;
 }
-main .tdp-glow.tdp-glow :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .tdp-pc-num, .a),
+main
+  .tdp-glow.tdp-glow
+  :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .tdp-pc-num, .a),
 .tdp-foot .tdp-footmark,
 .tdp-mn :is(.tdp-mn-word, .tdp-mn-title),
 .tdp-glow-still.mt-20 :is(h2, h3) {
@@ -261,8 +240,24 @@ main .tdp-glow.tdp-glow :is(h1, h2) {
   line-height: 0.98;
 }
 /* small labels, tags and buttons keep the sans so they stay crisp */
-main .tdp-glow.tdp-glow
-  :is(.tdp-ab-eyebrow, .tdp-wg-eyebrow, .tdp-wg-cat, .tdp-wg-concept, .tdp-wg-ph *, .tdp-ab-pillar li, .tdp-ab-btn, .tdp-tl-label span, .tdp-tl-hint, .tdp-rwph *, .tdp-rwall, button.rounded-full, .uppercase, .uppercase *),
+main
+  .tdp-glow.tdp-glow
+  :is(
+    .tdp-ab-eyebrow,
+    .tdp-wg-eyebrow,
+    .tdp-wg-cat,
+    .tdp-wg-concept,
+    .tdp-wg-ph *,
+    .tdp-ab-pillar li,
+    .tdp-ab-btn,
+    .tdp-tl-label span,
+    .tdp-tl-hint,
+    .tdp-rwph *,
+    .tdp-rwall,
+    button.rounded-full,
+    .uppercase,
+    .uppercase *
+  ),
 main .tdp-glow.tdp-glow .tdp-wg-tabs *,
 .tdp-foot.tdp-glow .uppercase,
 .tdp-foot .tdp-wordmark > span:nth-child(3) > span:nth-child(2),
@@ -272,7 +267,16 @@ main .tdp-glow.tdp-glow .tdp-wg-tabs *,
 }
 
 /* accent words on black: the background's colours (thin letters in plain dark burgundy would vanish) */
-main .tdp-glow :is(.tdp-ab-h1 > span, .tdp-ab-h2 span, .tdp-ab-cta p span, .tdp-wg-title span, .tdp-cloth, .tdp-rwmail:hover),
+main
+  .tdp-glow
+  :is(
+    .tdp-ab-h1 > span,
+    .tdp-ab-h2 span,
+    .tdp-ab-cta p span,
+    .tdp-wg-title span,
+    .tdp-cloth,
+    .tdp-rwmail:hover
+  ),
 .tdp-mn-link:hover .tdp-mn-word,
 .tdp-mn-link:focus-visible .tdp-mn-word,
 .tdp-mn-link.here .tdp-mn-word,
@@ -291,8 +295,8 @@ main .tdp-glow .tdp-name .tdp-name-tint.tdp-name-tint,
 h1 .tdp-cloth.tdp-cloth.tdp-cloth {
   --n: 4;
   --k: 0;
-  background: linear-gradient(95deg, #4a8fd6, #9a7fcf 26%, #b0144a 52%, #e0352f 74%, #ff5a1f) calc(var(--k) / (var(--n) - 1) * 100%) 0 /
-    calc(var(--n) * 100%) 100%;
+  background: linear-gradient(95deg, #4a8fd6, #9a7fcf 26%, #b0144a 52%, #e0352f 74%, #ff5a1f)
+    calc(var(--k) / (var(--n) - 1) * 100%) 0 / calc(var(--n) * 100%) 100%;
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -305,15 +309,9 @@ h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(2) {
 h1 .tdp-cloth.tdp-cloth.tdp-cloth:nth-last-child(1) {
   --k: 3;
 }
-/* the name on the home screen: burgundy into orange across the four letters of "pers" */
+/* the name on Home, on black and on white: the TD logo's gradient across the four letters of "pers" */
 h1.tdp-name .tdp-cloth.tdp-cloth.tdp-cloth {
-  background-image: linear-gradient(95deg, #c01c48, #ff5a1f);
-}
-/* on the white part of Home the name goes back to burgundy fabric */
-html.tdp-light h1.tdp-name .tdp-cloth.tdp-cloth.tdp-cloth {
-  background: var(--burg-fill);
-  -webkit-background-clip: text;
-  background-clip: text;
+  background-image: var(--logo-fill);
 }
 /* the service names floating around the home hero */
 body .tdp-hw {
@@ -321,13 +319,25 @@ body .tdp-hw {
   font-weight: 400;
 }
 /* the serif has smaller letters than the sans: this evens out the reading size of running text */
-main .tdp-glow.tdp-glow :is(p, li, a, .tdp-tl-team, .tdp-rwt .b, .tdp-wg-kind, .tdp-ab-kind, .tdp-ab-values .t),
+main
+  .tdp-glow.tdp-glow
+  :is(p, li, a, .tdp-tl-team, .tdp-rwt .b, .tdp-wg-kind, .tdp-ab-kind, .tdp-ab-values .t),
 .tdp-foot.tdp-glow :is(p, li, a, h4, span),
 .tdp-mn.tdp-glow-still :is(.tdp-mn-text, .tdp-mn-foot a),
 .tdp-glow-still.mt-20 p {
   font-size-adjust: 0.49;
 }
-main .tdp-glow.tdp-glow :is(.tdp-ab-eyebrow, .tdp-wg-eyebrow, .tdp-ab-btn, .tdp-ab-pillar li, .tdp-tl-hint, .uppercase, .tdp-ab-cta p),
+main
+  .tdp-glow.tdp-glow
+  :is(
+    .tdp-ab-eyebrow,
+    .tdp-wg-eyebrow,
+    .tdp-ab-btn,
+    .tdp-ab-pillar li,
+    .tdp-tl-hint,
+    .uppercase,
+    .tdp-ab-cta p
+  ),
 .tdp-foot .tdp-footmark span,
 .tdp-foot .tdp-wordmark span,
 .tdp-foot .uppercase {

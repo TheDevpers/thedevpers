@@ -7,7 +7,7 @@ import { easeInOutCubic } from "../../lib/math.js";
 import { CONTAINER, FONT_DISPLAY, FONT_MONO, HERO_NAME_CLASS } from "../../lib/theme.js";
 import { AboutValues } from "./AboutValues.jsx";
 import { HeroWords } from "./HeroWords.jsx";
-import { drawName, loadFabric, readLetters, sizeCanvas } from "./nameZoom.js";
+import { drawName, readLetters, sizeCanvas } from "./nameZoom.js";
 import { CARD_FOLLOW, SERVICE_IMAGES, layoutServiceCards } from "./serviceCards.js";
 /**
  * Home page scroll story in one sticky stage:
@@ -238,7 +238,6 @@ export function HeroJourney({ playIntro, onDone, go }) {
     let nmIdle = 0;
     let past = false; // scrolled beyond the zoom: nothing here can change any more
     const touch = window.matchMedia("(hover: none)").matches;
-    loadFabric();
     const update = () => {
       raf = 0;
       if (!box || !sec.current) {
@@ -386,8 +385,8 @@ export function HeroJourney({ playIntro, onDone, go }) {
       }
       const lt = cl((g - 0.3) / 0.5);
       const mx = (x, y) => Math.round(x + (y - x) * lt);
-      // About us and What we do: glacier white (--ice, 233 241 245)
-      layer.current.style.background = `rgb(${mx(10, 233)},${mx(11, 241)},${mx(12, 245)})`;
+      // About us and What we do: pure white
+      layer.current.style.background = `rgb(${mx(10, 255)},${mx(11, 255)},${mx(12, 255)})`;
       if (glow.current) {
         glow.current.style.opacity = String(1 - lt);
       }
@@ -1076,7 +1075,7 @@ export function HeroJourney({ playIntro, onDone, go }) {
           style={{
             height: "33%",
             opacity: 0,
-            background: "linear-gradient(var(--ice) 62%,rgba(233,241,245,0))",
+            background: "linear-gradient(var(--page) 62%,rgba(255,255,255,0))",
           }}
         />
         <div

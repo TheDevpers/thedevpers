@@ -51,7 +51,7 @@ export function Footer({ go }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#9B0B38] hover:bg-fabric hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#9B0B38] hover:text-white"
               >
                 <InstagramIcon className="h-[18px] w-[18px]" />
               </a>

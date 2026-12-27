@@ -1,4 +1,4 @@
-/* Our recent works: grid, hover dimming, "Open" cursor circle, CTA words + trail. */
+/* Our recent works: grid, hover dimming, CTA words + trail. */
 .tdp-rwh {
   font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   font-weight: 300;
@@ -47,18 +47,12 @@
   transition:
     opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
-  cursor: pointer;
+  cursor: var(--cur-hot), pointer;
   outline: none;
 }
 .tdp-rwc.in {
   opacity: 1;
   transform: none;
-}
-@media (pointer: fine) {
-  .tdp-rwc,
-  .tdp-rwc * {
-    cursor: none !important;
-  }
 }
 .tdp-rwi {
   position: relative;
@@ -112,7 +106,7 @@
   filter: saturate(0.55);
 }
 .tdp-rwc:focus-visible .tdp-rwi {
-  outline: 2px solid #F6ECE7;
+  outline: 2px solid #f6ece7;
   outline-offset: 4px;
 }
 .tdp-rwt {
@@ -136,59 +130,6 @@
 .tdp-rwc.on .tdp-rwt .b {
   color: #c9c9cc;
 }
-.tdp-rwdot {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: var(--burg-fill);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font:
-    500 1.05rem "Bricolage Grotesque",
-    sans-serif;
-  pointer-events: none;
-  z-index: 45;
-  transition: opacity 0.35s ease;
-}
-.tdp-rwdot span {
-  transform: scale(0);
-  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-.tdp-rwdot {
-  opacity: 0;
-}
-.tdp-rwdot.on {
-  opacity: 1;
-}
-.tdp-rwdot.on span {
-  transform: scale(1);
-}
-.tdp-rwdot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--burg-fill);
-  transform: scale(0);
-  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
-  z-index: -1;
-}
-.tdp-rwdot.on::before {
-  transform: scale(1);
-}
-.tdp-rwdot {
-  background: transparent;
-}
-@media (pointer: coarse) {
-  .tdp-rwdot {
-    display: none;
-  }
-}
 .tdp-rwcta {
   position: relative;
   margin-top: clamp(6rem, 12vw, 11rem);
@@ -208,9 +149,9 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 1.2rem;
-  border: 1px solid #9B0B38;
+  border: 1px solid #9b0b38;
   border-radius: 999px;
-  color: #F6ECE7;
+  color: #f6ece7;
   font:
     500 0.9rem "Bricolage Grotesque",
     sans-serif;
@@ -246,7 +187,7 @@
 }
 .tdp-rwmail:hover,
 .tdp-rwmail:focus-visible {
-  color: #F6ECE7;
+  color: #f6ece7;
   outline: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -274,7 +215,7 @@
 }
 @keyframes tdp-rwch {
   0% {
-    color: #9B0B38;
+    color: #9b0b38;
   }
   100% {
     color: #fff;
@@ -400,6 +341,6 @@
 
 /* live website link on a recent-work card */
 .tdp-rwlink {
-  color: #F6ECE7;
+  color: #f6ece7;
   white-space: nowrap;
 }

@@ -85,7 +85,7 @@ function Choice({ on, onClick, title, hint, right }) {
         <span className="text-[16px] font-semibold tracking-[-0.01em]">{title}</span>
         <span
           className={`flex h-5 w-5 flex-none items-center justify-center rounded-full border transition-colors ${
-            on ? "border-[#9B0B38] bg-[#9B0B38] bg-fabric text-white" : "border-black/20"
+            on ? "border-[#9B0B38] bg-[#9B0B38] text-white" : "border-black/20"
           }`}
         >
           {on && <CheckIcon className="h-3 w-3" strokeWidth={3} />}
@@ -125,7 +125,7 @@ function Toggle({ on, included, onClick, title, hint, price }) {
     >
       <span
         className={`flex h-5 w-5 flex-none items-center justify-center rounded-[6px] border transition-colors ${
-          on || included ? "border-[#9B0B38] bg-[#9B0B38] bg-fabric text-white" : "border-black/25"
+          on || included ? "border-[#9B0B38] bg-[#9B0B38] text-white" : "border-black/25"
         } ${included ? "opacity-50" : ""}`}
       >
         {(on || included) && <CheckIcon className="h-3 w-3" strokeWidth={3} />}
@@ -216,7 +216,7 @@ function Receipt({ est, note, onSend, onReset, onView, waText }) {
         type="button"
         onClick={onSend}
         disabled={empty}
-        className={`group ${empty ? "mt-6" : "mt-2.5"} inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9B0B38] bg-fabric px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40`}
+        className={`group ${empty ? "mt-6" : "mt-2.5"} inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#9B0B38] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40`}
       >
         Send this estimate
         <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -251,7 +251,7 @@ function PhotoCard({ on, onClick, img, title, hint, price }) {
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`group relative block aspect-[16/9] overflow-hidden rounded-[18px] text-left ring-offset-2 ring-offset-[#e9f1f5] transition-[box-shadow] duration-300 sm:aspect-[4/3] ${
+      className={`group relative block aspect-[16/9] overflow-hidden rounded-[18px] text-left ring-offset-2 ring-offset-white transition-[box-shadow] duration-300 sm:aspect-[4/3] ${
         on ? "ring-2 ring-[#9B0B38]" : "ring-0"
       }`}
     >
@@ -265,7 +265,7 @@ function PhotoCard({ on, onClick, img, title, hint, price }) {
       <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
       <span
         className={`absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full transition-all duration-300 ${
-          on ? "scale-100 bg-[#9B0B38] bg-fabric text-white" : "scale-90 bg-white/25 text-transparent"
+          on ? "scale-100 bg-[#9B0B38] text-white" : "scale-90 bg-white/25 text-transparent"
         }`}
       >
         <CheckIcon className="h-4 w-4" strokeWidth={3} />
@@ -476,7 +476,7 @@ export function PriceBuilder({ contactWith }) {
   };
 
   return (
-    <section data-light="" className="relative bg-[var(--ice)] pb-24 pt-20 text-[#121214] sm:pt-28">
+    <section data-light="" className="relative bg-white pb-24 pt-20 text-[#121214] sm:pt-28">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_380px] lg:gap-14 lg:px-8">
         <div ref={wrap} className="relative">
           {/* progress line */}
@@ -532,7 +532,7 @@ export function PriceBuilder({ contactWith }) {
                 <span
                   key={i}
                   className={`h-1 flex-1 rounded-full transition-colors duration-500 ${
-                    i <= active ? "bg-[#9B0B38] bg-fabric" : "bg-black/10"
+                    i <= active ? "bg-[#9B0B38]" : "bg-black/10"
                   }`}
                 />
               ))}
@@ -605,7 +605,7 @@ export function PriceBuilder({ contactWith }) {
                 {!est.total && !est.monthTotal && money(0)}
               </span>
             </span>
-            <span className="flex items-center gap-1.5 rounded-full bg-[#9B0B38] bg-fabric px-4 py-2.5 text-[13px] font-semibold text-white">
+            <span className="flex items-center gap-1.5 rounded-full bg-[#9B0B38] px-4 py-2.5 text-[13px] font-semibold text-white">
               Details <ChevronUpIcon className="h-4 w-4" />
             </span>
           </button>

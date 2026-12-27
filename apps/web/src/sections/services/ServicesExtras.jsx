@@ -65,7 +65,7 @@ export function ServicesExtras({ go, contactWith }) {
   const names = CLIENTS;
   const works = RECENT_WORKS.slice(0, 4);
   return (
-    <section data-light="" className="relative bg-[var(--ice)] pb-24 text-[#121214]">
+    <section data-light="" className="relative bg-white pb-24 text-[#121214]">
       {/* client strip */}
       <div
         className="tdp-marquee overflow-hidden border-y border-black/[0.06] py-7 sm:py-9"
