@@ -33,7 +33,7 @@ export function HomeHero({ go, playIntro }) {
     <div ref={stage} className="hs-open">
       <div className="hs-pin">
         <div ref={screen} className="hs-hero">
-          {shown && <Field kind="grid" />}
+          {shown && <Field kind="nodes" />}
           <div className="absolute inset-0">
             <HeroWords active={shown} stage={screen} frame={nm} floor={row} />
           </div>
