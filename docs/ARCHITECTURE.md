@@ -58,3 +58,7 @@ See `apps/api/README.md`. First endpoint: `POST /api/contact` to replace the mai
 ## Privacy Policy and Terms
 
 `pages/LegalPage.jsx` shows both (`/privacy/`, `/terms/`); the text is in `data/legal.js`. Change it, and its date, when the site changes what it does with information: another host, analytics, a new form service, online payment.
+
+## Partners and testimonials on Home
+
+`sections/home/HomeClients.jsx`, just before Contact: the names come from `CLIENTS` (`data/projects.js`), the cards from `TESTIMONIALS` (`data/testimonials.js`). A client's `video` plays only while their card is hovered (tapped on touch screens); without one the card says it is coming soon. How to add a video: `assets/videos/testimonials/README.md`.

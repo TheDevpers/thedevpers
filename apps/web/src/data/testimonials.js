@@ -1,13 +1,13 @@
 /**
- * Client testimonials (Works page). One entry per client.
+ * Client testimonials (Home and About). One entry per client.
  *
  * To add a real testimonial, fill in:
- *   video  – the client's video, e.g. import bathnroomVideo from "../assets/videos/bathnroom.mp4"
+ *   video  – the client's video, e.g. import bathnroomVideo from "../assets/videos/testimonials/bathnroom.mp4"
  *   quote  – what the client said, in their own words
  *   person – who said it, and role – their job title
  *   photo  – card picture; now a stock photo from assets/images/services/photos, swap in a
  *            real screenshot of the client's project when you have one
- * Until a video is added the pop-up shows "Video testimonial coming soon".
+ * Until a video is added, Home and the pop-up say that it is coming soon.
  * Nothing here is invented: empty fields are simply not shown.
  */
 export const TESTIMONIALS = [
@@ -44,7 +44,7 @@ export const TESTIMONIALS = [
   },
   {
     name: "Junkiri Guest House",
-    photo: "01b", // stock photo (Unsplash) until a real project screenshot is added
+    photo: "09c", // stock photo (Unsplash) until a real project screenshot is added
     service: "Website & Software Development",
     kind: "Guest house website",
     story:

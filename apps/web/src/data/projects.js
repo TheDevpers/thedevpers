@@ -11,7 +11,7 @@ import sahujiBrand from "../assets/images/projects/sahuji-branding.webp";
 import tapari from "../assets/images/projects/tapari-branding.webp";
 import tapariTall from "../assets/images/projects/tapari-branding-tall.webp";
 
-/** Every client we have worked with (the scrolling name strip on the Services page). */
+/** Every client we have worked with (the running name strips on Home and Services). */
 export const CLIENTS = [
   "Bathnroom",
   "Hehsnoozy Media",
