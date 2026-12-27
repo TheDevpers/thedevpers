@@ -6,6 +6,7 @@ import tapariBrand from "../../assets/images/projects/tapari-branding.webp";
 import searchPhoto from "../../assets/images/services/photos/09-seo.jpg";
 import sitePhone from "../../assets/images/home/bathnroom-phone.webp";
 import siteComputer from "../../assets/images/home/bathnroom-computer.webp";
+import { PROCESS_STEPS } from "../../data/process.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
 import { pageHref } from "../../lib/router.js";
@@ -140,30 +141,28 @@ function About({ go }) {
   );
 }
 
-/* ---------- websites: the ball rolls down a tube and bounces off a wheel ---------- */
+/* ---------- websites: the ball rolls down a tube and falls onto the wheel ---------- */
 
 const SLIDE =
-  "M600 62V120A80 80 0 0 1 520 200H190A100 100 0 0 0 190 400H640A100 100 0 0 1 640 600H350A90 90 0 0 0 260 690V735";
+  "M600 62V120A80 80 0 0 1 520 200H190A100 100 0 0 0 190 400H640A100 100 0 0 1 640 600H350A90 90 0 0 0 260 690V850";
 
 function Build({ go }) {
   const ref = useRef(null);
   useScenes(ref, ({ q, wide }) => {
     const box = q(".hs-slide")[0];
-    gsap.fromTo(
-      q(".hs-wheel"),
-      { rotation: 0 },
-      { rotation: 540, ease: "none", scrollTrigger: follow(box, "top 96%", "bottom 4%") },
-    );
     // in from the left, down the tube, off the wheel below and out on the right
     return travel(
       q(".hs-slide .hs-ball")[0],
       () => {
         const [L, R] = edges(box, 700);
-        const wheel = [260, 806]; // on top of the wheel under the tube
+        const r = box.getBoundingClientRect();
+        const k = r.width / 700;
+        const w = document.querySelector(".hs-spin").getBoundingClientRect();
+        const wheel = [(w.left + w.width / 2 - r.left) / k, (w.top - r.top) / k - 30];
         return [
           hop([L, wide ? -40 : 0], [600, 62], wide ? 130 : 40, 1.5),
           along(SLIDE, 6),
-          fall([260, 735], wheel, 0.5),
+          fall([260, 850], wheel, 0.9),
           hop(wheel, [R, wheel[1] - 60], 150, 1.1),
         ];
       },
@@ -199,11 +198,55 @@ function Build({ go }) {
           </Go>
         </div>
       </div>
-      <Stage w={700} h={1020} className="hs-slide">
+      <Stage w={700} h={910} className="hs-slide">
         <Tube d={SLIDE} r={48} w={800} h={910} />
-        <Pinwheel />
         <Ball className="big" />
       </Stage>
+    </section>
+  );
+}
+
+/* ---------- how we work: the wheel stays and spins while the steps go by ---------- */
+
+function Steps({ go }) {
+  const ref = useRef(null);
+  useScenes(ref, ({ q, el }) => {
+    gsap
+      .timeline({ defaults: { ease: "none" }, scrollTrigger: follow(el, "top 60%", "bottom 40%") })
+      .to(q(".hs-wheel"), { rotation: 900 });
+    q(".hs-step").forEach((s) =>
+      gsap.from(s, { opacity: 0.18, ease: "none", scrollTrigger: follow(s, "top 88%", "top 58%") }),
+    );
+  });
+  return (
+    <section ref={ref} className="hs-sec hs-two hs-steps" data-flow="">
+      <div className="hs-text">
+        <p className="hs-eb">How we work</p>
+        <h2>
+          Plan, design, <em>launch</em>
+        </h2>
+        <p>Nothing gets built until you approve it, and you see real progress every week.</p>
+        <ol>
+          {PROCESS_STEPS.map((s) => (
+            <li className="hs-step" key={s.title}>
+              <small>{s.when}</small>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </li>
+          ))}
+        </ol>
+        <Go to="process" go={go}>
+          See the full process
+        </Go>
+      </div>
+      <div className="hs-spin" aria-hidden="true">
+        <span className="hs-mark top">First call</span>
+        <div className="hs-stick">
+          <Pinwheel />
+          <i />
+        </div>
+        <span className="hs-mark end">Live</span>
+      </div>
     </section>
   );
 }
@@ -650,6 +693,7 @@ export function HomeStory({ go }) {
         <About go={go} />
         <Works go={go} />
         <Build go={go} />
+        <Steps go={go} />
         <AnyScreen />
         <Market go={go} />
         <Brand go={go} />

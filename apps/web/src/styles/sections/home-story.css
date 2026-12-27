@@ -564,13 +564,98 @@ html.lenis body {
 .hs-slide {
   z-index: 2;
 }
-.hs-slide .hs-wheel {
-  position: absolute;
-  left: 170px;
-  top: 846px;
-  width: 180px;
-  height: 180px;
+/* ---------- how we work ---------- */
+.hs-steps.hs-steps {
+  align-items: stretch;
+  padding-bottom: 5rem;
+}
+.hs-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hs-step {
+  padding: 8vh 0 0;
+  max-width: 30rem;
+}
+.hs-step small {
+  font-size: 1rem;
+  color: #ff8a5c;
+}
+.hs-step h3 {
+  margin: 0.3rem 0 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1.1;
+}
+.hs-step p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #c9c9ce;
+}
+.hs-spin {
+  position: relative;
+}
+.hs-stick {
+  position: sticky;
+  top: calc(50vh - 11vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22vw;
+}
+.hs-wheel {
+  width: 22vw;
+  height: 22vw;
   will-change: transform;
+}
+.hs-stick i,
+.hs-mark::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 3.2rem;
+  height: 3px;
+  border-radius: 9px;
+  background: #ff8a5c;
+}
+.hs-mark {
+  position: absolute;
+  right: 0;
+  z-index: 1;
+  width: 3.2rem;
+  font-size: 0.95rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.hs-mark.top {
+  top: calc(11vw - 1.9rem);
+}
+.hs-mark.top::before {
+  top: 1.8rem;
+}
+.hs-mark.end {
+  bottom: calc(11vw - 1.9rem);
+}
+.hs-mark.end::before {
+  bottom: 1.8rem;
+}
+@media (max-width: 767px) {
+  .hs-steps.hs-steps {
+    grid-template-columns: 1fr 74px;
+    gap: 1.25rem;
+  }
+  .hs-stick {
+    top: calc(50vh - 37px);
+    height: 74px;
+  }
+  .hs-wheel {
+    width: 74px;
+    height: 74px;
+  }
+  .hs-stick i,
+  .hs-mark {
+    display: none;
+  }
 }
 
 /* ---------- any screen size ---------- */
