@@ -70,7 +70,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
       role="dialog"
       aria-modal="true"
       aria-label={s.title}
-      className={`tdp-cs fixed inset-0 z-[95] overflow-y-auto overscroll-contain bg-white text-[#121214] ${leaving ? "out" : ""}`}
+      className={`tdp-cs fixed inset-0 z-[95] overflow-y-auto overscroll-contain bg-[var(--ice)] text-[#121214] ${leaving ? "out" : ""}`}
       key={index}
     >
       <button

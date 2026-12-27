@@ -52,7 +52,7 @@ async function drawPackage(track, est, ref) {
   const mono = "'JetBrains Mono', ui-monospace, monospace";
 
   // background + header band
-  g.fillStyle = "#f6f3ef";
+  g.fillStyle = "#e9f1f5";
   g.fillRect(0, 0, W, H);
   g.fillStyle = "#121214";
   g.fillRect(0, 0, W, 300);
@@ -210,7 +210,7 @@ export function PackageView({ track, est, refId, onClose, onSend }) {
         onClick={onClose}
         className="tdp-tm-bg absolute inset-0 cursor-default bg-[#121214]/55 backdrop-blur-[6px]"
       />
-      <div className="tdp-tm-panel relative max-h-[94svh] w-full max-w-[560px] overflow-auto rounded-[22px] bg-[#f6f3ef] text-[#121214] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)]">
+      <div className="tdp-tm-panel relative max-h-[94svh] w-full max-w-[560px] overflow-auto rounded-[22px] bg-[var(--ice)] text-[#121214] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.6)]">
         {/* the package card */}
         <div className="bg-[#121214] px-6 pb-6 pt-6 text-white sm:px-8">
           <div className="flex items-start justify-between gap-4">

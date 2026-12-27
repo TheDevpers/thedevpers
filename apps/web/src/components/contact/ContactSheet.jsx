@@ -293,7 +293,7 @@ export function ContactSheet({ go, full = false, prefill }) {
     </label>
   );
   return (
-    <div ref={root} data-light="" className={full ? "tdp-ct" : "tdp-ct ice"}>
+    <div ref={root} data-light="" className="tdp-ct">
       <div className="tdp-ctstage">
         <div className="tdp-ctpad">
           <div className={`${FONT_MONO} tdp-ctlab`}>

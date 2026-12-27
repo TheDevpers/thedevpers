@@ -43,7 +43,7 @@ export function PackagesPage({ contactWith }) {
 
   return (
     <div className="text-[#121214]">
-      <section ref={hero} data-light="" className="relative overflow-hidden bg-white">
+      <section ref={hero} data-light="" className="relative overflow-hidden bg-[var(--ice)]">
         <div
           ref={inner}
           className="mx-auto flex min-h-[92svh] w-full max-w-7xl flex-col justify-center px-4 pb-16 pt-32 sm:px-6 lg:px-8"

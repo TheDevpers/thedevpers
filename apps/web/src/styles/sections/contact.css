@@ -1,14 +1,9 @@
 /* Contact sheet (home + contact page): sticky title, sliding sheet, form fields. */
 .tdp-ct {
   position: sticky;
-  background: #fff;
+  background: var(--ice); /* the fields stay white */
   color: #111;
   z-index: 2;
-}
-/* on Home: glacier white, like the sections above it (the fields stay white) */
-.tdp-ct.ice,
-.tdp-ct.ice .tdp-ctsheet {
-  background: var(--ice);
 }
 .tdp-ctpad {
   padding-left: max(16px, 2.2vw);
@@ -55,7 +50,7 @@
   position: relative;
   z-index: 2;
   margin-top: -34svh;
-  background: #fff;
+  background: var(--ice);
   border-top: 1px solid rgba(0, 0, 0, 0.14);
   box-shadow: 0 -30px 60px -40px rgba(0, 0, 0, 0.25);
   padding-bottom: clamp(4rem, 10vh, 7rem);

@@ -117,7 +117,7 @@ function Toggle({ on, included, onClick, title, hint, price }) {
       aria-pressed={on || included}
       className={`flex w-full items-center gap-4 rounded-[14px] border px-4 py-3.5 text-left transition-[border-color,background-color] duration-300 ${
         included
-          ? "cursor-default border-transparent bg-[#f2f0ec] text-[#8a8a90]"
+          ? "cursor-default border-transparent bg-[#dbe5ea] text-[#66727a]"
           : on
             ? "border-[#9B0B38] bg-[#F8F2EE] text-[#121214]"
             : "border-black/10 bg-white text-[#121214] hover:border-black/30"
@@ -251,7 +251,7 @@ function PhotoCard({ on, onClick, img, title, hint, price }) {
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={`group relative block aspect-[16/9] overflow-hidden rounded-[18px] text-left ring-offset-2 ring-offset-[#f6f3ef] transition-[box-shadow] duration-300 sm:aspect-[4/3] ${
+      className={`group relative block aspect-[16/9] overflow-hidden rounded-[18px] text-left ring-offset-2 ring-offset-[#e9f1f5] transition-[box-shadow] duration-300 sm:aspect-[4/3] ${
         on ? "ring-2 ring-[#9B0B38]" : "ring-0"
       }`}
     >
@@ -476,7 +476,7 @@ export function PriceBuilder({ contactWith }) {
   };
 
   return (
-    <section data-light="" className="relative bg-[#f6f3ef] pb-24 pt-20 text-[#121214] sm:pt-28">
+    <section data-light="" className="relative bg-[var(--ice)] pb-24 pt-20 text-[#121214] sm:pt-28">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_380px] lg:gap-14 lg:px-8">
         <div ref={wrap} className="relative">
           {/* progress line */}
