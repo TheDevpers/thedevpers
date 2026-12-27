@@ -27,10 +27,10 @@ export const SEO = {
     heading: "Our services: websites, apps, marketing & cyber security",
   },
   works: {
-    title: "Our Work — Websites, UI/UX, Logos & Branding Projects | The Devpers",
+    title: "Our Work — Website & Branding Projects | The Devpers",
     description:
-      "See websites, UI/UX designs, logos and branding we have made for businesses in Nepal.",
-    heading: "Our work: websites, UI/UX, logos & branding",
+      "See the websites and branding projects by The Devpers, a web and digital agency in Nepal: Bathnroom, Subha Yatra, HANGR and more.",
+    heading: "Our work: websites & branding",
   },
   process: {
     title: "How We Work — Our Website Design & Development Process | The Devpers",

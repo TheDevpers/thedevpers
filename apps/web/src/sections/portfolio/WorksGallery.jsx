@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { ArrowUpRightIcon, LayoutTemplate, MonitorSmartphone, Palette, PenTool } from "lucide-react";
+import { ArrowUpRightIcon, MonitorSmartphone, Palette } from "lucide-react";
 import { WORKS, WORK_CATEGORIES, linkLabel, projectLink } from "../../data/projects.js";
 
-const ICON = { websites: MonitorSmartphone, uiux: LayoutTemplate, logos: PenTool, branding: Palette };
+const ICON = { websites: MonitorSmartphone, branding: Palette };
 const LABEL = Object.fromEntries(WORK_CATEGORIES.map((c) => [c.id, c.label]));
 
 function Card({ w }) {
   const Icon = ICON[w.category];
-  const live = w.name ? projectLink(w.name) : "";
+  const live = w.category === "websites" ? projectLink(w.name) : "";
   const Tag = live ? "a" : "div";
   return (
     <Tag
       {...(live ? { href: live, target: "_blank", rel: "noopener noreferrer", "aria-label": `${w.name}: visit ${linkLabel(live)} (opens in a new tab)` } : {})}
-      className={`tdp-wg-card group ${w.name ? "" : "soon"}`}
+      className={`tdp-wg-card group ${w.soon ? "soon" : ""}`}
     >
       <span className="tdp-wg-img">
         {w.image ? (
@@ -20,7 +20,7 @@ function Card({ w }) {
         ) : (
           <span className="tdp-wg-ph" aria-hidden="true">
             <Icon strokeWidth={1.5} />
-            <span>{w.name ? "Preview soon" : "Coming soon"}</span>
+            <span>{w.soon ? "In progress" : "Preview soon"}</span>
           </span>
         )}
         <span className="tdp-wg-cat">{LABEL[w.category]}</span>
@@ -28,7 +28,7 @@ function Card({ w }) {
       </span>
       <span className="tdp-wg-meta">
         <span>
-          <span className="tdp-wg-name">{w.name || "In progress"}</span>
+          <span className="tdp-wg-name">{w.name}</span>
           <span className="tdp-wg-kind">{w.kind}</span>
         </span>
         {live && (
@@ -52,7 +52,7 @@ export function WorksGallery() {
         <p className="tdp-wg-eyebrow">Our work</p>
         <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <h1 id="tdp-wg-title" className="tdp-wg-title">
-            Websites, UI/UX, logos <span>&amp; branding.</span>
+            Websites <span>&amp; branding.</span>
           </h1>
           <div className="tdp-wg-tabs" role="tablist" aria-label="Kind of work">
             {tabs.map((t) => {

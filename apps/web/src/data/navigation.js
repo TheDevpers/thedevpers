@@ -52,11 +52,11 @@ export const MENU_ITEMS = [
   {
     label: "Works",
     to: "works",
-    blurb: "Our projects: websites, UI/UX, logos and branding.",
+    blurb: "Our projects: websites and branding.",
     more: {
       title: "Work we are proud of",
-      text: "Websites, UI/UX designs, logos and branding we have made for businesses in Nepal.",
-      points: ["Websites", "UI/UX", "Logos", "Branding"],
+      text: "Websites and brands we have made, and the ones we are working on now.",
+      points: ["Websites", "Branding"],
       photos: ["03-online-stores", "05-ui-ux-design"],
     },
   },

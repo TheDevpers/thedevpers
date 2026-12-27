@@ -12,39 +12,31 @@ export const CLIENTS = [
 /** The kinds of work on the Works page, in the order of the filter buttons. */
 export const WORK_CATEGORIES = [
   { id: "websites", label: "Websites" },
-  { id: "uiux", label: "UI/UX" },
-  { id: "logos", label: "Logos" },
   { id: "branding", label: "Branding" },
 ];
 
 /**
- * Works page gallery. `name: null` is an empty box ("Coming soon") until the project is done.
+ * Works page gallery.
  * `image`: import a real project picture and put it here. `concept: true` = our own concept work.
- * TODO: give the transport client's real name (and add its site to PROJECT_LINKS).
+ * `soon: true` = still being made: remove it (and add the picture) when the project is done.
  */
 export const WORKS = [
   { category: "websites", name: "Bathnroom", kind: "Bathroom products website", image: null },
-  { category: "websites", name: "Transport company", kind: "Transportation business website", image: null },
-  { category: "websites", name: "Lalit Clothing Brand", kind: "Clothing brand store", image: null },
-  { category: "websites", name: "Junkiri Guest House", kind: "Guest house website", image: null },
-  { category: "uiux", name: "HANGR", kind: "Clothing store, 3D fitting room", image: null, concept: true },
-  { category: "uiux", name: "Darta Nepal", kind: "Business-registration learning guide", image: null },
-  { category: "uiux", name: null, kind: "App design", image: null },
-  { category: "logos", name: null, kind: "Logo design", image: null },
-  { category: "logos", name: null, kind: "Logo design", image: null },
-  { category: "logos", name: null, kind: "Logo design", image: null },
-  { category: "branding", name: "Herbsteak", kind: "Brand identity & social media", image: null },
-  { category: "branding", name: null, kind: "Brand identity", image: null },
-  { category: "branding", name: null, kind: "Brand identity", image: null },
+  { category: "websites", name: "Subha Yatra", kind: "Bus, Hiace & jeep booking website", image: null },
+  { category: "websites", name: "Restaurant & Barber CRM", kind: "CRM for restaurants & barber shops", image: null, soon: true },
+  { category: "branding", name: "HANGR", kind: "Clothing brand", image: null, concept: true },
+  { category: "branding", name: "Bathnroom", kind: "Bathroom products brand", image: null },
+  { category: "branding", name: "Restaurant", kind: "Restaurant brand identity", image: null, soon: true },
+  { category: "branding", name: "CRM", kind: "CRM product brand identity", image: null, soon: true },
 ];
 
-/** Home page "Our recent works": the top 5 [name, service, what we made]. */
+/** Home page "Our recent works": the top 5 [name, service, what we made]. Each name once. */
 export const RECENT_WORKS = [
   ["Bathnroom", "Website", "Bathroom products website"],
-  ["Transport company", "Website", "Transportation business website"],
-  ["HANGR", "UI/UX", "Clothing store, 3D fitting room"],
-  ["Darta Nepal", "UI/UX", "Business-registration learning guide"],
-  ["Herbsteak", "Branding", "Brand identity & social media"],
+  ["Subha Yatra", "Website", "Bus, Hiace & jeep booking"],
+  ["HANGR", "Branding", "Clothing brand, our own concept"],
+  ["Restaurant & Barber CRM", "Website", "In progress"],
+  ["Restaurant", "Branding", "In progress"],
 ];
 /** Add a project photo here (same order as above) to replace its placeholder. */
 export const RECENT_WORK_IMAGES = [null, null, null, null, null];
