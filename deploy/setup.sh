@@ -111,7 +111,8 @@ server {
     error_page 404 /404.html;
 
     # www -> plain address (but let the HTTPS certificate check through)
-    if (\$host\$request_uri ~ "^www\.[^/]+/(?!\.well-known/)") {
+    set \$full \$host\$request_uri;
+    if (\$full ~ "^www\.[^/]+/(?!\.well-known/)") {
         return 301 https://$DOMAIN\$request_uri;
     }
 
