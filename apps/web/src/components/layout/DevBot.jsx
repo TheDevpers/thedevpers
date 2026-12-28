@@ -196,7 +196,7 @@ export function DevBot({ page, go, hidden = false }) {
                           onClick={(e) => {
                             e.preventDefault();
                             setOpen(false);
-                            go(k.to);
+                            travel(k);
                           }}
                         >
                           {k.label}

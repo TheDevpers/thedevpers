@@ -32,12 +32,6 @@ export const SEO = {
       "See the websites and branding projects by The Devpers, a web and digital agency in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
     heading: "Our work: websites & branding",
   },
-  process: {
-    title: "How We Work — Our Website Design & Development Process | The Devpers",
-    description:
-      "From the first call to launch and support: how The Devpers plans, designs, builds, tests and looks after your website or app.",
-    heading: "How we design and build your website",
-  },
   about: {
     title: "About Us — The Team Behind The Devpers",
     description:

@@ -1,7 +1,13 @@
 import { PAGES } from "../data/navigation.js";
 
 /** Old page addresses that now live under a new name (keeps shared links working). */
-const ALIASES = { portfolio: "works", stack: "packages", team: "about", "privacy-policy": "privacy" };
+const ALIASES = {
+  portfolio: "works",
+  stack: "packages",
+  team: "about",
+  "privacy-policy": "privacy",
+  process: "home",
+};
 const canon = (v) => {
   const p = ALIASES[v] ?? v;
   return PAGES.includes(p) ? p : null;
@@ -47,8 +53,9 @@ export function getPage() {
   }
   const rest = window.location.pathname.startsWith(ROOT) ? window.location.pathname.slice(ROOT.length) : "";
   const seg = rest.split("/")[0];
-  const page = canon(seg) ?? "home";
-  if (seg && seg !== page && page !== "home") {
+  const known = canon(seg);
+  const page = known ?? "home";
+  if (known && seg !== page) {
     window.history.replaceState(null, "", pageHref(page)); // e.g. /team/ -> /about/
   }
   return page;

@@ -16,4 +16,3 @@ export const BTN = {
   dark: `${BUTTON_BASE} border border-white/15 bg-white/[0.06] text-white backdrop-blur-md hover:bg-white/[0.12]`,
 };
 export const FONT_SERIF = "font-['Instrument_Serif',Georgia,serif]";
-export const FONT_SCRIPT = "font-['Caveat',cursive]";

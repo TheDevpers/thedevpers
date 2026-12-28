@@ -134,11 +134,12 @@ export const seoPages = {
       writeFileSync(join(dist, p, "index.html"), render(base, p, { prefix: "../" }));
     }
     // old addresses that moved: send visitors (and Google) to the new page
-    for (const [from, to] of Object.entries({ team: "about" })) {
+    for (const [from, to] of Object.entries({ team: "about", process: "home" })) {
+      const url = to === "home" ? "../" : `../${to}/`;
       mkdirSync(join(dist, from), { recursive: true });
       writeFileSync(
         join(dist, from, "index.html"),
-        `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>${esc(SEO[to].title)}</title><link rel="canonical" href="${pageUrl(to)}" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content="0; url=../${to}/" /></head><body><a href="../${to}/">${esc(SEO[to].heading)}</a></body></html>\n`,
+        `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><title>${esc(SEO[to].title)}</title><link rel="canonical" href="${pageUrl(to)}" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content="0; url=${url}" /></head><body><a href="${url}">${esc(SEO[to].heading)}</a></body></html>\n`,
       );
     }
     // GitHub Pages shows 404.html for unknown addresses; it may be at any depth, so links are absolute

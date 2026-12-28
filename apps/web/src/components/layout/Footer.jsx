@@ -61,7 +61,7 @@ export function Footer({ go }) {
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">Explore</h4>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_LINKS.slice(0, 4).map((t) => (
+              {FOOTER_LINKS.slice(0, 3).map((t) => (
                 <li key={t.to}>
                   <NavLink
                     to={t.to}
@@ -77,7 +77,7 @@ export function Footer({ go }) {
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">More</h4>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_LINKS.slice(4).map((t) => (
+              {FOOTER_LINKS.slice(3).map((t) => (
                 <li key={t.to}>
                   <NavLink
                     to={t.to}

@@ -13,7 +13,7 @@ import { SERVICES } from "./services.js";
  * always match the pages. Questions about himself and the company are in data/devTalk.js, the pages he can take people to in data/devGo.js. What he doesn't know he passes on to WhatsApp.
  */
 const faq = (start) => FAQ.find((f) => f.q.startsWith(start)).a;
-const page = (label, to) => ({ label, to });
+const page = (label, to, part) => ({ label, to, part });
 const chat = (text) => ({ label: "WhatsApp us", href: whatsapp(text) });
 
 export const HELLO = {
@@ -132,6 +132,13 @@ function answer(question, here) {
     return { text: talk.text, links: talk.links, chips: talk.chips };
   }
 
+  const steps = {
+    text: PROCESS_STEPS.map((p, i) => `${i + 1}. ${p.title} (${p.when})`).join("\n"),
+    links: [page("How we work", "home", "how-we-work"), page("Start a project", "contact")],
+  };
+  if (/\bhow (do |does |can )?(you|we|they|it|devpers) (all )?works?\b/.test(said.join(" "))) {
+    return steps;
+  }
   if (is("price")) {
     const p = kind && PRICES.find((o) => o.id === kind.id);
     if (p) {
@@ -155,9 +162,9 @@ function answer(question, here) {
     return s
       ? {
           text: `${s.title}: ${s.weeks === "Ongoing" ? "ongoing, month by month" : `usually ${s.weeks}`}.`,
-          links: [page("How we work", "process")],
+          links: [page("How we work", "home", "how-we-work")],
         }
-      : { text: faq("How long"), links: [page("How we work", "process")] };
+      : { text: faq("How long"), links: [page("How we work", "home", "how-we-work")] };
   }
   if (said.some((w) => ["phones", "tablet", "tablets", "responsive"].includes(w))) {
     return { text: faq("Will my website work on phones") };
@@ -181,10 +188,7 @@ function answer(question, here) {
     };
   }
   if (is("process")) {
-    return {
-      text: PROCESS_STEPS.map((p, i) => `${i + 1}. ${p.title} (${p.when})`).join("\n"),
-      links: [page("How we work", "process"), page("Start a project", "contact")],
-    };
+    return steps;
   }
   if (is("works")) {
     const names = [...new Set(WORKS.map((w) => w.name))];

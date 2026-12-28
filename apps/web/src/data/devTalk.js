@@ -12,7 +12,7 @@ import { HEADS } from "./team.js";
  * price: true  also answers when the question has a price word in it ("is it expensive?").
  * skill: true  steps aside when the question names a service ("are you good at SEO?").
  */
-const page = (label, to) => ({ label, to });
+const page = (label, to, part) => ({ label, to, part });
 const chat = { label: "WhatsApp us", href: whatsapp("") };
 const US = "devpers|devper|company|agency|team|you|your|business|they|them";
 const list = (a) => `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
@@ -53,7 +53,7 @@ export const TALK = [
     not: "price|much",
     price: true,
     text: "You see the design before we build it, and we show you progress every week, so your feedback goes in along the way. If you want something changed later, just ask: we stay with you after launch too.",
-    links: [page("How we work", "process"), chat],
+    links: [page("How we work", "home", "how-we-work"), chat],
   },
 
   /* ---------- Dev himself ---------- */
@@ -198,7 +198,7 @@ export const TALK = [
       "quality",
     ],
     text: "Yes. We agree the timeline with you before we start, show you real progress every week, and test everything on phones and computers before it goes live. After launch we stay with you to keep it running.",
-    links: [page("How we work", "process")],
+    links: [page("How we work", "home", "how-we-work")],
   },
   {
     when: [
@@ -243,7 +243,7 @@ export const TALK = [
   {
     when: ["guarantee|guaranteed|warranty|promise"],
     text: "We promise clear prices, weekly updates, one person to talk to, and that the finished work is yours. Your quote says exactly what is included.",
-    links: [page("How we work", "process"), page("Terms & Conditions", "terms")],
+    links: [page("How we work", "home", "how-we-work"), page("Terms & Conditions", "terms")],
   },
   {
     when: [
@@ -253,7 +253,7 @@ export const TALK = [
     ],
     skill: true,
     text: "Because you get one team for everything: website, app, branding, marketing and security. You see the price before we start and progress every week, you talk to one person, and you own everything we make.",
-    links: [page("How we work", "process"), page("Start a project", "contact")],
+    links: [page("How we work", "home", "how-we-work"), page("Start a project", "contact")],
   },
   {
     when: ["small|new|startup|tiny business|company|shop|brand", "startup|startups"],

@@ -23,7 +23,7 @@ const PLACES = [
     to: "packages",
   },
   { name: "Contact", words: "contact contacts form quote enquiry", to: "contact" },
-  { name: "Process", words: "process processes steps", to: "process" },
+  { name: "how we work", words: "process processes steps", to: "home", part: "how-we-work" },
   { name: "Works", words: "work works portfolio project projects gallery examples", to: "works" },
   { name: "Services", words: "service services", to: "services" },
   { name: "Home", words: "home homepage main ghar", to: "home" },
@@ -58,7 +58,7 @@ export function move(said, has, kind, here) {
     return { text: "Let's start! Here is the form.", go: { to: "contact" } };
   }
   if (/\bhow (you|we|they) works?\b/.test(line)) {
-    return { text: "Sure! Here is how we work.", go: { to: "process" } };
+    return { text: "Sure! Here is how we work.", go: { to: "home", part: "how-we-work" } };
   }
   const place =
     PLACES.find((p) => p.words.some((w) => said.includes(w))) ??
@@ -89,9 +89,7 @@ export function move(said, has, kind, here) {
   if (/\b(take|bring) (me|us)\b/.test(line) || said.includes("page")) {
     return {
       text: "Happy to! Which page would you like to see?",
-      chips: ["Home", "About us", "Services", "Works", "Process", "Packages", "Contact"].map(
-        (n) => `Open ${n}`,
-      ),
+      chips: ["Home", "About us", "Services", "Works", "Packages", "Contact"].map((n) => `Open ${n}`),
     };
   }
   return null;

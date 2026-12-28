@@ -1,14 +1,4 @@
-export const PAGES = [
-  "home",
-  "about",
-  "services",
-  "works",
-  "process",
-  "packages",
-  "contact",
-  "privacy",
-  "terms",
-];
+export const PAGES = ["home", "about", "services", "works", "packages", "contact", "privacy", "terms"];
 export const NAV_LINKS = [
   {
     label: "Services",
@@ -17,10 +7,6 @@ export const NAV_LINKS = [
   {
     label: "Works",
     to: "works",
-  },
-  {
-    label: "Process",
-    to: "process",
   },
   {
     label: "Packages",
@@ -76,17 +62,6 @@ export const MENU_ITEMS = [
     },
   },
   {
-    label: "Process",
-    to: "process",
-    blurb: "Four simple steps, start to finish.",
-    more: {
-      title: "Four simple steps, start to finish",
-      text: "You always know what is happening: weekly updates, one point of contact, and you own everything we make.",
-      points: ["Let's talk", "Plan & design", "Build & test", "Launch & support"],
-      photos: ["x2-design-system", "02-web-apps"],
-    },
-  },
-  {
     label: "Packages",
     to: "packages",
     blurb: "Build your price in a minute.",
@@ -122,7 +97,6 @@ export const FOOTER_LINKS = [
   { label: "About us", to: "about" },
   { label: "Services", to: "services" },
   { label: "Works", to: "works" },
-  { label: "Processes", to: "process" },
   { label: "Packages", to: "packages" },
   { label: "Contact", to: "contact" },
 ];

@@ -219,7 +219,7 @@ function Steps({ go }) {
     );
   });
   return (
-    <section ref={ref} className="hs-sec hs-two hs-steps" data-flow="">
+    <section ref={ref} id="how-we-work" className="hs-sec hs-two hs-steps" data-flow="">
       <div className="hs-text">
         <p className="hs-eb">How we work</p>
         <h2>
@@ -235,8 +235,8 @@ function Steps({ go }) {
             </li>
           ))}
         </ol>
-        <Go to="process" go={go}>
-          See the full process
+        <Go to="contact" go={go}>
+          Start with a free call
         </Go>
       </div>
       <div className="hs-spin" aria-hidden="true">

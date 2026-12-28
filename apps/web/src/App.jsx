@@ -13,7 +13,6 @@ import { HomePage } from "./pages/HomePage.jsx";
 import { LegalPage } from "./pages/LegalPage.jsx";
 import { PackagesPage } from "./pages/PackagesPage.jsx";
 import { PortfolioPage } from "./pages/PortfolioPage.jsx";
-import { ProcessPage } from "./pages/ProcessPage.jsx";
 import { TeamPage } from "./pages/TeamPage.jsx";
 import { ServicesPage } from "./pages/ServicesPage.jsx";
 /** Is the visitor looking at a white part of the page? (the middle of the screen decides) */
@@ -170,7 +169,6 @@ export function App() {
             home: <HomePage go={g} contactWith={c} playIntro={!a} />,
             services: <ServicesPage go={g} contactWith={c} />,
             works: <PortfolioPage go={g} contactWith={c} />,
-            process: <ProcessPage go={g} />,
             packages: <PackagesPage go={g} contactWith={c} />,
             about: <TeamPage go={g} contactWith={c} />,
             contact: <ContactSheet go={g} full={true} prefill={u} />,

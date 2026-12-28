@@ -69,7 +69,6 @@ html.tdp-menu-open .tdp-homelogo > span {
 .tdp-cloth,
 .tdp-rwmail:hover,
 .tdp-rwmail:focus-visible,
-.tdp-pc.on .tdp-pc-num,
 .tdp-mn-link:hover .tdp-mn-word,
 .tdp-mn-link:focus-visible .tdp-mn-word,
 .tdp-mn-link.here .tdp-mn-word {
@@ -149,9 +148,6 @@ html.tdp-menu-open .tdp-homelogo > span {
   text-decoration: underline #9b0b38 3px;
   text-underline-offset: 6px;
 }
-.tdp-pc.on .tdp-pc-num {
-  -webkit-text-stroke-color: rgba(255, 255, 255, 0.28);
-}
 
 /* ---------- the name "The Devpers": the serif, wherever it stands as a label ---------- */
 .tdp-name.tdp-name,
@@ -191,7 +187,7 @@ main .tdp-glow.tdp-glow *,
 }
 main
   .tdp-glow.tdp-glow
-  :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .tdp-pc-num, .a),
+  :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .a),
 .tdp-foot.tdp-glow .tdp-footmark :is(text, tspan),
 .tdp-mn :is(.tdp-mn-word, .tdp-mn-title),
 .tdp-glow-still.mt-20 :is(h2, h3) {
@@ -259,7 +255,7 @@ main .tdp-glow .tdp-name .tdp-name-tint.tdp-name-tint,
 .tdp-name-tint {
   background-image: linear-gradient(95deg, #c01c48, #ff5a1f);
 }
-/* "pers" on the home screen and "WORK" on Process are separate letters: one blend runs across them */
+/* "pers" in big headings is made of separate letters: one blend runs across them */
 h1 .tdp-cloth.tdp-cloth.tdp-cloth {
   --n: 4;
   --k: 0;

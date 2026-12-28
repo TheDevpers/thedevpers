@@ -11,7 +11,7 @@
 ```
 main.jsx                 entry: mounts <App/>, loads styles, starts the scroll cue
 App.jsx                  page state, hash routing, page transition, footer
-pages/                   one file per page (Home, Services, Works, Process, Packages — Tech Stack now lives inside Packages)
+pages/                   one file per page (Home, Services, Works, Packages — Tech Stack now lives inside Packages)
 sections/
   home/                  HomeHero (first screen), HomeStory (the scroll scenes),
                          story/art.jsx (tubes, ring, wheel, ball), story/motion.js (GSAP + Lenis)
@@ -49,7 +49,7 @@ With "reduce motion" switched on nothing moves and everything is still readable.
 - Components: PascalCase files, named exports. Data/helpers: camelCase `.js`.
 - Shared class strings and colours live in `lib/theme.js` (e.g. `FONT_DISPLAY`, `BTN`, `CONTAINER`).
 - Respect `prefers-reduced-motion` in every animation.
-- Some older components (Portfolio, Process, Packages, Tech Stack internals) still use short
+- Some older components (Portfolio, Packages, Tech Stack internals) still use short
   variable names from the original build; tidy them when those pages are reworked.
 
 ## Backend (planned) — `apps/api`

@@ -18,13 +18,15 @@ export const LIMITS = {
  * React already escapes text on the page, so nothing typed here can run as code on the site.
  */
 export function clean(value, max = 500) {
-  return String(value ?? "")
-    .normalize("NFC")
-    // eslint-disable-next-line no-control-regex
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "")
-    .replace(/\r\n?/g, "\n")
-    .trim()
-    .slice(0, max);
+  return (
+    String(value ?? "")
+      .normalize("NFC")
+      // eslint-disable-next-line no-control-regex
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩]/g, "")
+      .replace(/\r\n?/g, "\n")
+      .trim()
+      .slice(0, max)
+  );
 }
 
 /**
