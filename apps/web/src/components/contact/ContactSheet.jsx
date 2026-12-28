@@ -18,7 +18,7 @@ import { FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
 export function ContactSheet({ go, full = false, prefill }) {
   const root = useRef(null);
   const prefillText = typeof prefill === "string" ? prefill : prefill?.message || "";
-  const quote = typeof prefill === "object" ? prefill?.quote || null : null; // from the price calculator
+  const quote = typeof prefill === "object" ? prefill?.quote || null : null; // from Dev's questions on Packages
   const [sv, setSv] = useState(() => {
     // the button that opened Contact says which services it's about
     const given = (prefill?.needs || []).filter((n) =>

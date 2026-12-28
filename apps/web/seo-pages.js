@@ -61,7 +61,7 @@ function schema() {
   return `<script type="application/ld+json">${JSON.stringify(org).replace(/</g, "\\u003c")}</script>`;
 }
 
-/** The About page's Q&A, for Google. */
+/** The Services page's Q&A, for Google. */
 function faqSchema() {
   const data = {
     "@context": "https://schema.org",
@@ -101,7 +101,7 @@ function head(page, { index = true } = {}) {
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
     `<meta name="twitter:image" content="${SITE_URL}og-image.png" />`,
     page === "home" ? schema() : "",
-    page === "about" ? faqSchema() : "",
+    page === "services" ? faqSchema() : "",
   ].join("\n    ");
 }
 

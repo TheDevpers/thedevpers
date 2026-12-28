@@ -30,7 +30,7 @@ export const MENU_ITEMS = [
     more: {
       title: "One team for everything tech",
       text: "Three heads lead specialist teams for websites, apps, marketing and security, all working together for your business.",
-      points: ["The team", "Our stories", "Client testimonials", "Q&A"],
+      points: ["The team", "Our stories", "Client testimonials"],
       photos: ["x5-team", "05c"],
     },
   },
@@ -46,6 +46,7 @@ export const MENU_ITEMS = [
         "Mobile apps & UI/UX",
         "Digital marketing & SEO",
         "Cyber security & cloud",
+        "Q&A",
       ],
       photos: ["01-business-websites", "08-cyber-security"],
     },
@@ -64,11 +65,11 @@ export const MENU_ITEMS = [
   {
     label: "Packages",
     to: "packages",
-    blurb: "Build your price in a minute.",
+    blurb: "Get a rough price in a minute.",
     more: {
-      title: "Clear prices, no surprises",
-      text: "Pick what you need and see the price straight away, for websites, marketing and security.",
-      points: ["Website & software", "Digital marketing", "Cyber security"],
+      title: "What will it cost? Ask Dev",
+      text: "Answer a few easy questions and get a rough price. For the full price, talk to us in person.",
+      points: ["Website or app", "Branding", "Marketing", "Security"],
       photos: ["x3-analytics", "07-digital-marketing"],
     },
   },

@@ -446,7 +446,7 @@
 }
 .tdp-ctquote li span:last-child {
   color: #fff;
-  white-space: nowrap;
+  text-align: right;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.8rem;
 }

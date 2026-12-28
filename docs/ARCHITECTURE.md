@@ -11,7 +11,7 @@
 ```
 main.jsx                 entry: mounts <App/>, loads styles, starts the scroll cue
 App.jsx                  page state, hash routing, page transition, footer
-pages/                   one file per page (Home, Services, Works, Packages — Tech Stack now lives inside Packages)
+pages/                   one file per page (Home, Services, Works, Packages)
 sections/
   home/                  HomeHero (first screen), HomeStory (the scroll scenes),
                          story/art.jsx (tubes, ring, wheel, ball), story/motion.js (GSAP + Lenis)
@@ -21,12 +21,13 @@ components/
   layout/                Intro (loading screen), MenuNav (navbar; Menu button + menu on phones), DevBot (Dev the robot helper; his answers come from data/dev.js, no server or outside AI), HomeLogo, PageCurtain, Footer, FooterMark (the big outlined name with Dev and the ball on it)
   contact/               ContactSheet (used on Home and as the Contact page)
   brand/                 BrandMark + brand PNG assets
-  (packages UI lives in sections/packages: service cards, type pop-up, slingshot tech stack)
+  (sections/packages/AskPrice.jsx: Dev asks questions and shows a rough price; questions and prices in data/estimate.js)
   mockups/               Laptop / phone / tablet screen mockups used by Portfolio
   ui/                    NavLink, Eyebrow, CtaBanner, TiltCard
 hooks/                   useInView, useMediaQuery, useScrollProgress, useScrambleText,
                          useCanvas, useStackedSections
 data/                    all copy and lists (services, projects, packages, process, tech, navigation)
+components/dev/          Dev on the pages: DevHost (stands and reacts), DevWalk (rolls his ball), moves.js (his moves)
 lib/                     theme tokens, math helpers, router helper, scroll cue
 styles/                  global.css (Tailwind + keyframes) + layout/ + sections/ CSS
 assets/                  brand PNGs, service photos, project photo slot

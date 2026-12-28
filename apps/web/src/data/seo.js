@@ -41,7 +41,7 @@ export const SEO = {
   packages: {
     title: "Packages & Pricing — Website, Marketing & Security Plans in Nepal | The Devpers",
     description:
-      "Clear prices for websites, apps, digital marketing and cyber security in Nepal. Build your own package and see the cost straight away.",
+      "What does a website, online store, CRM, SaaS, app or brand cost in Nepal? Answer a few quick questions and get a rough price in a minute.",
     heading: "Packages and pricing",
   },
   contact: {

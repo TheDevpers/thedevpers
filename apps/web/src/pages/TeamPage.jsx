@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   AboutBrand,
-  AboutFAQ,
+  AboutEnd,
   AboutIntro,
   AboutStories,
   AboutWhatWeDo,
@@ -16,7 +16,6 @@ const PARTS = [
   { id: "the-team", label: "The team" },
   { id: "our-stories", label: "Our stories" },
   { id: "client-testimonials", label: "Client testimonials" },
-  { id: "qa", label: "Q&A" },
 ];
 
 /** Other pages ask to open a client's testimonial here (e.g. a click on the Works ring). */
@@ -24,7 +23,7 @@ export const OPEN_TESTIMONIAL_KEY = "tdp-open-testimonial";
 
 /**
  * About us: a list of titles on the left (a bar along the top on smaller screens) and,
- * on plain black, who we are, the team, our stories, client testimonials and Q&A.
+ * on plain black, who we are, the team, our stories and client testimonials.
  */
 export function TeamPage({ go, contactWith }) {
   const [here, setHere] = useState(PARTS[0].id);
@@ -125,13 +124,18 @@ export function TeamPage({ go, contactWith }) {
             className="tdp-abx-tm relative pb-24 pt-24 text-white sm:pt-28"
           />
         </div>
-        <div id="qa" className="tdp-abx-part">
-          <AboutFAQ go={go} />
+        <div className="tdp-abx-part">
+          <AboutEnd go={go} />
         </div>
       </div>
 
       {open !== null && (
-        <TestimonialModal index={open} onClose={() => setOpen(null)} onPick={setOpen} contactWith={contactWith} />
+        <TestimonialModal
+          index={open}
+          onClose={() => setOpen(null)}
+          onPick={setOpen}
+          contactWith={contactWith}
+        />
       )}
     </div>
   );

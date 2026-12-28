@@ -231,8 +231,8 @@ export const TALK = [
       "hidden fees|fee|cost|costs|charges",
     ],
     price: true,
-    text: "Our prices are fair and clear. You pick only the parts you need, you see the price straight away, and there are no hidden fees. Tell the team your budget and they will suggest the best plan for it.",
-    links: [page("Build your price", "packages"), chat],
+    text: "Our prices are fair, and there are no hidden fees. You can get a rough price on the Packages page. Tell the team your budget and they will suggest the best plan and give you the full price.",
+    links: [page("Get a rough price", "packages"), chat],
   },
   {
     when: ["payment|installment|installments|advance|deposit", "how pay"],
@@ -259,7 +259,7 @@ export const TALK = [
     when: ["small|new|startup|tiny business|company|shop|brand", "startup|startups"],
     skill: true,
     text: "Yes, any size is welcome. You can start small with only what you need now, and add more when your business grows.",
-    links: [page("Build your price", "packages"), page("Start a project", "contact")],
+    links: [page("Get a rough price", "packages"), page("Start a project", "contact")],
   },
   {
     when: ["who work|works|build|make|handle|do|design my|our|project|website|app"],

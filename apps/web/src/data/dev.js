@@ -2,7 +2,7 @@ import { EMAIL, PHONES_TEXT, whatsapp } from "./contact.js";
 import { move } from "./devGo.js";
 import { ABOUT_ME, ABOUT_US, TALK } from "./devTalk.js";
 import { FAQ } from "./faq.js";
-import { CURRENCY, TRACKS } from "./pricing.js";
+import { KINDS as PRICED, range, rangeText } from "./estimate.js";
 import { PROCESS_STEPS } from "./process.js";
 import { WORKS } from "./projects.js";
 import { SERVICES } from "./services.js";
@@ -34,11 +34,11 @@ export const FIRST = [
   STARTERS[3],
 ];
 
-// [title in SERVICES, words people use, name in the price list]
+// [title in SERVICES, words people use]
 const KINDS = [
-  ["Online Stores", "store shop ecommerce e-commerce shopping pasal", "store"],
-  ["Mobile Apps", "mobile android iphone ios app apps", "mobile"],
-  ["Web Apps", "webapp software dashboard portal crm system", "webapp"],
+  ["Online Stores", "store shop ecommerce e-commerce shopping pasal"],
+  ["Mobile Apps", "mobile android iphone ios app apps"],
+  ["Web Apps", "webapp software dashboard portal crm system"],
   ["SEO", "seo google ranking rank search"],
   ["Digital Marketing", "marketing ads advertising facebook instagram social tiktok boost"],
   ["Cyber Security", "security secure hack hacked cyber safe ssl"],
@@ -46,15 +46,14 @@ const KINDS = [
   ["UI & UX Design", "ui ux figma screens"],
   ["Animation & Motion", "animation animated motion"],
   ["Video Editing", "video videos editing reel reels edit"],
-  ["Business Websites", "website websites site web webpage", "business"],
-].map(([title, words, id]) => ({
+  ["Business Websites", "website websites site web webpage"],
+].map(([title, words]) => ({
   service: SERVICES.find((s) => s.title === title),
   words: words.split(" "),
-  id,
 }));
 
-const PRICES = TRACKS[0].steps[0].options;
-const rs = (n) => `${CURRENCY} ${n.toLocaleString("en-IN")}`;
+const PRICES = PRICED.filter((k) => k.words).map((k) => ({ ...k, words: k.words.split(" ") }));
+const rough = (k) => rangeText(k, range(k));
 
 const WORDS = {
   price:
@@ -140,22 +139,20 @@ function answer(question, here) {
     return steps;
   }
   if (is("price")) {
-    const p = kind && PRICES.find((o) => o.id === kind.id);
+    // the exact word first ("crm"), then with spelling mistakes; "website" only when nothing else fits
+    const fits = (test) => PRICES.filter((k) => k.words.some(test));
+    const web = /\bweb[- ]?apps?\b/.test(said.join(" ")) && PRICES.find((k) => k.id === "webapp");
+    const found = [...fits((w) => said.includes(w)), ...fits((w) => has([w]))];
+    const p = web || (found.find((k) => k.id !== "business") ?? found[0]);
     if (p) {
       return {
-        text: `${p.name}: from about ${rs(p.base)}. That is a starting estimate for a small one; the final quote is agreed before we start.`,
-        links: [page("Build your price", "packages")],
-      };
-    }
-    if (kind || is("brand")) {
-      return {
-        text: "That depends on what you need. Pick the parts on our Packages page, or send us a message for a free quote.",
-        links: [page("Build your price", "packages"), chat(question)],
+        text: `${p.name}: a small one is about ${rough(p)}. That is only an estimate. For the full price, talk to my team in person.`,
+        links: [page("Get a rough price", "packages"), chat(question)],
       };
     }
     return {
-      text: `Starting estimates:\n${PRICES.map((o) => `${o.name}: ${rs(o.base)}`).join("\n")}`,
-      links: [page("Build your price", "packages")],
+      text: "It depends on what you need. Answer a few quick questions on the Packages page and I show you a rough price. For the full price, talk to my team in person.",
+      links: [page("Get a rough price", "packages"), chat(question)],
     };
   }
   if (is("time")) {
@@ -178,7 +175,7 @@ function answer(question, here) {
   if (s) {
     return {
       text: `${s.title}. ${s.desc}`,
-      links: [page("All services", "services"), page("Build your price", "packages")],
+      links: [page("All services", "services"), page("Get a rough price", "packages")],
     };
   }
   if (is("human")) {

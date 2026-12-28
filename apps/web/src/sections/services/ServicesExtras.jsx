@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { ArrowRightIcon } from "lucide-react";
+import { DevWalk } from "../../components/dev/DevWalk.jsx";
 import { CLIENTS, RECENT_WORKS } from "../../data/projects.js";
 import { useInView } from "../../hooks/useInView.js";
 import { FONT_MONO } from "../../lib/theme.js";
@@ -66,6 +67,17 @@ export function ServicesExtras({ go, contactWith }) {
   const works = RECENT_WORKS.slice(0, 4);
   return (
     <section data-light="" className="relative bg-white pb-24 text-[#121214]">
+      {/* Dev walks along the top of the client strip */}
+      <DevWalk
+        className="light mx-auto h-[190px] w-full sm:h-[230px]"
+        size={(w) => (w < 700 ? 0.3 : 0.38)}
+        lines={[
+          "Websites, apps, logos... we do it all.",
+          "One team. And one ball.",
+          "These are some of our clients.",
+          "Questions? The answers are further down.",
+        ]}
+      />
       {/* client strip */}
       <div
         className="tdp-marquee overflow-hidden border-y border-black/[0.06] py-7 sm:py-9"

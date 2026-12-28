@@ -503,7 +503,34 @@
   padding-right: clamp(16px, 4vw, 40px) !important;
 }
 
-/* Q&A */
+/* Dev on the lines of the page (components/dev) */
+.tdp-ab-walk {
+  height: 200px;
+  margin-top: 1.5rem;
+}
+.tdp-ab-walk + .tdp-ab-values {
+  margin-top: 0;
+}
+.tdp-ab-dev.tdp-ab-dev {
+  width: 230px;
+  height: 200px;
+  margin-left: auto;
+}
+.tdp-ab-dev + :is(.tdp-ab-faqlist, .tdp-ab-cta) {
+  margin-top: 0;
+}
+@media (min-width: 900px) {
+  /* next to the heading */
+  .tdp-ab-faq .tdp-ab-dev {
+    margin-top: -130px;
+  }
+}
+
+/* Q&A (at the end of Services) */
+.tdp-ab-faq {
+  background: var(--dark);
+  z-index: 1;
+}
 .tdp-ab-faqlist {
   margin-top: clamp(32px, 5vh, 48px);
   border-top: 1px solid rgba(255, 255, 255, 0.12);

@@ -7,7 +7,6 @@
 @import "./layout/footer.css";
 @import "./sections/contact.css";
 @import "./sections/services-touch.css";
-@import "./sections/price-builder.css";
 @import "./sections/team-diagram.css";
 @import "./sections/node-field.css";
 @import "./sections/works-gallery.css";
@@ -17,4 +16,5 @@
 @import "./burgundy.css";
 @import "./sections/home-story.css";
 @import "./sections/home-clients.css";
+@import "./sections/packages.css";
 @import "./sections/works-light.css";

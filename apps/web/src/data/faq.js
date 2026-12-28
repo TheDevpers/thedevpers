@@ -1,7 +1,7 @@
 import { PHONES_TEXT } from "./contact.js";
 
 /**
- * About us → Q&A: what clients usually ask before they start. Also sent to Google as an FAQ
+ * Services → Q&A: what clients usually ask before they start. Also sent to Google as an FAQ
  * (seo-pages.js), so keep the answers true to how we work. Edit freely.
  */
 export const FAQ = [
@@ -19,7 +19,7 @@ export const FAQ = [
   },
   {
     q: "How much does a website cost?",
-    a: "It depends on what you need. On our Packages page you can pick the parts you want and see the price straight away. There are no hidden fees, and we tell you the full cost before any work starts.",
+    a: "It depends on what you need. Answer a few quick questions on our Packages page and you see a rough price in less than a minute. For the full price, talk to us in person: it is free, and we agree it with you before any work starts.",
   },
   {
     q: "Do I own my website and code?",

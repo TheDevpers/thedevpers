@@ -2,19 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  PlusIcon,
   Code2,
   Megaphone,
   Palette,
   ShieldCheck,
 } from "lucide-react";
 import { VALUES } from "../../data/home.js";
-import { FAQ } from "../../data/faq.js";
 import { TESTIMONIALS } from "../../data/testimonials.js";
+import { DevHost } from "../../components/dev/DevHost.jsx";
+import { DevWalk } from "../../components/dev/DevWalk.jsx";
 import { pageHref } from "../../lib/router.js";
 
 /** Adds "in" to every [data-rv] inside the section once it scrolls into view. */
-function useReveal() {
+export function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
     const els = ref.current ? [...ref.current.querySelectorAll("[data-rv]")] : [];
@@ -66,6 +66,16 @@ export function AboutIntro() {
           A web and digital agency from Nepal. We design, build, market and protect businesses online, so
           owners can focus on running the business while we look after everything tech.
         </p>
+        <DevWalk
+          className="tdp-ab-walk"
+          size={(w) => (w < 700 ? 0.27 : 0.34)}
+          lines={[
+            "I am Dev. I work here too!",
+            "We code, create and elevate. I roll the ball.",
+            "Scroll down to meet the team.",
+            "Click me, I like to jump.",
+          ]}
+        />
         <ol className="tdp-ab-values">
           {VALUES.map((v, i) => (
             <li key={v.word} data-rv="" style={{ "--d": `${0.15 + i * 0.12}s` }}>
@@ -241,56 +251,26 @@ export function AboutStories({ go }) {
   );
 }
 
-/** Q&A: what clients usually ask; an answer opens only when its question is clicked (one at a time). */
-export function AboutFAQ({ go }) {
+/** The end of the page: Dev and two buttons. He is glad when the mouse is on one of them. */
+export function AboutEnd({ go }) {
   const ref = useReveal();
-  const [open, setOpen] = useState(-1); // all closed until a question is clicked
+  const dev = useRef(null);
+  const glad = () => dev.current.do("cheer");
   return (
-    <section ref={ref} className="tdp-ab tdp-ab-faq" aria-labelledby="tdp-ab-faq">
+    <section ref={ref} className="tdp-ab tdp-ab-end" aria-label="Start a project">
       <div className="tdp-ab-wrap">
-        <div className="tdp-ab-head">
-          <p className="tdp-ab-eyebrow" data-rv="">
-            Q&amp;A
-          </p>
-          <h2 id="tdp-ab-faq" className="tdp-ab-h2" data-rv="">
-            Questions clients ask us <span>before they start.</span>
-          </h2>
-        </div>
-        <ul className="tdp-ab-faqlist">
-          {FAQ.map((f, i) => {
-            const on = open === i;
-            return (
-              // open/closed is an attribute, not a class: the class list also holds the scroll fade-in ("in")
-              <li key={f.q} data-open={on ? "true" : "false"} data-rv="" style={{ "--d": `${Math.min(i, 5) * 0.06}s` }}>
-                <h3>
-                  <button
-                    type="button"
-                    aria-expanded={on}
-                    aria-controls={`tdp-faq-${i}`}
-                    id={`tdp-faqq-${i}`}
-                    onClick={() => setOpen(on ? -1 : i)}
-                  >
-                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="q">{f.q}</span>
-                    <span className="i" aria-hidden="true">
-                      <PlusIcon strokeWidth={2.5} />
-                    </span>
-                  </button>
-                </h3>
-                <div id={`tdp-faq-${i}`} role="region" aria-labelledby={`tdp-faqq-${i}`} className="tdp-ab-ans">
-                  <div>
-                    <p>{f.a}</p>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <DevHost
+          api={dev}
+          className="tdp-ab-dev"
+          size={0.36}
+          hello="So, what is your story?"
+          lines={["I like you already!", "My team is nice too. Write to them!", "Shall we build something?"]}
+        />
         <div className="tdp-ab-cta" data-rv="">
           <p>
             Have a story to tell? <span>Let's build your brand.</span>
           </p>
-          <div className="tdp-ab-ctabtns">
+          <div className="tdp-ab-ctabtns" onMouseEnter={glad}>
             <PageLink to="contact" go={go} className="tdp-ab-btn">
               Start a project
               <span>

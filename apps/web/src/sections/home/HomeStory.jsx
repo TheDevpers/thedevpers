@@ -194,7 +194,7 @@ function Build({ go }) {
             All services
           </Go>
           <Go to="packages" go={go} solid>
-            See prices
+            Get a rough price
           </Go>
         </div>
       </div>
