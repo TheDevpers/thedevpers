@@ -1,3 +1,5 @@
+import { whatsapp } from "./contact.js";
+
 /**
  * The questions and rough prices of the Packages page (sections/packages/AskPrice.jsx).
  *
@@ -7,6 +9,7 @@
  * GROUPS -> kinds. A kind: from (the smallest one, in rupees), per ("month" or nothing), time, words
  * (how people ask Dev for it) and its questions. A question's options have `add`: how much more it
  * makes the price (0.5 = half more). `many: true` = pick any number of them.
+ * `art` = a small drawing (sections/packages/LogoArt.jsx).
  */
 export const CURRENCY = "Rs.";
 
@@ -15,6 +18,8 @@ const MKT = "Digital Marketing";
 const SEC = "Cyber Security";
 
 const o = (name, add = 0, hint = "") => ({ name, add, hint });
+
+const logo = (art, ...rest) => ({ ...o(...rest), art });
 
 /* ---------- questions that more than one kind asks ---------- */
 const PAGES = {
@@ -320,12 +325,15 @@ export const GROUPS = [
         words: "logo logos",
         questions: [
           {
-            ask: "What kind of logo?",
+            ask: "Which type of logo?",
             options: [
-              o("The name, drawn well"),
-              o("A symbol", 0.2),
-              o("Both together", 0.3),
-              o("You decide", 0.15),
+              logo("word", "Wordmark", 0, "Your name, drawn well."),
+              logo("letters", "Letters", 0.05, "Only your initials."),
+              logo("symbol", "Symbol", 0.2, "A small picture."),
+              logo("both", "Combined", 0.3, "Symbol and name together."),
+              logo("emblem", "Emblem", 0.4, "The name inside a badge."),
+              logo("mascot", "Mascot", 0.9, "A character of your own."),
+              o("Not sure, you decide", 0.2, "We look at your business and suggest one."),
             ],
           },
           {
@@ -586,3 +594,37 @@ export function range(kind, picks = []) {
 /** "Rs. 25,000 – 40,000", and " a month" when it is paid monthly. */
 export const rangeText = (kind, [low, high]) =>
   `${CURRENCY} ${num(low)} – ${num(high)}${kind.per ? " a month" : ""}`;
+
+export const CONTACT_NOTE =
+  "This is only to give you an idea, not the real price. For the real price, send us a message on the Contact page. Your answers go with it.";
+
+/** Everything we send along when someone wants the full price: used by the Packages page and by Dev's chat. */
+export function enquiry(group, kind, picks) {
+  const price = rangeText(kind, range(kind, picks));
+  const items = kind.questions.map((q, i) => [
+    q.ask,
+    picks[i].map((k) => q.options[k].name).join(", ") || "Nothing extra",
+  ]);
+  const lines = items.map(([q, a]) => `• ${q} ${a}`);
+  const hello = "Hi! I answered Dev's questions";
+  const end = "Can we talk about the full price?";
+  return {
+    price,
+    items,
+    whatsapp: whatsapp(
+      [`${hello} about: ${kind.name}.`, ...lines, `Rough estimate: ${price}`, end].join("\n"),
+    ),
+    prefill: {
+      needs: [group.need],
+      message: `${hello}. ${end}`,
+      // travels separately, so the answers always reach the inbox
+      quote: {
+        service: kind.name,
+        lines,
+        items,
+        total: kind.per ? "" : price,
+        monthly: kind.per ? price : "",
+      },
+    },
+  };
+}

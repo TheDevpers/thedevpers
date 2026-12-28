@@ -74,7 +74,7 @@ export function bubble(el) {
       typed.textContent = text.slice(0, n);
       rest.textContent = text.slice(n);
       // on the side of his head with more room
-      const at = x + el.offsetParent.getBoundingClientRect().left;
+      const at = x + el.parentElement.getBoundingClientRect().left;
       const right = Math.min(document.documentElement.clientWidth - 14, edge) - at - gap;
       const left = at - gap - 14;
       const side = right >= Math.min(edge < Infinity ? 130 : 200, left) ? 1 : -1;

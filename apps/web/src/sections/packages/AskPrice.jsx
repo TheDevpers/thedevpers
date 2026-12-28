@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, RotateCcwIcon } from "lucide-react";
 import { DevHost } from "../../components/dev/DevHost.jsx";
 import { calm } from "../../components/dev/play.js";
 import { WhatsAppIcon } from "../../components/contact/SocialButtons.jsx";
-import { whatsapp } from "../../data/contact.js";
-import { GROUPS, range, rangeText } from "../../data/estimate.js";
+import { enquiry, GROUPS } from "../../data/estimate.js";
+import { LogoArt } from "./LogoArt.jsx";
 
 /** What Dev says after an answer, one after the other. */
 const QUIPS = [
@@ -44,16 +44,7 @@ export function AskPrice({ contactWith }) {
   const done = Boolean(kind) && !question;
   const total = kind ? 2 + kind.questions.length : 6;
 
-  const answers = useMemo(
-    () =>
-      kind
-        ? kind.questions
-            .slice(0, picks.length)
-            .map((q, i) => [q.ask, picks[i].map((k) => q.options[k].name).join(", ") || "Nothing extra"])
-        : [],
-    [kind, picks],
-  );
-  const price = done ? rangeText(kind, range(kind, picks)) : "";
+  const result = done ? enquiry(group, kind, picks) : null;
 
   // Dev stands on the blocks and reacts
   useEffect(() => {
@@ -109,29 +100,6 @@ export function AskPrice({ contactWith }) {
     dev.current.do("dance");
     dev.current.say("Again! What do you need?");
   };
-
-  const lines = answers.map(([q, a]) => `• ${q} ${a}`);
-  const text = done
-    ? [
-        `Hi! I answered Dev's questions about: ${kind.name}.`,
-        ...lines,
-        `Rough estimate: ${price}`,
-        "Can we talk about the full price?",
-      ].join("\n")
-    : "";
-  const talk = () =>
-    contactWith({
-      needs: [group.need],
-      message: "Hi! I answered Dev's questions. Can we talk about the full price?",
-      // travels separately, so our answers always reach the inbox
-      quote: {
-        service: kind.name,
-        lines,
-        items: answers,
-        total: kind.per ? "" : price,
-        monthly: kind.per ? price : "",
-      },
-    });
 
   const cards = kind
     ? question?.options.map((o, i) => ({
@@ -194,17 +162,17 @@ export function AskPrice({ contactWith }) {
               <h2 ref={title} tabIndex={-1}>
                 {kind.name}: about
               </h2>
-              <p className="ap-price">{price}</p>
+              <p className="ap-price">{result.price}</p>
               <p className="ap-note">
                 This is a rough idea, not the full price. The full price depends on the details, so
                 let&rsquo;s talk about it in person. It is free.
                 {kind.note && ` ${kind.note}`}
               </p>
               <div className="ap-btns">
-                <a className="ap-go" href={whatsapp(text)} target="_blank" rel="noopener noreferrer">
+                <a className="ap-go" href={result.whatsapp} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon /> Get the full price on WhatsApp
                 </a>
-                <button type="button" className="ap-go line" onClick={talk}>
+                <button type="button" className="ap-go line" onClick={() => contactWith(result.prefill)}>
                   Write to us <ArrowRightIcon />
                 </button>
               </div>
@@ -213,7 +181,7 @@ export function AskPrice({ contactWith }) {
                   <dt>Usual time</dt>
                   <dd>{kind.time}</dd>
                 </div>
-                {answers.map(([q, a]) => (
+                {result.items.map(([q, a]) => (
                   <div key={q}>
                     <dt>{q}</dt>
                     <dd>{a}</dd>
@@ -227,7 +195,7 @@ export function AskPrice({ contactWith }) {
                 {kind ? question.ask : group ? group.ask : "What do you need?"}
               </h2>
               {question?.many && <p className="ap-hint">Pick as many as you like.</p>}
-              <div className="ap-cards">
+              <div className={`ap-cards ${cards.some((c) => c.art) ? "art" : ""}`}>
                 {cards.map((c, i) => (
                   <button
                     key={c.name}
@@ -237,6 +205,7 @@ export function AskPrice({ contactWith }) {
                     className={c.on ? "on" : ""}
                     style={{ "--i": i }}
                   >
+                    {c.art && <LogoArt type={c.art} />}
                     <span>
                       <b>{c.name}</b>
                       {c.hint && <small>{c.hint}</small>}

@@ -235,7 +235,11 @@ export const TALK = [
     links: [page("Get a rough price", "packages"), chat],
   },
   {
-    when: ["payment|installment|installments|advance|deposit", "how pay"],
+    when: [
+      "payment|installment|installments|advance|deposit",
+      "how|can|when|do|i pay|paying|paid",
+      "pay later|first|half|cash",
+    ],
     price: true,
     text: "How and when you pay is written in your quote, so you know everything before we start. Ask the team what suits you.",
     links: [chat],

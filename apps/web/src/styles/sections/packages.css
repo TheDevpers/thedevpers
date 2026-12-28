@@ -210,6 +210,40 @@
   border: 1.5px solid #dcdce1;
   color: #9b0b38;
 }
+/* types of logos: the drawing above the name */
+.ap-cards.art {
+  grid-template-columns: 1fr 1fr;
+}
+.ap-cards.art button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.ap-cards.art button > u {
+  display: none;
+}
+.ap-cards.art button:last-child {
+  grid-column: 1 / -1;
+}
+.ap-panel .ap-art {
+  width: 100%;
+  height: 84px;
+  color: #9b0b38;
+}
+.ap-panel .ap-cards button:active .ap-art {
+  color: #fff;
+}
+.ap-cards button:active .ap-art-line {
+  stroke: #9b0b38;
+}
+.ap-cards button:active .ap-art-dot {
+  fill: #9b0b38;
+}
+@media (min-width: 640px) {
+  .ap-cards.art {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 .ap-cards button[aria-pressed="false"] u svg {
   opacity: 0;
 }

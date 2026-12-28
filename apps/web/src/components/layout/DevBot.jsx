@@ -32,10 +32,12 @@ function Robot({ id }) {
 }
 
 /** Dev, the robot in the top right corner: a button and a small chat (what he knows: data/dev.js). */
-export function DevBot({ page, go, hidden = false }) {
+export function DevBot({ page, go, contactWith, hidden = false }) {
   const [open, setOpen] = useState(false);
   const [log, setLog] = useState([{ ...HELLO, chips: FIRST }]);
   const [busy, setBusy] = useState(false);
+  const [ticked, setTicked] = useState([]); // price questions where several answers fit
+  const quiz = useRef(null); // where the visitor is in the price questions
   const root = useRef(null);
   const button = useRef(null);
   const field = useRef(null);
@@ -131,15 +133,17 @@ export function DevBot({ page, go, hidden = false }) {
     }
   };
 
-  const send = (text) => {
+  const send = (text, pick) => {
     const q = text.trim();
     if (!q || busy) {
       return;
     }
     setLog((l) => [...l, { me: true, text: q }]);
+    setTicked([]);
     setBusy(true);
     wait.current = setTimeout(() => {
-      const a = ask(q, page);
+      const a = ask(q, page, quiz.current, pick);
+      quiz.current = a.quiz ?? null;
       if (a.go?.back) {
         const to = been.current.pop();
         a.go = to && { to };
@@ -196,7 +200,11 @@ export function DevBot({ page, go, hidden = false }) {
                           onClick={(e) => {
                             e.preventDefault();
                             setOpen(false);
-                            travel(k);
+                            if (k.prefill) {
+                              contactWith(k.prefill);
+                            } else {
+                              travel(k);
+                            }
                           }}
                         >
                           {k.label}
@@ -207,11 +215,36 @@ export function DevBot({ page, go, hidden = false }) {
                 )}
                 {m.chips && i === log.length - 1 && !busy && (
                   <div className="tdp-dev-links ask">
-                    {m.chips.map((c) => (
-                      <button key={c} type="button" onClick={() => send(c)}>
-                        {c}
+                    {m.chips.map((c, n) => {
+                      const on = ticked.includes(n);
+                      return m.many ? (
+                        <button
+                          key={c}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() =>
+                            setTicked(on ? ticked.filter((x) => x !== n) : [...ticked, n].sort())
+                          }
+                        >
+                          {c}
+                        </button>
+                      ) : (
+                        <button key={c} type="button" onClick={() => send(c)}>
+                          {c}
+                        </button>
+                      );
+                    })}
+                    {m.many && (
+                      <button
+                        type="button"
+                        className="next"
+                        onClick={() =>
+                          send(ticked.map((n) => m.chips[n]).join(", ") || "Nothing extra", ticked)
+                        }
+                      >
+                        {ticked.length ? "Next" : "Nothing extra"}
                       </button>
-                    ))}
+                    )}
                   </div>
                 )}
               </div>
