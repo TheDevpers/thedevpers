@@ -1,4 +1,20 @@
-export const PAGES = ["home", "about", "services", "works", "packages", "contact", "privacy", "terms"];
+/* global __HAS_JOURNAL__ */
+/** Is there an article to read? Without one, the menu, the footer, Dev and Home leave the Journal out. */
+export const HAS_JOURNAL = typeof __HAS_JOURNAL__ === "undefined" || __HAS_JOURNAL__;
+const shown = (l) => l.to !== "journal" || HAS_JOURNAL;
+
+/** Every page. An article of the Journal is "journal/its-name" (lib/router.js). */
+export const PAGES = [
+  "home",
+  "about",
+  "services",
+  "works",
+  "journal",
+  "packages",
+  "contact",
+  "privacy",
+  "terms",
+];
 export const NAV_LINKS = [
   {
     label: "Services",
@@ -9,6 +25,10 @@ export const NAV_LINKS = [
     to: "works",
   },
   {
+    label: "Journal",
+    to: "journal",
+  },
+  {
     label: "Packages",
     to: "packages",
   },
@@ -16,7 +36,7 @@ export const NAV_LINKS = [
     label: "Contact",
     to: "contact",
   },
-];
+].filter(shown);
 /**
  * Menu: every page, a short line, and (except Home) what its dropdown shows:
  * two real photos (assets/images/services/photos), a heading and a few points.
@@ -64,6 +84,17 @@ export const MENU_ITEMS = [
     },
   },
   {
+    label: "Journal",
+    to: "journal",
+    blurb: "Articles about brands, websites and being found online.",
+    more: {
+      title: "Worth reading before you build",
+      text: "Short, practical articles for people who run a business.",
+      points: ["Branding", "Websites", "Marketing"],
+      photos: ["01b", "02c"],
+    },
+  },
+  {
     label: "Packages",
     to: "packages",
     blurb: "Get an initial estimate in a minute.",
@@ -85,7 +116,7 @@ export const MENU_ITEMS = [
       photos: ["04b", "x1-macbook"],
     },
   },
-];
+].filter(shown);
 
 /** The small links next to the © line at the very bottom. */
 export const LEGAL_LINKS = [
@@ -97,8 +128,9 @@ export const LEGAL_LINKS = [
 export const FOOTER_LINKS = [
   { label: "Home", to: "home" },
   { label: "Work", to: "works" },
+  { label: "Journal", to: "journal" },
   { label: "Services", to: "services" },
   { label: "About", to: "about" },
   { label: "Packages", to: "packages" },
   { label: "Contact", to: "contact" },
-];
+].filter(shown);

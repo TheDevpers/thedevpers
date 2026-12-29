@@ -10,6 +10,7 @@ import { PROCESS_STEPS } from "../../data/process.js";
 import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
 import { pageHref } from "../../lib/router.js";
+import { JournalPreview } from "../journal/JournalPreview.jsx";
 import { Ball, Frame, Pinwheel, Plane, Stage, throughHole, Tube } from "./story/art.jsx";
 import { Field } from "./story/Field.jsx";
 import { Go } from "./story/Go.jsx";
@@ -825,6 +826,7 @@ export function HomeStory({ go }) {
         <AnyScreen />
         <Market go={go} />
         <Works go={go} />
+        <JournalPreview go={go} />
         <Steps go={go} />
         <Why />
         <Team go={go} />

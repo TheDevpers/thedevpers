@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { journal } from "./journal.js";
 import { seoPages } from "./seo-pages.js";
 
 /**
@@ -46,7 +47,7 @@ const securityMeta = {
 export default defineConfig({
   base: "./",
   define: { __SITE_URL__: JSON.stringify(process.env.SITE_URL || "") },
-  plugins: [react(), securityMeta, seoPages],
+  plugins: [react(), journal, securityMeta, seoPages],
   server: { port: 5173, open: false },
   build: { outDir: "dist", assetsInlineLimit: 0, sourcemap: false },
 });

@@ -9,7 +9,7 @@ export const SWAP = 1150;
 export const REST = 200;
 export const LIFT = 780;
 
-const label = (page) => [...MENU_ITEMS, ...LEGAL_LINKS].find((l) => l.to === page)?.label;
+const label = (page) => [...MENU_ITEMS, ...LEGAL_LINKS].find((l) => l.to === page.split("/")[0])?.label;
 
 /**
  * Between two pages: four columns, like piano keys, rise over the page, its name rolls over to the name of the

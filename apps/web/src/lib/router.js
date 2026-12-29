@@ -1,3 +1,4 @@
+import POSTS from "virtual:journal";
 import { PAGES } from "../data/navigation.js";
 
 /** Old page addresses that now live under a new name (keeps shared links working). */
@@ -9,6 +10,10 @@ const ALIASES = {
   process: "home",
 };
 const canon = (v) => {
+  const [top, slug] = v.split("/");
+  if (top === "journal") {
+    return POSTS.some((p) => p.slug === slug) ? `journal/${slug}` : top; // an article, or the list
+  }
   const p = ALIASES[v] ?? v;
   return PAGES.includes(p) ? p : null;
 };
@@ -52,8 +57,8 @@ export function getPage() {
     return fromHash;
   }
   const rest = window.location.pathname.startsWith(ROOT) ? window.location.pathname.slice(ROOT.length) : "";
-  const seg = rest.split("/")[0];
-  const known = canon(seg);
+  const seg = rest.replace(/(index\.html|\/+)$/, "").replace(/\/$/, "");
+  const known = canon(seg) ?? canon(seg.split("/")[0]);
   const page = known ?? "home";
   if (known && seg !== page) {
     window.history.replaceState(null, "", pageHref(page)); // e.g. /team/ -> /about/

@@ -8,8 +8,11 @@ import { MenuNav } from "./components/layout/MenuNav.jsx";
 import { LIFT, PageCurtain, REST, SWAP } from "./components/layout/PageCurtain.jsx";
 import { useStackedSections } from "./hooks/useStackedSections.js";
 import { getPage as getPageFromHash, pageHref } from "./lib/router.js";
-import { SEO, pageUrl } from "./data/seo.js";
+import { SEO, pageUrl, postSeo } from "./data/seo.js";
+import { postOf } from "./data/journal.js";
+import { ArticlePage } from "./pages/ArticlePage.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
+import { JournalPage } from "./pages/JournalPage.jsx";
 import { LegalPage } from "./pages/LegalPage.jsx";
 import { PackagesPage } from "./pages/PackagesPage.jsx";
 import { PortfolioPage } from "./pages/PortfolioPage.jsx";
@@ -33,6 +36,8 @@ function onWhite() {
  */
 export function App() {
   const [e, t] = useState(getPageFromHash);
+  const post = postOf(e);
+  const section = e.split("/")[0]; // "journal" for its articles too
   const [a, o] = useState(
     () => getPageFromHash() !== "home" || window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -48,7 +53,8 @@ export function App() {
   useStackedSections(e);
   // each page's own title, description and canonical address (for search engines and tabs)
   useEffect(() => {
-    const m = SEO[e] ?? SEO.home;
+    const article = postOf(e);
+    const m = article ? postSeo(article) : (SEO[e] ?? SEO.home);
     document.title = m.title;
     const set = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
     set('meta[name="description"]', "content", m.description);
@@ -164,7 +170,7 @@ export function App() {
       {/* phones: soft blur behind the logo + menu so content never collides with them */}
       <div aria-hidden="true" className="tdp-topfade" />
       <HomeLogo go={g} hidden={!a} />
-      <MenuNav page={e} go={g} hidden={!a} />
+      <MenuNav page={section} go={g} hidden={!a} />
       <DevBot page={e} go={g} contactWith={c} hidden={!a} />
       <main data-stack="" className="relative z-[1]" key={e}>
         {/* pages whose design has no visible main heading still get one for search engines and screen readers */}
@@ -179,7 +185,8 @@ export function App() {
             contact: <ContactSheet go={g} full={true} prefill={u} />,
             privacy: <LegalPage page="privacy" go={g} />,
             terms: <LegalPage page="terms" go={g} />,
-          }[e]
+            journal: post ? <ArticlePage post={post} go={g} /> : <JournalPage go={g} />,
+          }[section]
         }
       </main>
       <div className="relative z-[1]">

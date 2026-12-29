@@ -1,7 +1,8 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { extname, join } from "node:path";
+import { imagePath, readPosts, withDrafts } from "./journal.js";
 import { PAGES } from "./src/data/navigation.js";
-import { SEO, SITE_NAME, SITE_URL, pageUrl } from "./src/data/seo.js";
+import { SEO, SITE_NAME, SITE_URL, pageUrl, postSeo } from "./src/data/seo.js";
 import { EMAIL, INSTAGRAM, PHONES } from "./src/data/contact.js";
 import { FAQ } from "./src/data/faq.js";
 
@@ -75,43 +76,134 @@ function faqSchema() {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 }
 
-/** Links to every page, for crawlers that don't run the app (and anyone without JavaScript). */
-function fallback(page) {
-  const links = PAGES.map((p) => `<li><a href="${pageUrl(p)}">${esc(SEO[p].heading)}</a></li>`).join("");
-  return `<noscript><main><h1>${esc(SEO[page].heading)}</h1><p>${esc(SEO[page].description)}</p><nav><ul>${links}</ul></nav></main></noscript>`;
+const ld = (data) =>
+  `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+const postUrl = (p) => pageUrl(`journal/${p.slug}`);
+/** The picture of an article under a name that stays the same, for shared links. */
+const shareName = (p) => `share${extname(p.images[0]).toLowerCase()}`;
+const publisher = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}#business`,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: { "@type": "ImageObject", url: `${SITE_URL}favicon.png` },
+};
+
+/** The details of an article that search engines read. */
+function articleSchema(p) {
+  return ld({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: p.title,
+        description: p.description,
+        image: [`${postUrl(p)}${shareName(p)}`],
+        datePublished: p.date,
+        dateModified: p.updated || p.date,
+        articleSection: p.category,
+        wordCount: p.words,
+        inLanguage: "en",
+        author:
+          p.author === SITE_NAME
+            ? { "@type": "Organization", name: SITE_NAME, url: SITE_URL }
+            : { "@type": "Person", name: p.author, url: pageUrl("about") },
+        publisher,
+        mainEntityOfPage: { "@type": "WebPage", "@id": postUrl(p) },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: SEO.journal.heading, item: pageUrl("journal") },
+          { "@type": "ListItem", position: 3, name: p.title, item: postUrl(p) },
+        ],
+      },
+    ],
+  });
 }
 
-function head(page, { index = true } = {}) {
-  const m = SEO[page];
+function blogSchema(posts) {
+  return ld({
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: SEO.journal.heading,
+    url: pageUrl("journal"),
+    description: SEO.journal.description,
+    inLanguage: "en",
+    publisher,
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: postUrl(p),
+      datePublished: p.date,
+    })),
+  });
+}
+
+/** An article for readers without JavaScript. */
+function articleText(p) {
+  const html = p.html
+    .replace(/%%IMG:0%%/g, `${postUrl(p)}${shareName(p)}`)
+    .replace(/<figure>.*?%%IMG:.*?<\/figure>/g, "")
+    .replace(/%%PAGE:([^%]+)%%/g, (_, page) => pageUrl(page));
+  return `<article><h1>${esc(p.title)}</h1><p>By ${esc(p.author)}, ${p.date}</p>${html}</article>`;
+}
+
+/** Links to every page, for crawlers that don't run the app (and anyone without JavaScript). */
+function fallback(page, posts, post) {
+  const links = PAGES.filter((p) => p !== "journal" || posts.length)
+    .map((p) => `<li><a href="${pageUrl(p)}">${esc(SEO[p].heading)}</a></li>`)
+    .join("");
+  const list =
+    page === "journal" ? posts.map((p) => `<li><a href="${postUrl(p)}">${esc(p.title)}</a></li>`) : [];
+  const text = post
+    ? articleText(post)
+    : `<h1>${esc(SEO[page].heading)}</h1><p>${esc(SEO[page].description)}</p>`;
+  return `<noscript><main>${text}<nav><ul>${list.join("")}${links}</ul></nav></main></noscript>`;
+}
+
+function head(page, { index = true, posts, post }) {
+  const m = post ? postSeo(post) : SEO[page];
   const url = pageUrl(page);
+  const image = post ? `${url}${shareName(post)}` : `${SITE_URL}og-image.png`;
+  const size = post ? post.imageSize : { width: 1200, height: 630 };
   return [
     `<meta name="robots" content="${index ? "index, follow, max-image-preview:large" : "noindex"}" />`,
     `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${post ? "article" : "website"}" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
     `<meta property="og:locale" content="en_NP" />`,
-    `<meta property="og:title" content="${esc(m.title)}" />`,
+    `<meta property="og:title" content="${esc(post?.title ?? m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${SITE_URL}og-image.png" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image" content="${image}" />`,
+    size && `<meta property="og:image:width" content="${size.width}" />`,
+    size && `<meta property="og:image:height" content="${size.height}" />`,
+    post && `<meta property="og:image:alt" content="${esc(post.imageAlt)}" />`,
+    post && `<meta property="article:published_time" content="${post.date}" />`,
+    post && `<meta property="article:modified_time" content="${post.updated || post.date}" />`,
+    post && `<meta property="article:section" content="${esc(post.category)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${esc(m.title)}" />`,
+    `<meta name="twitter:title" content="${esc(post?.title ?? m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
-    `<meta name="twitter:image" content="${SITE_URL}og-image.png" />`,
+    `<meta name="twitter:image" content="${image}" />`,
     page === "home" ? schema() : "",
     page === "services" ? faqSchema() : "",
-  ].join("\n    ");
+    page === "journal" && posts.length ? blogSchema(posts) : "",
+    post && articleSchema(post),
+  ]
+    .filter(Boolean)
+    .join("\n    ");
 }
 
-function render(base, page, { prefix = "./", index = true } = {}) {
-  const m = SEO[page];
+function render(base, page, { prefix = "./", index = true, posts = [], post } = {}) {
+  const m = post ? postSeo(post) : SEO[page];
   let html = base
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(m.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(m.description)}" />`)
-    .replace("</head>", `    ${head(page, { index })}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root"></div>\n    ${fallback(page)}`);
+    .replace("</head>", `    ${head(page, { index, posts, post })}\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root"></div>\n    ${fallback(page, posts, post)}`);
   if (prefix !== "./") {
     html = html.replace(/(src|href)="\.\//g, `$1="${prefix}`);
   }
@@ -128,10 +220,23 @@ export const seoPages = {
   closeBundle() {
     const dist = join(process.cwd(), "dist");
     const base = readFileSync(join(dist, "index.html"), "utf8");
-    writeFileSync(join(dist, "index.html"), render(base, "home"));
+    const posts = readPosts({ drafts: withDrafts() });
+    writeFileSync(join(dist, "index.html"), render(base, "home", { posts }));
     for (const p of PAGES.filter((x) => x !== "home")) {
       mkdirSync(join(dist, p), { recursive: true });
-      writeFileSync(join(dist, p, "index.html"), render(base, p, { prefix: "../" }));
+      writeFileSync(
+        join(dist, p, "index.html"),
+        render(base, p, { prefix: "../", posts, index: p !== "journal" || posts.length > 0 }),
+      );
+    }
+    for (const p of posts) {
+      const folder = join(dist, "journal", p.slug);
+      mkdirSync(folder, { recursive: true });
+      copyFileSync(imagePath(p.images[0]), join(folder, shareName(p)));
+      writeFileSync(
+        join(folder, "index.html"),
+        render(base, `journal/${p.slug}`, { prefix: "../../", posts, post: p, index: !p.draft }),
+      );
     }
     // old addresses that moved: send visitors (and Google) to the new page
     for (const [from, to] of Object.entries({ team: "about", process: "home" })) {
@@ -145,13 +250,21 @@ export const seoPages = {
     // GitHub Pages shows 404.html for unknown addresses; it may be at any depth, so links are absolute
     writeFileSync(
       join(dist, "404.html"),
-      render(base, "home", { prefix: new URL(SITE_URL).pathname, index: false }),
+      render(base, "home", { prefix: new URL(SITE_URL).pathname, index: false, posts }),
     );
     const today = new Date().toISOString().slice(0, 10);
-    const urls = PAGES.map(
-      (p) =>
-        `  <url><loc>${pageUrl(p)}</loc><lastmod>${today}</lastmod><priority>${p === "home" ? "1.0" : p === "privacy" || p === "terms" ? "0.2" : "0.8"}</priority></url>`,
-    ).join("\n");
+    const urls = PAGES.filter((p) => p !== "journal" || posts.length)
+      .map(
+        (p) =>
+          `  <url><loc>${pageUrl(p)}</loc><lastmod>${today}</lastmod><priority>${p === "home" ? "1.0" : p === "privacy" || p === "terms" ? "0.2" : "0.8"}</priority></url>`,
+      )
+      .concat(
+        posts.map(
+          (p) =>
+            `  <url><loc>${postUrl(p)}</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.7</priority></url>`,
+        ),
+      )
+      .join("\n");
     writeFileSync(
       join(dist, "sitemap.xml"),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

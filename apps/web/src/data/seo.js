@@ -32,6 +32,12 @@ export const SEO = {
       "Explore websites and branding projects by The Devpers, a brand and web company in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
     heading: "Ideas are good. Seeing them come to life is better.",
   },
+  journal: {
+    title: "The Devpers Journal — Articles on Branding, Websites & Marketing",
+    description:
+      "Clear, practical articles about brands, websites and being found online, for people who run a business. From The Devpers in Nepal.",
+    heading: "The Devpers Journal",
+  },
   about: {
     title: "About — The People Behind The Devpers",
     description:
@@ -67,3 +73,10 @@ export const SEO = {
 
 /** The public address of a page (home is the site root). */
 export const pageUrl = (page) => SITE_URL + (page === "home" ? "" : `${page}/`);
+
+/** The same details for an article of the Journal, from its file. */
+export const postSeo = (post) => ({
+  title: `${post.title} | ${SITE_NAME}`,
+  description: post.description,
+  heading: post.title,
+});

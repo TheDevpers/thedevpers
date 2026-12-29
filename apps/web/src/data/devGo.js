@@ -1,4 +1,5 @@
 import { instagramUrl, whatsapp } from "./contact.js";
+import { HAS_JOURNAL } from "./navigation.js";
 
 /**
  * Places Dev can take people to ("take me to the works", "open packages", "go to the top").
@@ -30,6 +31,9 @@ const PLACES = [
   { name: "Contact", words: "contact contacts form quote enquiry", to: "contact" },
   { name: "the process", words: "process processes steps", to: "home", part: "how-we-work" },
   { name: "Work", words: "work works portfolio project projects gallery examples", to: "works" },
+  ...(HAS_JOURNAL
+    ? [{ name: "the Journal", words: "journal journals blog blogs article articles", to: "journal" }]
+    : []),
   { name: "Services", words: "service services", to: "services" },
   { name: "Home", words: "home homepage main ghar", to: "home" },
   { name: "About", words: "about company devpers aboutus", to: "about" },
