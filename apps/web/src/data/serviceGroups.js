@@ -2,7 +2,7 @@
  * The five services, named the same everywhere (Services page, contact form, footer, tiles).
  * `id` is the address of its part on the Services page: go("services", id).
  * problem -> answer -> list (what the client receives) -> apart (not in it unless agreed) -> ideal.
- * works = projects on the Work page that show it (leave it out when there is none yet).
+ * works = projects (workId in projects.js) that show it (leave it out when there is none yet).
  * `core: true` = brand and website, the heart of the company; the others support them.
  * Security: list only what the team is able and qualified to do.
  */
@@ -24,7 +24,7 @@ export const SERVICE_GROUPS = [
       "Files ready for screen and print",
     ],
     apart: "Printing, signs and trademark registration.",
-    works: ["Bathnroom", "HANGR", "Tapari", "Sahuji"],
+    works: ["tapari-branding", "sahuji-branding", "hangr-branding", "bathnroom-branding"],
     ideal: "New businesses, and established ones that look different in every place.",
     cta: "Discuss a branding project",
   },
@@ -47,7 +47,7 @@ export const SERVICE_GROUPS = [
       "Testing, launch, and handover of code, designs and access",
     ],
     apart: "Domain and hosting fees, photography, and features that are not in your quote.",
-    works: ["Bathnroom", "Subha Yatra"],
+    works: ["bathnroom-websites", "subha-yatra-websites"],
     ideal: "Businesses that need a professional website, an online store or a better version of an old one.",
     cta: "Discuss a website project",
   },
@@ -68,7 +68,7 @@ export const SERVICE_GROUPS = [
       "The code and the access",
     ],
     apart: "Fees of other services, such as servers, SMS and payment companies.",
-    works: ["Sahuji"],
+    works: ["sahuji-websites"],
     ideal: "Businesses that have outgrown ready-made tools.",
     cta: "Discuss a software project",
   },

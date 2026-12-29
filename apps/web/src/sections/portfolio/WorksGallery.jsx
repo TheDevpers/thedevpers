@@ -1,131 +1,177 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon } from "lucide-react";
-import { WORKS, WORK_CATEGORIES } from "../../data/projects.js";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
+import { ArrowUpRightIcon } from "lucide-react";
+import { WORKS, WORK_CATEGORIES, workId, takeAskedWork } from "../../data/projects.js";
 import { ProjectCase } from "./ProjectCase.jsx";
 
-const LABEL = Object.fromEntries(WORK_CATEGORIES.map((c) => [c.id, c.label]));
+gsap.registerPlugin(Flip);
 
-function Card({ w, onOpen }) {
+const KIND = Object.fromEntries(WORK_CATEGORIES.map((c) => [c.id, c.one]));
+const FILTERS = [{ id: "all", label: "All" }, ...WORK_CATEGORIES].map((c) => ({
+  ...c,
+  n: c.id === "all" ? WORKS.length : WORKS.filter((w) => w.category === c.id).length,
+}));
+const WIDE = "(min-width: 760px)";
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Fills the columns one project at a time: the next one goes where there is the most room. */
+function columns(list, n) {
+  const cols = Array.from({ length: n }, () => ({ h: 0, works: [] }));
+  list.forEach((w) => {
+    const c = cols.reduce((a, b) => (b.h < a.h - 0.01 ? b : a));
+    c.works.push(w);
+    c.h += 1 / w.shape;
+  });
+  return cols.map((c) => c.works);
+}
+
+const kindOf = (w) => (w.concept ? `${KIND[w.category]} · Own concept` : KIND[w.category]);
+
+function Card({ w, row, first, onOpen }) {
   return (
     <button
       type="button"
+      className={row ? "tdp-wk-row" : "tdp-wk-card"}
       onClick={() => onOpen(w)}
-      className={`tdp-wg-card group w-full text-left ${w.soon ? "soon" : ""}`}
+      aria-label={`${w.name}, ${kindOf(w)}: open the project`}
     >
-      <span className="tdp-wg-img">
-        {w.image ? (
-          <img src={w.image} alt={`${w.name} — ${w.kind}`} loading="lazy" draggable={false} />
-        ) : (
-          <span className="tdp-wg-ph" aria-hidden="true">
-            <span>{w.name}</span>
-          </span>
-        )}
-        <span className="tdp-wg-cat">{LABEL[w.category]}</span>
-        {w.concept && <span className="tdp-wg-concept">Concept</span>}
+      <span className="pic" data-flip-id={workId(w)} style={row ? undefined : { aspectRatio: w.shape }}>
+        <img src={w.cover} alt="" loading={first ? "eager" : "lazy"} decoding="async" draggable={false} />
       </span>
-      <span className="tdp-wg-meta">
-        <span>
-          <span className="tdp-wg-name">{w.name}</span>
-          <span className="tdp-wg-industry">
-            {w.industry}
-            {w.soon && " · In progress"}
-          </span>
-          <span className="tdp-wg-kind">{w.kind}</span>
-          <span className="tdp-wg-view">View project</span>
-        </span>
-        <span className="tdp-wg-go" aria-hidden="true">
-          <ArrowRightIcon />
-        </span>
+      <span className={`txt ${w.ink ?? ""}`}>
+        <span className="name">[ {w.name} ]</span>
+        <span className="kind">{kindOf(w)}</span>
       </span>
+      {row && (
+        <>
+          <span className="about">{w.kind}</span>
+          <ArrowUpRightIcon aria-hidden="true" />
+        </>
+      )}
     </button>
   );
 }
 
 /**
- * Works page: every project, with buttons to show one kind of work at a time.
- * The title and buttons stay at the top (with the logo and menu) while the projects scroll up and
- * disappear under them; when the projects are finished the title leaves and the footer follows.
+ * Work page: the word WORK stands still at the top while the projects slide over it. The visitor
+ * chooses how to see them (big, small or as a list) and which kind; the pictures move to their new place.
  */
 export function WorksGallery({ contactWith }) {
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  const [view, setView] = useState("first");
   const [cat, setCat] = useState("all");
   const [open, setOpen] = useState(null);
-  const sec = useRef(null);
-  const head = useRef(null);
-  const grid = useRef(null);
+  const box = useRef(null);
+  const was = useRef(null);
+
+  // another page asked for one project
   useEffect(() => {
-    const upd = () => {
-      const h = head.current;
-      const g = grid.current;
-      if (!h || !g) {
-        return;
-      }
-      // hide the part of the projects that is behind the title, so the background shows there
-      const cut = h.getBoundingClientRect().bottom - g.getBoundingClientRect().top;
-      g.style.setProperty("--cut", `${Math.max(0, cut)}px`);
-      // projects finished: fade the title before the footer pushes it under the logo
-      const room = sec.current.getBoundingClientRect().bottom - h.offsetHeight;
-      const fade = Math.min(1, Math.max(0, room / 90));
-      h.style.opacity = String(fade);
-      h.style.visibility = fade === 0 ? "hidden" : "";
-    };
-    upd();
-    const ro = new ResizeObserver(upd);
-    ro.observe(sec.current);
-    window.addEventListener("scroll", upd, { passive: true });
-    window.addEventListener("resize", upd);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("scroll", upd);
-      window.removeEventListener("resize", upd);
-    };
-  }, [cat]);
-  const show = (id) => {
-    setCat(id);
-    // already scrolled into the list: start the new one from its first project
-    const top = sec.current.getBoundingClientRect().top;
-    if (top < 0) {
-      window.scrollTo({ top: window.scrollY + top, behavior: "instant" });
+    const w = takeAskedWork();
+    if (w) {
+      setOpen(w);
     }
+  }, []);
+
+  useEffect(() => {
+    const m = window.matchMedia(WIDE);
+    const on = () => setWide(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+
+  // the pictures travel from where they were to where they are now
+  useLayoutEffect(() => {
+    if (!was.current) {
+      return;
+    }
+    const pics = box.current.querySelectorAll(".pic");
+    const words = box.current.querySelectorAll(".txt, .about, svg");
+    const run = Flip.from(was.current, {
+      targets: pics,
+      duration: 0.8,
+      ease: "power3.inOut",
+      scale: true,
+      onEnter: (els) => gsap.fromTo(els, { opacity: 0 }, { opacity: 1, duration: 0.5, delay: 0.25 }),
+    });
+    const fade = gsap.fromTo(
+      words,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.4, delay: 0.55, clearProps: "opacity" },
+    );
+    was.current = null;
+    return () => {
+      run.progress(1);
+      fade.progress(1);
+    };
+  }, [view, cat]);
+
+  const change = (set, to) => {
+    if (!calm()) {
+      was.current = Flip.getState(box.current.querySelectorAll(".pic"));
+    }
+    set(to);
   };
-  const tabs = [{ id: "all", label: "All work" }, ...WORK_CATEGORIES];
+
   const list = cat === "all" ? WORKS : WORKS.filter((w) => w.category === cat);
+  const views = [
+    ["first", wide ? "Grid 3" : "Grid 1", wide ? 3 : 1],
+    ["second", "Grid 2", 2],
+    ["list", "List", 0],
+  ];
+  const n = views.find((v) => v[0] === view)[2];
   return (
-    <section ref={sec} className="tdp-wg tdp-onnodes relative z-[2]" aria-labelledby="tdp-wg-title">
-      <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
-        <div ref={head} className="tdp-wg-head">
-          <p className="tdp-wg-eyebrow">Selected projects</p>
-          <div className="mt-3 flex flex-col gap-5 sm:mt-4 lg:flex-row lg:items-end lg:justify-between">
-            <h2 id="tdp-wg-title" className="tdp-wg-title">
-              Websites <span>&amp; branding.</span>
-            </h2>
-            <div className="tdp-wg-tabs" role="tablist" aria-label="Kind of work">
-              {tabs.map((t) => {
-                const n = t.id === "all" ? WORKS.length : WORKS.filter((w) => w.category === t.id).length;
-                return (
-                  <button
-                    key={t.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={cat === t.id}
-                    onClick={() => show(t.id)}
-                    className={cat === t.id ? "on" : ""}
-                  >
-                    {t.label} <i>{n}</i>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+    <section className="tdp-wk" aria-labelledby="tdp-wk-title">
+      <h1 id="tdp-wk-title" className="tdp-wk-word">
+        Work
+      </h1>
+      <div className="tdp-wk-bar">
+        <div role="group" aria-label="How to show the projects">
+          {views.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={view === id}
+              onClick={() => view !== id && change(setView, id)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-        <div ref={grid} className="tdp-wg-grid" key={cat}>
-          {list.map((w, i) => (
-            <div key={`${w.category}-${i}`} className="tdp-wg-cell" style={{ "--i": i }}>
-              <Card w={w} onOpen={setOpen} />
-            </div>
+        <div role="group" aria-label="Kind of work">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={cat === f.id}
+              onClick={() => cat !== f.id && change(setCat, f.id)}
+            >
+              {f.label} <sup>{f.n}</sup>
+            </button>
           ))}
         </div>
       </div>
-      {open && <ProjectCase work={open} onClose={() => setOpen(null)} contactWith={contactWith} />}
+      <div ref={box} className={n ? `tdp-wk-grid n${n}` : "tdp-wk-list"}>
+        {n
+          ? columns(list, n).map((works, i) => (
+              <div key={i}>
+                {works.map((w, j) => (
+                  <Card key={workId(w)} w={w} first={!j} onOpen={setOpen} />
+                ))}
+              </div>
+            ))
+          : list.map((w) => <Card key={workId(w)} w={w} row onOpen={setOpen} />)}
+      </div>
+      {open && (
+        <ProjectCase
+          key={workId(open)}
+          work={open}
+          next={WORKS[(WORKS.indexOf(open) + 1) % WORKS.length]}
+          onPick={setOpen}
+          onClose={() => setOpen(null)}
+          contactWith={contactWith}
+        />
+      )}
     </section>
   );
 }

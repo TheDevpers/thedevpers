@@ -340,39 +340,10 @@
   filter: brightness(1.08) saturate(1.1);
   transform: scale(1.06);
 }
-/* Works ring: a black sheet over each photo makes it lighter or darker. (Filters and blur on turning
-   3D cards made the browser redraw them all the time: photos flickered and lost pieces.) */
-.tdp-rc {
-  will-change: transform;
-}
-.tdp-rc-shade {
-  opacity: 0.22;
-  transition: opacity 0.45s ease;
-}
-.tdp-ring.hot:has(.tdp-rc:hover) .tdp-rc-shade {
-  opacity: 0.6;
-}
-.tdp-ring.hot .tdp-rc:hover .tdp-rc-shade {
-  opacity: 0;
-}
 .tdp-tb-grid:has(.tdp-tb:hover) .tdp-tb:not(:hover) {
   filter: blur(2px);
   opacity: 0.45;
 }
-@media (hover: hover) {
-  .tdp-rc-label {
-    opacity: 0;
-    transform: translateY(0.4em);
-    transition:
-      opacity 0.35s ease,
-      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .tdp-ring.hot .tdp-rc:hover .tdp-rc-label {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* One typeface everywhere: the home page's Bricolage Grotesque (menu, logo and every page). */
 body,
 body *,

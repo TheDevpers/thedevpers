@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { DevWalk } from "../../components/dev/DevWalk.jsx";
-import { CLIENTS, RECENT_WORKS } from "../../data/projects.js";
+import { askWork, CLIENTS, WORK_CATEGORIES, WORKS, workId } from "../../data/projects.js";
 import { useInView } from "../../hooks/useInView.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { ServiceList } from "./ServiceList.jsx";
@@ -17,29 +17,10 @@ const WORDMARK = [
   "font-['Caveat',cursive] font-bold text-[1.35em]",
 ];
 
-/** Typographic project covers (no stock photos pretending to be client work). */
-const COVER = [
-  {
-    bg: "linear-gradient(150deg,#2a2a30 0%,#0e0e10 100%)",
-    ink: "#ffffff",
-    font: "font-['Unbounded',sans-serif] font-bold tracking-[-0.05em]",
-  },
-  {
-    bg: "linear-gradient(160deg,#9fb5a3 0%,#5f7d67 100%)",
-    ink: "#f3f5ef",
-    font: "font-['Instrument_Serif',serif]",
-  },
-  {
-    bg: "linear-gradient(150deg,#efe7da 0%,#d8cbb6 100%)",
-    ink: "#2b2620",
-    font: "font-['Playfair_Display',serif] italic",
-  },
-  {
-    bg: "var(--burg-fill)",
-    ink: "#121214",
-    font: "font-['Bricolage_Grotesque',sans-serif] font-extrabold uppercase tracking-[-0.02em]",
-  },
-];
+/** The projects of "Selected work". */
+const PICKED = ["bathnroom-websites", "subha-yatra-websites", "hangr-branding", "sahuji-websites"].map((id) =>
+  WORKS.find((w) => workId(w) === id),
+);
 
 function Reveal({ children, delay = 0, className = "" }) {
   const ref = useRef(null);
@@ -65,10 +46,9 @@ function Reveal({ children, delay = 0, className = "" }) {
  */
 export function ServicesExtras({ go, contactWith }) {
   const names = CLIENTS;
-  const works = RECENT_WORKS.slice(0, 4);
   return (
     <section data-light="" className="relative bg-white pb-24 text-[#121214]">
-      <ServiceList contactWith={contactWith} Reveal={Reveal} />
+      <ServiceList go={go} contactWith={contactWith} Reveal={Reveal} />
       {/* Dev walks along the top of the client strip */}
       <DevWalk
         className="light mx-auto h-[190px] w-full sm:h-[230px]"
@@ -117,38 +97,33 @@ export function ServicesExtras({ go, contactWith }) {
           </button>
         </Reveal>
         <div className="mt-7 grid gap-x-6 gap-y-10 sm:mt-9 sm:grid-cols-2">
-          {works.map(([name, svc, kind], i) => {
-            const c = COVER[i % COVER.length];
+          {PICKED.map((w, i) => {
+            const kind = WORK_CATEGORIES.find((c) => c.id === w.category).one;
             return (
-              <Reveal key={name} delay={(i % 2) * 0.12}>
+              <Reveal key={workId(w)} delay={(i % 2) * 0.12}>
                 <button
                   type="button"
-                  onClick={() => go?.("works")}
+                  onClick={() => {
+                    askWork(w);
+                    go?.("works");
+                  }}
                   className="group block w-full text-left"
-                  aria-label={`${name}: ${kind}`}
                 >
-                  <span
-                    className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-[10px] px-6"
-                    style={{ background: c.bg }}
-                  >
-                    <span
-                      className={`block text-center leading-[0.95] transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.05] ${c.font}`}
-                      style={{ color: c.ink, fontSize: "clamp(2rem,5.2vw,4.8rem)" }}
-                    >
-                      {name}
-                    </span>
-                    <span
-                      className={`${FONT_MONO} absolute bottom-4 left-5 text-[10px] uppercase tracking-[0.22em] opacity-70`}
-                      style={{ color: c.ink }}
-                    >
-                      {String(i + 1).padStart(2, "0")} · {svc}
-                    </span>
+                  <span className="block aspect-[16/10] overflow-hidden rounded-[10px]">
+                    <img
+                      src={w.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04]"
+                    />
                   </span>
                   <span className="mt-3 flex items-baseline justify-between gap-4">
-                    <span className="text-[15px] font-semibold tracking-[-0.01em]">{name}</span>
-                    <span className="text-[13px] text-[#52525b]">{kind}</span>
+                    <span className="text-[15px] font-semibold tracking-[-0.01em]">{w.name}</span>
+                    <span className="text-right text-[13px] text-[#52525b]">{w.kind}</span>
                   </span>
-                  <span className="mt-0.5 block text-[12.5px] text-[#8a8a90]">{svc}</span>
+                  <span className="mt-0.5 block text-[12.5px] text-[#6b6b72]">
+                    {w.concept ? `${kind} · Own concept` : kind}
+                  </span>
                 </button>
               </Reveal>
             );

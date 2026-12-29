@@ -16,7 +16,7 @@ sections/
   home/                  HomeHero (first screen), HomeStory (the scroll scenes),
                          story/art.jsx (tubes, ring, wheel, ball), story/motion.js (GSAP + Lenis)
   services/              ServiceShelf (bookshelf), BookCover, BookSpine, Wafer, ServiceDetail
-  portfolio/             PortfolioRing (3D ring), RingCard, ProjectDetail, ProjectGallery
+  portfolio/             WorksGallery (Work page: grid 3, grid 2, list), ProjectCase (one project)
 components/
   layout/                Intro (loading screen), MenuNav (navbar; Menu button + menu on phones), DevBot (Dev the robot helper; his answers come from data/dev.js, no server or outside AI), HomeLogo, PageCurtain, Footer, FooterMark (the big outlined name with Dev and the ball on it)
   contact/               ContactSheet (used on Home and as the Contact page)

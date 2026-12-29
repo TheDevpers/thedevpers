@@ -1,14 +1,35 @@
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
 import { linkLabel, projectLink, WORK_CATEGORIES } from "../../data/projects.js";
 import { FONT_MONO } from "../../lib/theme.js";
 
+/** Real pictures of the project, each with a line under it. */
+function Shots({ list }) {
+  return (
+    <div
+      className={`grid gap-6 border-b border-black/[0.08] py-10 sm:py-14 ${list.length > 1 ? "md:grid-cols-2" : ""}`}
+    >
+      {list.map(([src, caption]) => (
+        <figure key={src}>
+          <img
+            src={src}
+            alt={caption}
+            loading="lazy"
+            className="block w-full rounded-[12px] border border-black/[0.08]"
+          />
+          <figcaption className="mt-3 text-[14.5px] text-[#6b6b72]">{caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 /**
- * One project (opens from "View project" on the Work page), in the look of a service page (ServiceCase).
+ * One project (opens from its picture on the Work page), in the look of a service page (ServiceCase).
  * Everything comes from WORKS in data/projects.js; a part without checked facts is simply not shown.
  */
-export function ProjectCase({ work: w, onClose, contactWith }) {
+export function ProjectCase({ work: w, next, onPick, onClose, contactWith }) {
   const [leaving, setLeaving] = useState(false);
   const live = w.category === "websites" ? projectLink(w.name) : "";
   const close = useCallback(() => {
@@ -29,14 +50,17 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
 
   const type = WORK_CATEGORIES.find((c) => c.id === w.category).label;
   const parts = [
-    ["The background", w.background],
+    ["Business context", w.background],
     ["The challenge", w.challenge],
-    ["The direction", w.direction],
+    ["The thinking", w.direction],
     ["What The Devpers did", w.did],
-    ["Design and development", w.built],
-    ["What was delivered", w.features],
-    ["The outcome", w.outcome],
+    ["Deliverables", w.features],
+    ["Final execution", w.built],
+    ["The result", w.outcome],
   ].filter(([, v]) => v);
+  // the first picture follows the thinking, the others stand together before the result
+  const [lead, ...more] = w.shots ?? [];
+  const after = { "The thinking": lead && [lead], "Final execution": more.length > 0 && more };
 
   return createPortal(
     <div
@@ -81,37 +105,26 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
           className="mt-10 block w-full rounded-[12px] border border-black/[0.08]"
         />
         {parts.map(([label, v], i) => (
-          <section
-            key={label}
-            className="grid gap-5 border-b border-black/[0.08] py-10 sm:py-14 md:grid-cols-[1fr_1.15fr]"
-          >
-            <h3 className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#6b6b72]`}>
-              [0{i + 1}] <span className="ml-2">{label}</span>
-            </h3>
-            {Array.isArray(v) ? (
-              <ul className="max-w-[560px] text-[16px] font-medium">
-                {v.map((t) => (
-                  <li key={t} className="border-b border-black/[0.08] py-3 first:pt-0 last:border-0">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="max-w-[560px] text-[17px] leading-relaxed text-[#3f3f46]">{v}</p>
-            )}
-          </section>
+          <Fragment key={label}>
+            <section className="grid gap-5 border-b border-black/[0.08] py-10 sm:py-14 md:grid-cols-[1fr_1.15fr]">
+              <h3 className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#6b6b72]`}>
+                [0{i + 1}] <span className="ml-2">{label}</span>
+              </h3>
+              {Array.isArray(v) ? (
+                <ul className="max-w-[560px] text-[16px] font-medium">
+                  {v.map((t) => (
+                    <li key={t} className="border-b border-black/[0.08] py-3 first:pt-0 last:border-0">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="max-w-[560px] text-[17px] leading-relaxed text-[#3f3f46]">{v}</p>
+              )}
+            </section>
+            {after[label] && <Shots list={after[label]} />}
+          </Fragment>
         ))}
-        {w.detail && (
-          <figure className="mt-10 sm:mt-14">
-            <img
-              src={w.detail}
-              alt={w.caption}
-              loading="lazy"
-              className="block w-full rounded-[12px] border border-black/[0.08]"
-            />
-            <figcaption className="mt-3 text-[14.5px] text-[#6b6b72]">{w.caption}</figcaption>
-          </figure>
-        )}
         <div className="mt-16 flex flex-wrap items-end justify-between gap-6 border-t border-black/[0.12] pt-10">
           <div>
             <h3 className="text-[clamp(1.8rem,3.6vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.035em]">
@@ -121,13 +134,22 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
               Let&rsquo;s discuss what could be built together.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => contactWith?.({ needs: [], message: "" })}
-            className="rounded-full bg-[#9b0b38] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#121214]"
-          >
-            Start a project
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onPick(next)}
+              className="rounded-full border border-black/20 px-6 py-3.5 text-[15px] font-semibold transition-colors hover:border-[#121214]"
+            >
+              Next project: {next.name}
+            </button>
+            <button
+              type="button"
+              onClick={() => contactWith?.({ needs: [], message: "" })}
+              className="rounded-full bg-[#9b0b38] px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#121214]"
+            >
+              Start a project
+            </button>
+          </div>
         </div>
       </div>
     </div>,

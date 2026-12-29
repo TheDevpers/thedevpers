@@ -28,7 +28,7 @@ export function useReveal() {
 }
 
 /** A link to another page that switches pages in the app (and is a real link for Google). */
-function PageLink({ to, go, className, children }) {
+export function PageLink({ to, go, className, children }) {
   return (
     <a
       href={pageHref(to)}
@@ -62,9 +62,9 @@ export function AboutIntro() {
           </span>
         </h1>
         <p className="tdp-ab-lead" data-rv="">
-          The Devpers brings creative and technical disciplines together to build brands and digital
-          experiences that work as one. The goal is simple: understand the business, think carefully about the
-          solution and create something that serves a real purpose.
+          The Devpers brings creative and technical people together to build brands and websites that work as
+          one. The goal is simple: understand the business, think carefully and make something that serves a
+          real purpose.
         </p>
         <DevWalk
           className="tdp-ab-walk"
@@ -136,8 +136,8 @@ export function AboutWhatWeDo({ go }) {
               they stop and wonder.
             </p>
             <p>
-              Too often, branding, design and development happen separately. The result can feel disconnected:
-              a brand that looks one way and a website that communicates something else.
+              Too often they are made apart: a brand that looks one way, and a website that says something
+              else.
             </p>
             <p>
               The Devpers, a brand and web company from Nepal, was built around a different idea: creative
@@ -204,10 +204,9 @@ export function AboutBrand() {
             Good design should have a reason. <span>Good technology should have a purpose.</span>
           </h2>
           <div className="tdp-ab-copy" data-rv="">
-            <p>Nothing here is created just because it looks impressive or uses the latest technology.</p>
             <p>
-              Every decision should serve a purpose, whether that&rsquo;s helping a business communicate more
-              clearly, making a website easier to use or creating a stronger experience for its customers.
+              Nothing here is made just because it looks impressive or uses the latest technology. It has to
+              make a business clearer or easier to use.
             </p>
           </div>
         </div>

@@ -1,14 +1,53 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { SERVICE_GROUPS } from "../../data/serviceGroups.js";
-import { WORKS } from "../../data/projects.js";
+import { askWork, WORKS, workId } from "../../data/projects.js";
+import { pageHref } from "../../lib/router.js";
 import { FONT_MONO } from "../../lib/theme.js";
 
-/** "Bathnroom, Tapari (own concept)" */
-const examples = (names) =>
-  `${names.map((n) => (WORKS.find((w) => w.name === n)?.concept ? `${n} (own concept)` : n)).join(", ")}, on the Work page.`;
+/** The projects of a service: a picture opens the project on the Work page. */
+function Examples({ list, go }) {
+  return (
+    <div className="mt-7">
+      <p className="text-[16px] font-semibold sm:text-[17px]">See it in real work</p>
+      <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4">
+        {list.map((id) => {
+          const w = WORKS.find((x) => workId(x) === id);
+          return (
+            <li key={id}>
+              <a
+                href={pageHref("works")}
+                className="group/ex block"
+                onClick={(e) => {
+                  e.preventDefault();
+                  askWork(w);
+                  go("works");
+                }}
+              >
+                <span className="block aspect-[4/3] overflow-hidden rounded-[8px] bg-[#f1f1f1]">
+                  <img
+                    src={w.image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover/ex:scale-105"
+                  />
+                </span>
+                <span className="mt-2 block text-[14.5px] font-semibold leading-tight underline-offset-4 group-hover/ex:underline">
+                  {w.name}
+                </span>
+                <span className="block text-[13px] text-[#52525b]">
+                  {w.concept ? "Own concept" : w.industry}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 /** The five services in words: the problem, the answer, what people receive and what is not in it. */
-export function ServiceList({ contactWith, Reveal }) {
+export function ServiceList({ go, contactWith, Reveal }) {
   return (
     <div className="mx-auto w-full px-4 pb-10 pt-6 sm:px-[5vw] sm:pb-16" style={{ maxWidth: 1720 }}>
       {SERVICE_GROUPS.map((g, i) => (
@@ -54,14 +93,12 @@ export function ServiceList({ contactWith, Reveal }) {
               {[
                 ["Not included", g.apart],
                 ["Who needs it", g.ideal],
-                ["See it in", g.works && examples(g.works)],
-              ]
-                .filter(([, t]) => t)
-                .map(([k, t]) => (
-                  <p key={k} className="mt-5 text-[14.5px] leading-relaxed text-[#52525b] [&+p]:mt-2">
-                    <b className="font-semibold text-[#121214]">{k}:</b> {t}
-                  </p>
-                ))}
+              ].map(([k, t]) => (
+                <p key={k} className="mt-5 text-[14.5px] leading-relaxed text-[#52525b] [&+p]:mt-2">
+                  <b className="font-semibold text-[#121214]">{k}:</b> {t}
+                </p>
+              ))}
+              {g.works && <Examples list={g.works} go={go} />}
               <button
                 type="button"
                 onClick={() => contactWith?.({ needs: [g.name], message: "" })}

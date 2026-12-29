@@ -7,7 +7,14 @@ import searchPhoto from "../../assets/images/services/photos/09-seo.jpg";
 import sitePhone from "../../assets/images/home/bathnroom-phone.webp";
 import siteComputer from "../../assets/images/home/bathnroom-computer.webp";
 import { PROCESS_STEPS } from "../../data/process.js";
-import { RECENT_WORKS, RECENT_WORK_IMAGES, linkLabel, projectLink } from "../../data/projects.js";
+import {
+  askWork,
+  RECENT_WORKS,
+  RECENT_WORK_IMAGES,
+  WORKS,
+  linkLabel,
+  projectLink,
+} from "../../data/projects.js";
 import { SERVICES } from "../../data/services.js";
 import { pageHref } from "../../lib/router.js";
 import { JournalPreview } from "../journal/JournalPreview.jsx";
@@ -124,10 +131,9 @@ function About() {
             website gives it a place to connect with customers.
           </p>
           <p>
-            When both are developed with the same direction, the result is a more consistent experience across
-            every customer touchpoint.
+            The Devpers develops both with the same direction, so customers meet one clear business
+            everywhere.
           </p>
-          <p>From the first impression to the final interaction, every detail should have a purpose.</p>
         </div>
         <Stage w={660} h={620} className="hs-framebox">
           <Frame w={660} h={620} turn={turn} start={0.8}>
@@ -142,8 +148,8 @@ function About() {
             The right thinking behind <em>every digital decision.</em>
           </h2>
           <p>
-            From defining your brand to developing the digital experience around it, every service has a role
-            in building a stronger business presence.
+            Start with the brand and the website. Add software, marketing or security when the business needs
+            it.
           </p>
         </div>
         <dl>
@@ -202,14 +208,7 @@ function Build({ go }) {
         <h2>
           Turn your brand into a <em>digital experience.</em>
         </h2>
-        <p>
-          Digital experiences designed around your business and the people who use them. A website should
-          communicate your value and give customers a reason to take the next step.
-        </p>
-        <p>
-          From a business website to an online store or a web application, with the functions and connections
-          your business needs.
-        </p>
+        <p>A website should make your value clear and give customers a reason to take the next step.</p>
         <dl className="hs-list">
           {SERVICES.slice(0, 5).map((s) => (
             <div key={s.code}>
@@ -288,10 +287,7 @@ function Steps({ go }) {
         <h2>
           A clear process. <em>A considered result.</em>
         </h2>
-        <p>
-          Better outcomes come from understanding the problem before jumping into the solution. Every project
-          follows a considered process, shaped around its goals and requirements.
-        </p>
+        <p>Understand the problem first, then build the solution. You always know which step comes next.</p>
         <ol>
           {PROCESS_STEPS.map((s, i) => (
             <li className="hs-step" key={s.title}>
@@ -499,13 +495,10 @@ function Market({ go }) {
           </Stage>
           <div className="hs-text">
             <p className="hs-lead">
-              As your business evolves, your digital needs evolve too. Additional creative and technical
-              services help you maintain, improve and expand your digital presence.
+              A launch is a starting point. Search, social media and new tools help more of the right people
+              find you.
             </p>
-            <p>
-              From digital marketing and software development to cybersecurity, there is support for what
-              comes next.
-            </p>
+            <p>Digital marketing, software development and cybersecurity, when you need them.</p>
             <Go to="services" go={go}>
               Explore our capabilities
             </Go>
@@ -566,8 +559,8 @@ function Brand({ go }) {
           A brand shouldn&rsquo;t stop <em>at the logo.</em>
         </h2>
         <p>
-          A brand is experienced through every interaction. The identity, website, content and customer
-          journey should feel connected.
+          A brand is experienced through every interaction. For Tapari, one leaf plate became the logo, the
+          menu and the shop front.
         </p>
         <Go to="services" part="branding" go={go}>
           Explore branding
@@ -654,29 +647,23 @@ function Works({ go }) {
         <h2>
           Ideas are good. <em>Seeing them come to life is better.</em>
         </h2>
-        <p>
-          Every project starts with a different challenge. The work brings together the thinking, design and
-          technology needed to address it.
-        </p>
+        <p>Open a project to see the challenge, the thinking and what was made.</p>
         <Go to="works" go={go}>
           Explore our work
         </Go>
       </div>
       <div className="hs-worksgrid">
         {RECENT_WORKS.slice(0, SPOTS.length).map(([name, type, , field, line], i) => {
-          const live = projectLink(name);
           const [left, top, width] = SPOTS[i];
           return (
             <a
               className="hs-work"
               style={{ "--l": `${left}%`, "--t": `${top * 100}vh`, "--wd": `${width}%` }}
-              href={live || pageHref("works")}
-              {...(live ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              href={pageHref("works")}
               onClick={(e) => {
-                if (!live) {
-                  e.preventDefault();
-                  go("works");
-                }
+                e.preventDefault();
+                askWork(WORKS.find((w) => w.name === name));
+                go("works");
               }}
               key={name}
             >
@@ -685,10 +672,7 @@ function Works({ go }) {
               <small>
                 {field} · {type}
               </small>
-              <span>
-                {line}
-                {live && ` · ${linkLabel(live)} ↗`}
-              </span>
+              <span>{line}</span>
             </a>
           );
         })}
@@ -739,12 +723,12 @@ function Team({ go }) {
           The people <em>behind the work.</em>
         </h2>
         <p>
-          Good digital work takes more than good ideas. It takes people who understand the details, challenge
-          assumptions and care about the outcome.
+          Good digital work takes people who understand the details, challenge assumptions and care about the
+          outcome.
         </p>
         <p>
-          Saugat Rasaily, Bishal Poudel Khatri and Kridish Basnet lead the work. You know who is responsible,
-          and you can talk to them directly.
+          Saugat Rasaily looks after clients, Bishal Poudel Khatri the brand and marketing, Kridish Basnet the
+          technology. You can talk to each of them directly.
         </p>
         <Go to="about" go={go}>
           Get to know us

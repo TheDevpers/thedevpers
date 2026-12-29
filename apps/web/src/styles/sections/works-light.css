@@ -1,22 +1,7 @@
-/* Works page on white. */
+/* White pages: the filter buttons of the Journal. */
 .tdp-lightpage {
   background: var(--page);
   color: #121214;
-}
-.tdp-lightpage .tdp-nodes {
-  background-image: linear-gradient(to right, rgba(60, 82, 98, 0.15) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(60, 82, 98, 0.15) 1px, transparent 1px);
-}
-.tdp-lightpage .tdp-rc-shade {
-  background: #000;
-  opacity: 0.06;
-}
-.tdp-lightpage .tdp-ring.hot:has(.tdp-rc:hover) .tdp-rc-shade {
-  background: var(--page);
-  opacity: 0.55;
-}
-.tdp-lightpage .tdp-ring.hot .tdp-rc:hover .tdp-rc-shade {
-  opacity: 0;
 }
 .tdp-lightpage .tdp-wg-tabs button {
   background-color: #fff;
@@ -36,17 +21,4 @@
 }
 .tdp-lightpage .tdp-wg-tabs button:focus-visible {
   outline-color: #9b0b38;
-}
-.tdp-lightpage .tdp-wg-eyebrow,
-.tdp-lightpage .tdp-wg-kind {
-  color: #53606a;
-}
-.tdp-lightpage .tdp-wg-img {
-  border-color: rgba(30, 48, 60, 0.14);
-}
-.tdp-lightpage .tdp-wg-go {
-  border-color: rgba(30, 48, 60, 0.25);
-}
-.tdp-lightpage .tdp-wg-card:hover .tdp-wg-go {
-  color: #fff;
 }

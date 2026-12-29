@@ -18,9 +18,6 @@ const PARTS = [
   { id: "client-testimonials", label: "Client testimonials" },
 ];
 
-/** Other pages ask to open a client's testimonial here (e.g. a click on the Works ring). */
-export const OPEN_TESTIMONIAL_KEY = "tdp-open-testimonial";
-
 /**
  * About us: a list of titles on the left (a bar along the top on smaller screens) and,
  * on plain black, who we are, the team, our stories and client testimonials.
@@ -65,20 +62,6 @@ export function TeamPage({ go, contactWith }) {
       nav.scrollTo({ left: Math.max(0, a.offsetLeft - 16), behavior: "smooth" });
     }
   }, [here]);
-
-  // arriving from another page to see one client's testimonial
-  useEffect(() => {
-    const want = sessionStorage.getItem(OPEN_TESTIMONIAL_KEY);
-    if (want === null) {
-      return;
-    }
-    sessionStorage.removeItem(OPEN_TESTIMONIAL_KEY);
-    const id = setTimeout(() => {
-      document.getElementById("client-testimonials")?.scrollIntoView();
-      setOpen(Number(want));
-    }, 250);
-    return () => clearTimeout(id);
-  }, []);
 
   const jump = (id) => (e) => {
     e.preventDefault();
