@@ -6,7 +6,8 @@ import { FooterMark } from "./FooterMark.jsx";
 import { Phones } from "../ui/Phones.jsx";
 import { NavLink } from "../ui/NavLink.jsx";
 import { FOOTER_LINKS, LEGAL_LINKS } from "../../data/navigation.js";
-import { CONTAINER, FONT_MONO } from "../../lib/theme.js";
+import { SERVICE_GROUPS } from "../../data/serviceGroups.js";
+import { CONTAINER } from "../../lib/theme.js";
 /**
  * Full-height site footer: links, contact e-mail, and the big outlined name with Dev and the ball on it (FooterMark).
  */
@@ -19,7 +20,8 @@ export function Footer({ go }) {
             <Wordmark size={27} className="tdp-wordmark" />
           </NavLink>
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-            Websites, apps and IT support for businesses that want to grow.
+            The Devpers brings brand strategy, creative thinking and technology together to help businesses
+            build meaningful digital experiences.
           </p>
           <p className="mt-4 text-sm text-[#FFFFFF]">
             <a href={`mailto:${EMAIL}`} className="tdp-hovercloth">
@@ -61,7 +63,7 @@ export function Footer({ go }) {
           <div>
             <h4 className="text-sm font-semibold text-[#FFFFFF]">Explore</h4>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_LINKS.slice(0, 3).map((t) => (
+              {FOOTER_LINKS.map((t) => (
                 <li key={t.to}>
                   <NavLink
                     to={t.to}
@@ -75,16 +77,17 @@ export function Footer({ go }) {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-[#FFFFFF]">More</h4>
+            <h4 className="text-sm font-semibold text-[#FFFFFF]">Services</h4>
             <ul className="mt-4 space-y-2.5">
-              {FOOTER_LINKS.slice(3).map((t) => (
-                <li key={t.to}>
+              {SERVICE_GROUPS.map((t) => (
+                <li key={t.id}>
                   <NavLink
-                    to={t.to}
+                    to="services"
+                    part={t.id}
                     go={go}
                     className="text-sm text-[#A1A1AA] transition-colors hover:text-[#FFFFFF]"
                   >
-                    {t.label}
+                    {t.name}
                   </NavLink>
                 </li>
               ))}
@@ -121,7 +124,7 @@ export function Footer({ go }) {
         >
           <p className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
             <span className="w-full text-center sm:w-auto">
-              © {new Date().getFullYear()} TheDevPers. All rights reserved.
+              © {new Date().getFullYear()} The Devpers. All rights reserved.
             </span>
             {LEGAL_LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} go={go} className="py-1 underline-offset-4 hover:underline">
@@ -129,10 +132,7 @@ export function Footer({ go }) {
               </NavLink>
             ))}
           </p>
-          <span className={`${FONT_MONO} tracking-[0.3em]`}>
-            CODE <span className="text-[#CFE7EA]">•</span> CREATE <span className="text-[#CFE7EA]">•</span>{" "}
-            ELEVATE
-          </span>
+          <span className="text-sm text-white">Brand and website, built as one.</span>
         </div>
       </div>
     </footer>

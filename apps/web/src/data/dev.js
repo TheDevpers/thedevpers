@@ -45,7 +45,7 @@ const KINDS = [
   ["Web Apps", "webapp software dashboard portal crm system"],
   ["SEO", "seo google ranking rank search"],
   ["Digital Marketing", "marketing ads advertising facebook instagram social tiktok boost"],
-  ["Cyber Security", "security secure hack hacked cyber safe ssl"],
+  ["Cybersecurity", "cybersecurity security secure hack hacked cyber safe ssl"],
   ["Cloud & Hosting", "hosting host cloud server domain backup"],
   ["UI & UX Design", "ui ux figma screens"],
   ["Animation & Motion", "animation animated motion"],
@@ -206,7 +206,7 @@ function answer(question, here) {
 
   const steps = {
     text: PROCESS_STEPS.map((p, i) => `${i + 1}. ${p.title}: ${p.desc}`).join("\n"),
-    links: [page("How we work", "home", "how-we-work"), page("Start a project", "contact")],
+    links: [page("The process", "home", "how-we-work"), page("Start a project", "contact")],
   };
   if (/\bhow (do |does |can )?(you|we|they|it|devpers) (all )?works?\b/.test(said.join(" "))) {
     return steps;
@@ -222,9 +222,9 @@ function answer(question, here) {
     return s
       ? {
           text: `${s.title}: ${s.weeks === "Ongoing" ? "ongoing, month by month" : `usually ${s.weeks}`}.`,
-          links: [page("How we work", "home", "how-we-work")],
+          links: [page("The process", "home", "how-we-work")],
         }
-      : { text: faq("How long"), links: [page("How we work", "home", "how-we-work")] };
+      : { text: faq("How long"), links: [page("The process", "home", "how-we-work")] };
   }
   if (said.some((w) => ["phones", "tablet", "tablets", "responsive"].includes(w))) {
     return { text: faq("Will my website work on phones") };
@@ -266,8 +266,8 @@ function answer(question, here) {
   }
   if (is("team")) {
     return {
-      text: "The Devpers is a brand and web company from Nepal. One team for websites, apps, marketing and security.",
-      links: [page("About us", "about")],
+      text: "The Devpers is a creative and digital company from Nepal. Brand and website, built as one.",
+      links: [page("About", "about")],
     };
   }
   if (is("services")) {

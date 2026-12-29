@@ -7,23 +7,36 @@
   /* brand burgundy fading down into the light page */
   background: linear-gradient(
     180deg,
-    #7E082D 0%,
-    #9B0B38 24%,
-    #B3492F 35%,
-    #E3B296 45%,
-    #F0E5DF 54%,
+    #7e082d 0%,
+    #9b0b38 24%,
+    #b3492f 35%,
+    #e3b296 45%,
+    #f0e5df 54%,
     var(--page) 63%
   );
 }
 .tdp-touch-head {
   font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.6rem, 7.2vw, 8.6rem);
+}
+.tdp-touch-head h1 {
+  max-width: 24ch;
+  margin: 0 auto;
+  font-size: clamp(2.2rem, min(4.3vw, 7.4vh), 5rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.tdp-touch-head p {
+  max-width: 62ch;
+  margin: 1rem auto 0;
+  font-size: clamp(0.98rem, 1.2vw, 1.15rem);
+  line-height: 1.45;
   text-wrap: balance;
 }
 @media (max-width: 699px) {
-  .tdp-touch-head {
-    font-size: 12.5vw;
-    line-height: 0.92;
+  .tdp-touch-head h1 {
+    font-size: 8.2vw;
   }
 }
 
@@ -119,7 +132,7 @@
 .tdp-st:focus-visible {
   box-shadow:
     0 0 0 3px #fff,
-    0 0 0 5px #9B0B38;
+    0 0 0 5px #9b0b38;
 }
 .tdp-st-shade {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 34%),
@@ -550,7 +563,7 @@
   animation: tdp-kt-word 1s cubic-bezier(0.75, 0, 0.2, 1) calc(0.3s + var(--i) * 0.82s) both;
 }
 .tdp-kt-word.last {
-  color: #F6ECE7;
+  color: #f6ece7;
   animation: tdp-kt-last 1s cubic-bezier(0.2, 0.9, 0.2, 1) calc(0.3s + var(--i) * 0.82s) both;
 }
 @keyframes tdp-kt-word {
@@ -612,7 +625,7 @@
 }
 @keyframes tdp-kt-tick {
   to {
-    background: #9B0B38;
+    background: #9b0b38;
   }
 }
 .tdp-kt-tail {

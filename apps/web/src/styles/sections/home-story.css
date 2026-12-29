@@ -465,6 +465,7 @@ html.lenis body {
 }
 /* over the words of "Any Size" and the towers: sized in pixels */
 .hs-anyball.hs-anyball,
+.hs-stick > .hs-ball,
 .hs-towers > .hs-ball {
   position: absolute;
   left: calc(var(--r) * -1);
@@ -473,11 +474,16 @@ html.lenis body {
   z-index: 2;
 }
 .hs-anyball.hs-anyball,
+.hs-stick > .hs-ball,
 .hs-towers > .hs-ball {
   --r: 22px;
 }
+.hs-stick > .hs-ball {
+  --r: 18px;
+}
 @media (min-width: 768px) {
   .hs-anyball.hs-anyball,
+  .hs-stick > .hs-ball,
   .hs-towers > .hs-ball {
     --r: 34px;
   }
@@ -633,7 +639,7 @@ html.lenis body {
 }
 .hs-stick {
   position: sticky;
-  top: calc(50vh - 11vw);
+  top: calc(57vh - 11vw);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1149,6 +1155,7 @@ html.lenis body {
   }
   .hs-stage .hs-ball,
   .hs-anyball.hs-anyball,
+  .hs-stick > .hs-ball,
   .hs-towers > .hs-ball,
   .hs-stage .hs-plane {
     display: none;

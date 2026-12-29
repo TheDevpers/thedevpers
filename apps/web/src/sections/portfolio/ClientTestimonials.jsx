@@ -77,12 +77,10 @@ export function ClientTestimonials({
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <h2 className="text-balance text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
             Client{" "}
-            <span className="font-['Instrument_Serif',serif] font-normal italic tdp-cloth">
-              testimonials
-            </span>
+            <span className="font-['Instrument_Serif',serif] font-normal italic tdp-cloth">testimonials</span>
           </h2>
           <p className="max-w-sm text-[17px] leading-relaxed text-[#A1A1AA]">
-            The businesses we work with, in their own words. <span className="only-fine">Click</span>
+            Businesses that work with The Devpers. <span className="only-fine">Click</span>
             <span className="only-touch">Tap</span> a client to hear their story.
           </p>
         </div>

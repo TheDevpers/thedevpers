@@ -1,23 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon } from "lucide-react";
-import { WORKS, WORK_CATEGORIES, linkLabel, projectLink } from "../../data/projects.js";
+import { ArrowRightIcon } from "lucide-react";
+import { WORKS, WORK_CATEGORIES } from "../../data/projects.js";
+import { ProjectCase } from "./ProjectCase.jsx";
 
 const LABEL = Object.fromEntries(WORK_CATEGORIES.map((c) => [c.id, c.label]));
 
-function Card({ w }) {
-  const live = w.category === "websites" ? projectLink(w.name) : "";
-  const Tag = live ? "a" : "div";
+function Card({ w, onOpen }) {
   return (
-    <Tag
-      {...(live
-        ? {
-            href: live,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            "aria-label": `${w.name}: visit ${linkLabel(live)} (opens in a new tab)`,
-          }
-        : {})}
-      className={`tdp-wg-card group ${w.soon ? "soon" : ""}`}
+    <button
+      type="button"
+      onClick={() => onOpen(w)}
+      className={`tdp-wg-card group w-full text-left ${w.soon ? "soon" : ""}`}
     >
       <span className="tdp-wg-img">
         {w.image ? (
@@ -33,15 +26,18 @@ function Card({ w }) {
       <span className="tdp-wg-meta">
         <span>
           <span className="tdp-wg-name">{w.name}</span>
-          <span className="tdp-wg-kind">{w.soon ? `${w.kind} · In progress` : w.kind}</span>
-        </span>
-        {live && (
-          <span className="tdp-wg-go" aria-hidden="true">
-            <ArrowUpRightIcon />
+          <span className="tdp-wg-industry">
+            {w.industry}
+            {w.soon && " · In progress"}
           </span>
-        )}
+          <span className="tdp-wg-kind">{w.kind}</span>
+          <span className="tdp-wg-view">View project</span>
+        </span>
+        <span className="tdp-wg-go" aria-hidden="true">
+          <ArrowRightIcon />
+        </span>
       </span>
-    </Tag>
+    </button>
   );
 }
 
@@ -50,8 +46,9 @@ function Card({ w }) {
  * The title and buttons stay at the top (with the logo and menu) while the projects scroll up and
  * disappear under them; when the projects are finished the title leaves and the footer follows.
  */
-export function WorksGallery() {
+export function WorksGallery({ contactWith }) {
   const [cat, setCat] = useState("all");
+  const [open, setOpen] = useState(null);
   const sec = useRef(null);
   const head = useRef(null);
   const grid = useRef(null);
@@ -90,21 +87,17 @@ export function WorksGallery() {
       window.scrollTo({ top: window.scrollY + top, behavior: "instant" });
     }
   };
-  const tabs = [{ id: "all", label: "All" }, ...WORK_CATEGORIES];
+  const tabs = [{ id: "all", label: "All work" }, ...WORK_CATEGORIES];
   const list = cat === "all" ? WORKS : WORKS.filter((w) => w.category === cat);
   return (
-    <section
-      ref={sec}
-      className="tdp-wg tdp-onnodes relative z-[2]"
-      aria-labelledby="tdp-wg-title"
-    >
+    <section ref={sec} className="tdp-wg tdp-onnodes relative z-[2]" aria-labelledby="tdp-wg-title">
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
         <div ref={head} className="tdp-wg-head">
-          <p className="tdp-wg-eyebrow">Our work</p>
+          <p className="tdp-wg-eyebrow">Selected projects</p>
           <div className="mt-3 flex flex-col gap-5 sm:mt-4 lg:flex-row lg:items-end lg:justify-between">
-            <h1 id="tdp-wg-title" className="tdp-wg-title">
+            <h2 id="tdp-wg-title" className="tdp-wg-title">
               Websites <span>&amp; branding.</span>
-            </h1>
+            </h2>
             <div className="tdp-wg-tabs" role="tablist" aria-label="Kind of work">
               {tabs.map((t) => {
                 const n = t.id === "all" ? WORKS.length : WORKS.filter((w) => w.category === t.id).length;
@@ -127,11 +120,12 @@ export function WorksGallery() {
         <div ref={grid} className="tdp-wg-grid" key={cat}>
           {list.map((w, i) => (
             <div key={`${w.category}-${i}`} className="tdp-wg-cell" style={{ "--i": i }}>
-              <Card w={w} />
+              <Card w={w} onOpen={setOpen} />
             </div>
           ))}
         </div>
       </div>
+      {open && <ProjectCase work={open} onClose={() => setOpen(null)} contactWith={contactWith} />}
     </section>
   );
 }

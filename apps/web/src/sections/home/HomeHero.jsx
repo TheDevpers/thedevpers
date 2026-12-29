@@ -43,12 +43,12 @@ export function HomeHero({ go, playIntro }) {
                 Brand and website, <em>built as one.</em>
               </h1>
               <p>
-                We shape brands and build digital experiences that help businesses stand out, connect with
+                Shaping brands and building digital experiences that help businesses stand out, connect with
                 customers and grow online.
               </p>
               <p>
-                From defining your identity to bringing it to life on the web, we make every part of your
-                digital presence work together.
+                From defining your identity to bringing it to life on the web, every part of your digital
+                presence works together.
               </p>
               <p className="hs-small">Strategy. Identity. Digital experience.</p>
               <div className="hs-btns">

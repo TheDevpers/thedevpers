@@ -4,8 +4,7 @@
   color: #121214;
 }
 .tdp-lightpage .tdp-nodes {
-  background-image:
-    linear-gradient(to right, rgba(60, 82, 98, 0.15) 1px, transparent 1px),
+  background-image: linear-gradient(to right, rgba(60, 82, 98, 0.15) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(60, 82, 98, 0.15) 1px, transparent 1px);
 }
 .tdp-lightpage .tdp-rc-shade {

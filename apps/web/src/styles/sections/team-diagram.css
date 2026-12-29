@@ -198,7 +198,7 @@
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  border: 3px solid #9B0B38;
+  border: 3px solid #9b0b38;
   pointer-events: none;
 }
 .tdp-tl-brand {
@@ -231,7 +231,28 @@
   margin-top: 10px;
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 600;
-  color: #F6ECE7;
+  color: #f6ece7;
+}
+.tdp-tl-intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 1.25rem;
+  transform: translateY(-100%);
+  text-align: center;
+  pointer-events: none;
+}
+.tdp-tl-intro h2 {
+  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.tdp-tl-intro p {
+  max-width: 46ch;
+  margin: 1rem auto 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
 }
 .tdp-tl-hint {
   position: absolute;

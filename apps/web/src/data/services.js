@@ -15,7 +15,7 @@ export const SERVICES = [
   {
     code: "TDP-01",
     color: "#EADCD4",
-    kind: "Build",
+    kind: "Website Development",
     title: "Business Websites",
     sub: "Fast sites that win customers",
     icon: CodeXmlIcon,
@@ -32,7 +32,7 @@ export const SERVICES = [
   {
     code: "TDP-02",
     color: "#B9C6EE",
-    kind: "Build",
+    kind: "Software Development",
     title: "Web Apps",
     sub: "Software in the browser",
     icon: RocketIcon,
@@ -49,7 +49,7 @@ export const SERVICES = [
   {
     code: "TDP-03",
     color: "#EED9A0",
-    kind: "Sell",
+    kind: "Website Development",
     title: "Online Stores",
     sub: "Shops people enjoy",
     icon: ShoppingBagIcon,
@@ -66,7 +66,7 @@ export const SERVICES = [
   {
     code: "TDP-04",
     color: "#CFE2A3",
-    kind: "Build",
+    kind: "Software Development",
     title: "Mobile Apps",
     sub: "iPhone and Android",
     icon: SparklesIcon,
@@ -83,12 +83,12 @@ export const SERVICES = [
   {
     code: "TDP-05",
     color: "#D5C8F0",
-    kind: "Design",
+    kind: "Website Development",
     title: "UI & UX Design",
     sub: "Clear, calm screens",
     icon: PenToolIcon,
     weeks: "2–5 weeks",
-    desc: "Screens that make sense the first time. We design, test with real people and hand over files your team can use.",
+    desc: "Screens that make sense the first time. Designed, tested with real people and handed over as files your team can use.",
     steps: [
       ["Understand your users", "Week 1"],
       ["Sketch the flows", "Week 1–2"],
@@ -100,7 +100,7 @@ export const SERVICES = [
   {
     code: "TDP-06",
     color: "#B5E2E4",
-    kind: "Run",
+    kind: "Website Development",
     title: "Cloud & Hosting",
     sub: "Online, safe and quick",
     icon: CloudIcon,
@@ -117,7 +117,7 @@ export const SERVICES = [
   {
     code: "TDP-07",
     color: "#A6D9C3",
-    kind: "Grow",
+    kind: "Digital Marketing",
     title: "Digital Marketing",
     sub: "Ads, social and email",
     icon: ChartColumnIcon,
@@ -134,12 +134,12 @@ export const SERVICES = [
   {
     code: "TDP-08",
     color: "#DAD5CB",
-    kind: "Protect",
-    title: "Cyber Security",
+    kind: "Cybersecurity",
+    title: "Cybersecurity",
     sub: "Keep your business safe",
     icon: ShieldCheckIcon,
     weeks: "1–3 weeks",
-    desc: "We find the weak spots before attackers do, lock down your accounts and devices, and keep watch so you can sleep easy.",
+    desc: "Find the weak spots before attackers do, lock down your accounts and devices, and keep watch so you can sleep easy.",
     steps: [
       ["Security check-up", "Week 1"],
       ["Fix the weak spots", "Week 1–2"],
@@ -151,12 +151,12 @@ export const SERVICES = [
   {
     code: "TDP-09",
     color: "#F4C9B8",
-    kind: "Grow",
+    kind: "Digital Marketing",
     title: "SEO",
     sub: "Get found on Google",
     icon: SearchIcon,
     weeks: "Ongoing",
-    desc: "Show up when people search for what you do. We fix the technical side, write pages that answer real questions and track your rankings every month.",
+    desc: "Show up when people search for what you do. The technical side fixed, pages that answer real questions and your rankings tracked every month.",
     steps: [
       ["Site & keyword audit", "Week 1"],
       ["Fix technical issues", "Week 1–2"],
@@ -168,7 +168,7 @@ export const SERVICES = [
   {
     code: "TDP-10",
     color: "#C9D7F2",
-    kind: "Create",
+    kind: "Branding",
     title: "Animation & Motion",
     sub: "Graphics that move",
     icon: WandSparklesIcon,
@@ -185,12 +185,12 @@ export const SERVICES = [
   {
     code: "TDP-11",
     color: "#E7D3A8",
-    kind: "Create",
+    kind: "Digital Marketing",
     title: "Video Editing",
     sub: "Reels, ads and stories",
     icon: VideoIcon,
     weeks: "2–7 days",
-    desc: "We turn your raw footage into clean, punchy videos for Instagram, TikTok, YouTube and ads, with captions, colour and music done right.",
+    desc: "Your raw footage turned into clean, punchy videos for Instagram, TikTok, YouTube and ads, with captions, colour and music done right.",
     steps: [
       ["Share your footage", "Day 1"],
       ["Rough cut", "Day 2–3"],

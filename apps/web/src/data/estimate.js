@@ -13,9 +13,11 @@ import { whatsapp } from "./contact.js";
  */
 export const CURRENCY = "Rs.";
 
-const WEB = "Website & Software Development";
+const WEB = "Website Development";
+const SOFT = "Software Development";
+const BRAND = "Branding";
 const MKT = "Digital Marketing";
-const SEC = "Cyber Security";
+const SEC = "Cybersecurity";
 
 const o = (name, add = 0, hint = "") => ({ name, add, hint });
 
@@ -63,7 +65,7 @@ const STAGE = {
   ],
 };
 const PLACE = {
-  ask: "What should we protect?",
+  ask: "What needs protection?",
   options: [
     o("One website"),
     o("A small office", 0.5, "Up to 10 people."),
@@ -77,7 +79,7 @@ export const GROUPS = [
     name: "Website or app",
     hint: "Design, websites, stores, CRM, SaaS",
     need: WEB,
-    ask: "What are we building?",
+    ask: "What are you building?",
     kinds: [
       {
         id: "uiux",
@@ -88,7 +90,7 @@ export const GROUPS = [
         words: "ui ux uiux figma",
         questions: [
           {
-            ask: "What do we design?",
+            ask: "What needs designing?",
             options: [o("A website"), o("A mobile app", 0.5), o("A dashboard or software", 0.8)],
           },
           {
@@ -157,6 +159,7 @@ export const GROUPS = [
       },
       {
         id: "crm",
+        need: SOFT,
         name: "CRM system",
         hint: "Customers, bills and staff in one place.",
         from: 120000,
@@ -185,6 +188,7 @@ export const GROUPS = [
       },
       {
         id: "saas",
+        need: SOFT,
         name: "SaaS product",
         hint: "Your own software that others pay to use.",
         from: 250000,
@@ -194,7 +198,7 @@ export const GROUPS = [
           {
             ask: "How far is your idea?",
             options: [
-              o("Only an idea", 0.2, "We plan it with you."),
+              o("Only an idea", 0.2, "It gets planned with you."),
               o("I have a plan"),
               o("The design is ready", -0.1),
               o("It exists, make it better", 0.1),
@@ -225,6 +229,7 @@ export const GROUPS = [
       },
       {
         id: "mobile",
+        need: SOFT,
         name: "Mobile app",
         hint: "For Android and iPhone.",
         from: 200000,
@@ -256,6 +261,7 @@ export const GROUPS = [
       },
       {
         id: "webapp",
+        need: SOFT,
         name: "Web app or dashboard",
         hint: "A tool made for the way you work.",
         from: 150000,
@@ -313,7 +319,7 @@ export const GROUPS = [
     id: "brand",
     name: "Branding",
     hint: "Logo, identity, a new look",
-    need: MKT,
+    need: BRAND,
     ask: "What does your brand need?",
     kinds: [
       {
@@ -333,7 +339,7 @@ export const GROUPS = [
               logo("both", "Combined", 0.3, "Symbol and name together."),
               logo("emblem", "Emblem", 0.4, "The name inside a badge."),
               logo("mascot", "Mascot", 0.9, "A character of your own."),
-              o("Not sure, you decide", 0.2, "We look at your business and suggest one."),
+              o("Not sure, you decide", 0.2, "The team looks at your business and suggests one."),
             ],
           },
           {
@@ -419,7 +425,7 @@ export const GROUPS = [
     name: "Marketing",
     hint: "Social media, ads, SEO, video",
     need: MKT,
-    ask: "What should we do for you?",
+    ask: "What do you need help with?",
     kinds: [
       {
         id: "social",
@@ -433,7 +439,7 @@ export const GROUPS = [
           STAGE,
           PLATFORMS,
           {
-            ask: "How often should we post?",
+            ask: "How often should posts go out?",
             options: [o("2 or 3 times a week"), o("Almost every day", 0.5), o("Every day, with reels", 1)],
           },
         ],
@@ -479,7 +485,7 @@ export const GROUPS = [
       {
         id: "video",
         name: "Videos and reels",
-        hint: "We edit, you post.",
+        hint: "Edited for you, posted by you.",
         from: 12000,
         per: "month",
         time: "Every month",
@@ -506,19 +512,19 @@ export const GROUPS = [
     name: "Security",
     hint: "Check-ups, protection, help",
     need: SEC,
-    ask: "How can we keep you safe?",
+    ask: "How can your business stay safe?",
     kinds: [
       {
         id: "check",
         name: "A check-up",
-        hint: "We find the weak spots.",
+        hint: "Find the weak spots.",
         from: 8000,
         time: "1–3 weeks",
         words: "security secure",
         questions: [
           PLACE,
           {
-            ask: "How deep should we look?",
+            ask: "How deep should the check go?",
             options: [
               o("A quick scan"),
               o("A full check", 1.5, "With a list of what to fix."),
@@ -538,7 +544,7 @@ export const GROUPS = [
         questions: [
           PLACE,
           {
-            ask: "What should we take care of?",
+            ask: "What should be taken care of?",
             many: true,
             options: [
               o("Watching day and night", 0.6),
@@ -551,10 +557,10 @@ export const GROUPS = [
       },
       {
         id: "hacked",
-        name: "Help, we got hacked!",
-        hint: "We start straight away.",
+        name: "Help, my website got hacked!",
+        hint: "Help starts straight away.",
         from: 15000,
-        time: "We start the same day",
+        time: "Starts the same day",
         words: "hack hacked",
         questions: [
           PLACE,
@@ -595,6 +601,10 @@ export function range(kind, picks = []) {
 export const rangeText = (kind, [low, high]) =>
   `${CURRENCY} ${num(low)} – ${num(high)}${kind.per ? " a month" : ""}`;
 
+/** Under the estimator, and next to every price it gives. */
+export const DISCLAIMER =
+  "This estimate is an initial guide, not a final quotation or contractual offer. The scope, deliverables, timeline and pricing are confirmed after a review of your requirements, before work begins.";
+
 export const CONTACT_NOTE =
   "This is only to give you an idea, not the real price. For the real price, send us a message on the Contact page. Your answers go with it.";
 
@@ -607,7 +617,7 @@ export function enquiry(group, kind, picks) {
   ]);
   const lines = items.map(([q, a]) => `• ${q} ${a}`);
   const hello = "Hi! I answered Dev's questions";
-  const end = "Can we talk about the full price?";
+  const end = "I'd like to talk about the full price.";
   return {
     price,
     items,
@@ -615,7 +625,7 @@ export function enquiry(group, kind, picks) {
       [`${hello} about: ${kind.name}.`, ...lines, `Rough estimate: ${price}`, end].join("\n"),
     ),
     prefill: {
-      needs: [group.need],
+      needs: [kind.need ?? group.need],
       message: `${hello}. ${end}`,
       // travels separately, so the answers always reach the inbox
       quote: {

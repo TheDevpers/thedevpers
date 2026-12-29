@@ -48,7 +48,7 @@ export const HEADS = [
     phone: "9768583690",
     photo: kridish,
     accent: "#9B0B38",
-    teams: ["Web development", "Apps & software", "Cyber security", "Cloud & hosting"],
+    teams: ["Web development", "Apps & software", "Cybersecurity", "Cloud & hosting"],
   },
 ];
 

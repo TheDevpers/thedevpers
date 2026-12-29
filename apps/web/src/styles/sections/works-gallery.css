@@ -25,7 +25,7 @@
   max-width: 13ch;
 }
 .tdp-wg-title span {
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-wg-tabs {
   display: flex;
@@ -60,19 +60,19 @@
   background: rgba(255, 255, 255, 0.1);
 }
 .tdp-wg-tabs button:hover {
-  border-color: #9B0B38;
+  border-color: #9b0b38;
   color: #fff;
 }
 .tdp-wg-tabs button.on {
   background: var(--burg-fill);
-  border-color: #9B0B38;
+  border-color: #9b0b38;
   color: #fff;
 }
 .tdp-wg-tabs button.on i {
   background: rgba(0, 0, 0, 0.2);
 }
 .tdp-wg-tabs button:focus-visible {
-  outline: 2px solid #F6ECE7;
+  outline: 2px solid #f6ece7;
   outline-offset: 3px;
 }
 
@@ -146,7 +146,7 @@
   transition: color 0.4s ease;
 }
 .tdp-wg-card:hover .tdp-wg-ph {
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-wg-cat,
 .tdp-wg-concept {
@@ -166,7 +166,7 @@
 .tdp-wg-concept {
   right: 14px;
   background: rgba(155, 11, 56, 0.18);
-  color: #F6ECE7;
+  color: #f6ece7;
   border: 1px solid rgba(155, 11, 56, 0.4);
 }
 .tdp-wg-meta {
@@ -191,6 +191,21 @@
   font-size: 14px;
   color: #a1a1aa;
 }
+.tdp-wg-industry {
+  display: block;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #9b0b38;
+}
+.tdp-wg-view {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .tdp-wg-go {
   flex: none;
   width: 36px;
@@ -209,7 +224,7 @@
 }
 .tdp-wg-card:hover .tdp-wg-go {
   background: var(--burg-fill);
-  border-color: #9B0B38;
+  border-color: #9b0b38;
 }
 /* phones on their side: too little height to keep the title on screen */
 @media (max-height: 480px) {
@@ -223,5 +238,16 @@
 @media (prefers-reduced-motion: reduce) {
   .tdp-wg-cell {
     animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .tdp-wg-tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .tdp-wg-tabs button {
+    padding-inline: 11px;
+    white-space: nowrap;
   }
 }

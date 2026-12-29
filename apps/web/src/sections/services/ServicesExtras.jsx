@@ -4,6 +4,7 @@ import { DevWalk } from "../../components/dev/DevWalk.jsx";
 import { CLIENTS, RECENT_WORKS } from "../../data/projects.js";
 import { useInView } from "../../hooks/useInView.js";
 import { FONT_MONO } from "../../lib/theme.js";
+import { ServiceList } from "./ServiceList.jsx";
 
 /** Client names as text wordmarks (each set in its own type style). */
 const WORDMARK = [
@@ -59,7 +60,7 @@ function Reveal({ children, delay = 0, className = "" }) {
 }
 
 /**
- * Below the services grid: a scrolling strip of client names, "Selected work"
+ * Below the services grid: the five services in words, a scrolling strip of client names, "Selected work"
  * and "Why businesses choose us".
  */
 export function ServicesExtras({ go, contactWith }) {
@@ -67,14 +68,15 @@ export function ServicesExtras({ go, contactWith }) {
   const works = RECENT_WORKS.slice(0, 4);
   return (
     <section data-light="" className="relative bg-white pb-24 text-[#121214]">
+      <ServiceList contactWith={contactWith} Reveal={Reveal} />
       {/* Dev walks along the top of the client strip */}
       <DevWalk
         className="light mx-auto h-[190px] w-full sm:h-[230px]"
         size={(w) => (w < 700 ? 0.3 : 0.38)}
         lines={[
-          "Websites, apps, logos... we do it all.",
+          "Websites, apps, logos... all in one place.",
           "One team. And one ball.",
-          "These are some of our clients.",
+          "These are some of the clients.",
           "Questions? The answers are further down.",
         ]}
       />
@@ -158,7 +160,7 @@ export function ServicesExtras({ go, contactWith }) {
       <div className="mx-auto w-full px-4 pt-20 sm:px-[5vw] sm:pt-28" style={{ maxWidth: 1720 }}>
         <Reveal className="flex items-end justify-between gap-4">
           <h2 className="text-[1.7rem] font-medium tracking-[-0.03em] sm:text-[2.3rem]">
-            Why businesses <span className="text-[#8a8a90]">choose us.</span>
+            Why businesses choose <span className="text-[#8a8a90]">The Devpers.</span>
           </h2>
           <button
             type="button"
@@ -177,15 +179,15 @@ export function ServicesExtras({ go, contactWith }) {
             ],
             [
               "A fixed quote up front",
-              "We agree the scope and the price before we start, so there are no surprise bills along the way.",
+              "The scope and the price are agreed before work starts, so there are no surprise bills along the way.",
             ],
             [
               "Progress every week",
               "You see real work every week and your feedback goes straight into the next step.",
             ],
             [
-              "We stay after launch",
-              "Updates, backups, security and help when you need it — we look after what we build.",
+              "Support after launch",
+              "Updates, backups, security and help when you need it, for everything that gets built.",
             ],
           ].map(([t, d], i) => (
             <Reveal key={t} delay={i * 0.08}>

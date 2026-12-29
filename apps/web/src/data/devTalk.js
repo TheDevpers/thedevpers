@@ -27,17 +27,17 @@ export const TALK = [
       "scam|scammer|scammers|fraud|fake|cheat|cheater|cheaters|thug|thugs",
       `real|legit|genuine company|devpers|agency|business`,
     ],
-    text: "We are real, and easy to check. You can see our three heads with their names, photos and phone numbers on the About page, open work we have made, and call us before you decide anything.",
+    text: "The Devpers is real, and easy to check. The About page shows the three heads with their names and photos, the Work page shows the projects, and you can call before you decide anything.",
     links: [page("Meet the team", "about"), page("See our works", "works"), chat],
   },
   {
     when: ["complaint|complain|complaints|refund|unhappy|disappointed|problem|issue"],
-    text: `We want to make it right. Tell the team what happened on ${PHONES_TEXT} or ${EMAIL} and a real person will help you.`,
+    text: `The team wants to make it right. Tell the team what happened on ${PHONES_TEXT} or ${EMAIL} and a real person will help you.`,
     links: [chat, page("Contact page", "contact")],
   },
   {
     when: [`bad|worst|useless|terrible|poor|naramro ${US}`],
-    text: "I'm sorry to hear that. We care about doing good work, so please tell the team what went wrong and give them the chance to fix it.",
+    text: "I'm sorry to hear that. Good work matters here, so please tell the team what went wrong and give them the chance to fix it.",
     links: [chat],
   },
   {
@@ -52,8 +52,8 @@ export const TALK = [
     ],
     not: "price|much",
     price: true,
-    text: "You see the design before we build it, and we show you progress every week, so your feedback goes in along the way. If you want something changed later, just ask: we stay with you after launch too.",
-    links: [page("How we work", "home", "how-we-work"), chat],
+    text: "You see the design before it gets built, and you see progress every week, so your feedback goes in along the way. If you want something changed later, just ask: there is support after launch too.",
+    links: [page("The process", "home", "how-we-work"), chat],
   },
 
   /* ---------- Dev himself ---------- */
@@ -111,7 +111,7 @@ export const TALK = [
   },
   {
     when: ["joke|jokes|funny"],
-    text: "Why did the website go to the doctor? It had too many bad links. Good news: we fix those.",
+    text: "Why did the website go to the doctor? It had too many bad links. Good news: those can be fixed.",
   },
   {
     when: ["love|like|marry|cute|cool|smart|awesome|amazing|beautiful|nice you|robot|dev"],
@@ -135,7 +135,7 @@ export const TALK = [
       "who you work|worked with",
       "who|your|which|how|many|any|some clients|client|customers|customer|partners",
     ],
-    text: `We have worked with ${list(CLIENTS)}. We would be happy to add your name.`,
+    text: `The Devpers has worked with ${list(CLIENTS)}. Your name would look good there too.`,
     links: [page("See our works", "works"), page("Client stories", "about")],
   },
   {
@@ -167,7 +167,7 @@ export const TALK = [
       "job|jobs|hiring|vacancy|vacancies|career|careers|internship|intern|recruit|salary",
       "join you|team|devpers|company",
     ],
-    text: `We love hearing from talented people. Send your work and a few lines about yourself to ${EMAIL} and the team will tell you what is open now.`,
+    text: `Talented people are always welcome. Send your work and a few lines about yourself to ${EMAIL} and the team will tell you what is open now.`,
     links: [page("Meet the team", "about"), chat],
   },
   {
@@ -176,7 +176,7 @@ export const TALK = [
       "privacy",
     ],
     not: "website|app|service|store|shop",
-    text: "Your details are safe with us. We use them only to answer you and do your project, and we never sell them. What you type to me stays in your browser.",
+    text: "Your details are safe. They are used only to answer you and do your project, and never sold. What you type to me stays in your browser.",
     links: [page("Privacy Policy", "privacy")],
   },
   {
@@ -185,7 +185,7 @@ export const TALK = [
       `safe money|paying|work|working|pay|${US}`,
       "why should|would believe",
     ],
-    text: "Yes, you can trust us. We tell you the full price before we start, there are no hidden fees, you see progress every week, and when the project is finished the website and the code are yours. You always have one person to talk to.",
+    text: "Yes, you can trust The Devpers. You know the full price before work starts, there are no hidden fees, you see progress every week, and when the project is finished the website and the code are yours. You always have one person to talk to.",
     links: [page("See our works", "works"), page("Meet the team", "about")],
     chips: ["Who are your clients?", "Do I own my website?"],
   },
@@ -197,8 +197,8 @@ export const TALK = [
       "can depend|rely|count",
       "quality",
     ],
-    text: "Yes. We agree the timeline with you before we start, show you real progress every week, and test everything on phones and computers before it goes live. After launch we stay with you to keep it running.",
-    links: [page("How we work", "home", "how-we-work")],
+    text: "Yes. The timeline is agreed with you before work starts, you see real progress every week, and everything is tested on phones and computers before it goes live. After launch there is support to keep it running.",
+    links: [page("The process", "home", "how-we-work")],
   },
   {
     when: [
@@ -241,13 +241,13 @@ export const TALK = [
       "pay later|first|half|cash",
     ],
     price: true,
-    text: "How and when you pay is written in your quote, so you know everything before we start. Ask the team what suits you.",
+    text: "How and when you pay is written in your quote, so you know everything before work starts. Ask the team what suits you.",
     links: [chat],
   },
   {
     when: ["guarantee|guaranteed|warranty|promise"],
-    text: "We promise clear prices, weekly updates, one person to talk to, and that the finished work is yours. Your quote says exactly what is included.",
-    links: [page("How we work", "home", "how-we-work"), page("Terms & Conditions", "terms")],
+    text: "You get clear prices, weekly updates, one person to talk to, and that the finished work is yours. Your quote says exactly what is included.",
+    links: [page("The process", "home", "how-we-work"), page("Terms & Conditions", "terms")],
   },
   {
     when: [
@@ -256,8 +256,8 @@ export const TALK = [
       "should|would i|we choose|hire|pick|work you|devpers|company",
     ],
     skill: true,
-    text: "Because you get one team for everything: website, app, branding, marketing and security. You see the price before we start and progress every week, you talk to one person, and you own everything we make.",
-    links: [page("How we work", "home", "how-we-work"), page("Start a project", "contact")],
+    text: "Because you get one team for everything: website, app, branding, marketing and security. You see the price before work starts and progress every week, you talk to one person, and you own everything that gets made.",
+    links: [page("The process", "home", "how-we-work"), page("Start a project", "contact")],
   },
   {
     when: ["small|new|startup|tiny business|company|shop|brand", "startup|startups"],
@@ -274,7 +274,7 @@ export const TALK = [
   {
     when: ["do|can|make|design|need|want|create|provide branding|brand|logo|logos|identity"],
     not: "website|app",
-    text: "Yes, branding is one of the things we love most. We design the logo, colours, fonts and voice, and keep them the same on your website, social media and print.",
+    text: "Yes, branding is at the heart of it. The logo, colours, fonts and voice are designed together and stay the same on your website, social media and print.",
     links: [page("See our branding", "works"), page("Start a project", "contact")],
   },
   {
@@ -284,25 +284,25 @@ export const TALK = [
     ],
     not: "support",
     skill: true,
-    text: "Yes! The Devpers is one team for websites, apps, branding, marketing and security. We listen first, show you progress every week, and care about the small details. Have a look at our work and see for yourself.",
+    text: "Yes! The Devpers is one team for websites, apps, branding, marketing and security. They listen first, show progress every week, and care about the small details. Have a look at the work and see for yourself.",
     links: [page("See our works", "works"), page("Meet the team", "about")],
     chips: ["Why choose The Devpers?", "Can I trust The Devpers?"],
   },
   {
     when: ["where devpers|company|you|office|team|based|located", "location|located|office|kaha|kata"],
-    text: "We are from Nepal, and we are happy to work with brands in Nepal and in other countries. Calls, designs and updates all happen online, so it works wherever you are.",
+    text: "The Devpers is from Nepal and works with brands in Nepal and in other countries. Calls, designs and updates all happen online, so it works wherever you are.",
     links: [page("Contact page", "contact"), chat],
   },
   {
     when: ["international|abroad|foreign|outside|overseas|usa|uk|australia|india|countries|country"],
-    text: "Yes, we are happy to work with brands in Nepal and in other countries. Calls, designs and updates all happen online.",
+    text: "Yes, brands in Nepal and in other countries are welcome. Calls, designs and updates all happen online.",
     links: [page("Contact page", "contact"), chat],
   },
   {
     when: ["what|about|tell|explain|describe|does devpers|devper|company|agency|team"],
     skill: true,
-    text: "The Devpers is a brand and web company from Nepal. One team designs, builds, markets and protects businesses online: websites, apps, branding, marketing and cyber security.",
-    links: [page("About us", "about"), page("All services", "services")],
+    text: "The Devpers is a creative and digital company from Nepal. Brand and website, built as one: branding, website development, software development, digital marketing and cybersecurity.",
+    links: [page("About", "about"), page("All services", "services")],
     chips: ABOUT_US,
   },
 ].map((t) => ({

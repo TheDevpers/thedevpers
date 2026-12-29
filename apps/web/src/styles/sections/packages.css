@@ -14,14 +14,74 @@
   line-height: 1;
   letter-spacing: -0.045em;
 }
-.ap-page h1 span {
-  white-space: nowrap;
-}
 .ap-lead {
   margin-top: 1rem;
   font-size: clamp(1.02rem, 1.3vw, 1.2rem);
   line-height: 1.5;
   color: #52525b;
+}
+.ap-hero h1 {
+  max-width: 24ch;
+  font-size: clamp(2.1rem, 4.2vw, 3.7rem);
+  text-wrap: balance;
+}
+.ap-hero .ap-lead {
+  max-width: 62ch;
+  margin-top: 0.8rem;
+}
+.ap-intro {
+  display: grid;
+  gap: 0.6rem 3rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #e4e4e8;
+}
+.ap-intro h2 {
+  font-size: clamp(1.3rem, 1.7vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.ap-intro p,
+.ap-end p {
+  line-height: 1.5;
+  color: #52525b;
+}
+.ap-small {
+  margin-top: 1.6rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #6b6b72;
+}
+/* the price has the same lines right under it */
+.ap-page:has(.ap-price) .ap-small {
+  display: none;
+}
+.ap-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  margin-top: 4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid #e4e4e8;
+}
+.ap-end h2 {
+  max-width: 20ch;
+  font-size: clamp(1.8rem, 3.6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.ap-end p {
+  max-width: 56ch;
+  margin-top: 0.8rem;
+}
+@media (min-width: 900px) {
+  .ap-intro {
+    grid-template-columns: 1fr 1.6fr;
+  }
 }
 .ap {
   display: grid;

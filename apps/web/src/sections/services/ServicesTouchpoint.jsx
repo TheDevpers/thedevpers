@@ -61,7 +61,7 @@ const PARALLAX_WIDE = [0.06, -0.04, 0.1];
 
 /**
  * Services: a white card fills the screen and types its line; scrolling shrinks it into
- * the middle tile of a three-column photo grid while "EVERY SERVICE, ONE TEAM" appears
+ * the middle tile of a three-column photo grid while the heading appears
  * behind it and the side columns rise in. Then the 11 service tiles scroll with a gentle
  * parallax. Clicking a tile opens the service details.
  */
@@ -179,7 +179,7 @@ export function ServicesTouchpoint({ contactWith }) {
   const drops = narrow ? layout.map(() => 0) : COL_DROP_WIDE;
   const colH = layout.map((c, i) => drops[i] * colW + c.reduce((t, [, r]) => t + r * colW + gap, 0));
   const gridH = Math.max(...colH);
-  const headH = narrow ? 210 : Math.max(240, geo.H * 0.36);
+  const headH = narrow ? 330 : Math.max(330, geo.H * 0.43);
   const contentH = headH + (narrow ? colW * 2 * 1.3 + gap : 0) + gridH + 60;
 
   const cardH = narrow ? colW * 2 * 1.3 : 0.56 * colW;
@@ -190,19 +190,23 @@ export function ServicesTouchpoint({ contactWith }) {
         {/* sky */}
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[100svh] tdp-touch-sky" />
         {/* headline */}
-        <h1
+        <div
           ref={head}
-          className="tdp-touch-head relative z-[1] mx-auto text-center font-semibold uppercase leading-[0.9] tracking-[-0.04em] text-white"
+          className="tdp-touch-head relative z-[1] mx-auto text-center text-white"
           style={{
-            paddingTop: narrow ? 96 : Math.max(110, geo.H * 0.16),
+            paddingTop: narrow ? 92 : Math.max(96, geo.H * 0.13),
             height: headH,
             opacity: 0,
             paddingLeft: pad,
             paddingRight: pad,
           }}
         >
-          Every service, one team
-        </h1>
+          <h1>The right thinking behind every digital decision.</h1>
+          <p>
+            From building a recognisable brand to developing the technology that brings it to life: connected
+            creative and technical services that help businesses create and improve their digital presence.
+          </p>
+        </div>
         {/* grid */}
         <div className="relative z-[2]" style={{ paddingLeft: pad, paddingRight: pad }}>
           {narrow && <div ref={slot} style={{ height: cardH, marginBottom: gap }} />}

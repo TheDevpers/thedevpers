@@ -3,7 +3,7 @@ import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, RotateCcwIcon } from "lucide-
 import { DevHost } from "../../components/dev/DevHost.jsx";
 import { calm } from "../../components/dev/play.js";
 import { WhatsAppIcon } from "../../components/contact/SocialButtons.jsx";
-import { enquiry, GROUPS } from "../../data/estimate.js";
+import { DISCLAIMER, enquiry, GROUPS } from "../../data/estimate.js";
 import { LogoArt } from "./LogoArt.jsx";
 
 /** What Dev says after an answer, one after the other. */
@@ -164,8 +164,7 @@ export function AskPrice({ contactWith }) {
               </h2>
               <p className="ap-price">{result.price}</p>
               <p className="ap-note">
-                This is a rough idea, not the full price. The full price depends on the details, so
-                let&rsquo;s talk about it in person. It is free.
+                {DISCLAIMER}
                 {kind.note && ` ${kind.note}`}
               </p>
               <div className="ap-btns">

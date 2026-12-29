@@ -41,10 +41,10 @@
   color: #fff;
 }
 .tdp-abx-nav a.on .n {
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-abx-nav a:focus-visible {
-  outline: 2px solid #F6ECE7;
+  outline: 2px solid #f6ece7;
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -111,7 +111,7 @@
     border-bottom: 2px solid transparent;
   }
   .tdp-abx-nav a.on {
-    border-bottom-color: #9B0B38;
+    border-bottom-color: #9b0b38;
   }
 }
 .tdp-abx-main {
@@ -165,7 +165,7 @@
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-ab-h1 {
   margin-top: 18px;
@@ -177,7 +177,26 @@
 }
 .tdp-ab-h1 span,
 .tdp-ab-h2 span {
-  color: #F6ECE7;
+  color: #f6ece7;
+}
+/* the line under the name: one size down */
+.tdp-ab-h1 .tdp-ab-sub {
+  display: block;
+  max-width: 26ch;
+  margin-top: 0.45em;
+  font-size: 0.5em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.tdp-ab-copy {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+.tdp-ab-copy p + p {
+  margin-top: 0.9em;
 }
 .tdp-ab-lead {
   margin-top: 26px;
@@ -205,7 +224,7 @@
 .tdp-ab-values .n {
   font-size: 12px;
   font-weight: 700;
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-ab-values b {
   font-size: clamp(1.6rem, 3vw, 2.6rem);
@@ -355,11 +374,11 @@
   border: 1.5px solid rgba(255, 255, 255, 0.3);
 }
 .tdp-ab-btn.ghost:hover {
-  border-color: #9B0B38;
-  color: #F6ECE7;
+  border-color: #9b0b38;
+  color: #f6ece7;
 }
 .tdp-ab-btn:focus-visible {
-  outline: 2px solid #F6ECE7;
+  outline: 2px solid #f6ece7;
   outline-offset: 3px;
 }
 
@@ -368,7 +387,7 @@
   position: relative;
   margin-top: clamp(44px, 7vh, 72px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 24px;
 }
 .tdp-ab-steps::before {
@@ -390,8 +409,8 @@
   display: grid;
   place-items: center;
   background: var(--dark);
-  border: 2px solid #9B0B38;
-  color: #F6ECE7;
+  border: 2px solid #9b0b38;
+  color: #f6ece7;
   font-size: 15px;
   font-weight: 700;
 }
@@ -469,7 +488,7 @@
     color 0.3s ease;
 }
 .tdp-ab-card:hover .tdp-ab-cardgo {
-  color: #F6ECE7;
+  color: #f6ece7;
   transform: translate(3px, -3px);
 }
 .tdp-ab-cardin h3 {
@@ -482,7 +501,7 @@
   margin-top: 4px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-ab-cardin p {
   margin-top: 12px;
@@ -579,18 +598,18 @@
   height: 16px;
 }
 .tdp-ab-faqlist button:hover .q {
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-ab-faqlist li[data-open="true"] .n {
-  color: #F6ECE7;
+  color: #f6ece7;
 }
 .tdp-ab-faqlist li[data-open="true"] .i {
   background: var(--burg-fill);
-  border-color: #9B0B38;
+  border-color: #9b0b38;
   transform: rotate(45deg);
 }
 .tdp-ab-faqlist button:focus-visible {
-  outline: 2px solid #F6ECE7;
+  outline: 2px solid #f6ece7;
   outline-offset: 2px;
   border-radius: 8px;
 }
@@ -625,13 +644,19 @@
   gap: 20px;
 }
 .tdp-ab-cta p {
-  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  max-width: 52ch;
+  margin-top: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+}
+.tdp-ab-cta h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.tdp-ab-cta p span {
-  color: #F6ECE7;
+.tdp-ab-cta h2 span {
+  color: #f6ece7;
 }
 .tdp-ab-ctabtns {
   display: flex;

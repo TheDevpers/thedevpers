@@ -38,15 +38,11 @@ const SAY = {
   hello: [
     "Hello, I am Dev from The\u00a0Devpers.",
     "Welcome to The\u00a0Devpers!",
-    "We design, build and market brands online.",
+    "Brands and websites, built as one.",
     "Scroll down, I will push the ball.",
   ],
   clean: ["All clean!", "Now I jump after it. Keep scrolling."],
-  seat: [
-    "Nice view from up here!",
-    "We are one team for your website, brand and IT.",
-    "See you further down!",
-  ],
+  seat: ["Nice view from up here!", "One team for your brand and your website.", "See you further down!"],
 };
 
 /** The actors inside `el`: `measure` fits them to the screen, `draw` shows the moment at `now.s` px of scroll. */

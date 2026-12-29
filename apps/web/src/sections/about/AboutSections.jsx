@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  Code2,
-  Megaphone,
-  Palette,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon, Code2, Megaphone, Palette, ShieldCheck } from "lucide-react";
 import { VALUES } from "../../data/home.js";
 import { TESTIMONIALS } from "../../data/testimonials.js";
 import { DevHost } from "../../components/dev/DevHost.jsx";
@@ -57,21 +50,27 @@ export function AboutIntro() {
     <section ref={ref} className="tdp-ab tdp-ab-intro" aria-labelledby="tdp-ab-h1">
       <div className="tdp-ab-wrap">
         <p className="tdp-ab-eyebrow" data-rv="">
-          About us · Who we are
+          About us
         </p>
         <h1 id="tdp-ab-h1" className="tdp-ab-h1" data-rv="">
-          We are <b className="tdp-name">The Dev<span className="tdp-name-tint">pers</span>.</b> <span>One team for everything tech.</span>
+          This is{" "}
+          <b className="tdp-name">
+            The Dev<span className="tdp-name-tint">pers</span>.
+          </b>{" "}
+          <span className="tdp-ab-sub">
+            Creative thinking. Thoughtful design. Technology that brings ideas to life.
+          </span>
         </h1>
         <p className="tdp-ab-lead" data-rv="">
-          A web and digital agency from Nepal. We design, build, market and protect businesses online, so
-          owners can focus on running the business while we look after everything tech.
+          A creative and digital company focused on bringing brands and digital experiences together, helping
+          businesses shape how they present themselves and how people experience them online.
         </p>
         <DevWalk
           className="tdp-ab-walk"
           size={(w) => (w < 700 ? 0.27 : 0.34)}
           lines={[
             "I am Dev. I work here too!",
-            "We code, create and elevate. I roll the ball.",
+            "Code, create, elevate. And I roll the ball.",
             "Scroll down to meet the team.",
             "Click me, I like to jump.",
           ]}
@@ -112,12 +111,12 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: "Protect",
-    text: "Cyber security, cloud and hosting that keep your business safe and online.",
-    tags: ["Cyber security", "Cloud", "Hosting", "Support"],
+    text: "Cybersecurity, cloud and hosting that keep your business safe and online.",
+    tags: ["Cybersecurity", "Cloud", "Hosting", "Support"],
   },
 ];
 
-/** What we do: four pillars. */
+/** Our story, and what comes out of it: four pillars. */
 export function AboutWhatWeDo({ go }) {
   const ref = useReveal();
   return (
@@ -125,11 +124,26 @@ export function AboutWhatWeDo({ go }) {
       <div className="tdp-ab-wrap">
         <div className="tdp-ab-head">
           <p className="tdp-ab-eyebrow" data-rv="">
-            What we do
+            Our story
           </p>
           <h2 id="tdp-ab-do" className="tdp-ab-h2" data-rv="">
-            Build it, brand it, <span>grow it, protect it.</span>
+            The reason <span>behind the work.</span>
           </h2>
+          <div className="tdp-ab-copy" data-rv="">
+            <p>A strong digital presence begins with a clear understanding of the business behind it.</p>
+            <p>
+              Too often, branding, design and development happen separately. The result can feel disconnected:
+              a brand that looks one way and a website that communicates something else.
+            </p>
+            <p>
+              The Devpers was built around a different idea: creative direction and technical execution should
+              work together from the beginning.
+            </p>
+            <p>
+              Bringing these disciplines into one process creates experiences that feel considered, consistent
+              and purposeful.
+            </p>
+          </div>
         </div>
         <div className="tdp-ab-pillars">
           {PILLARS.map((p, i) => {
@@ -164,26 +178,15 @@ export function AboutWhatWeDo({ go }) {
   );
 }
 
-const BRAND_STEPS = [
-  {
-    title: "Listen",
-    text: "We learn your business, your customers and the story only you can tell.",
-  },
-  {
-    title: "Find the voice",
-    text: "Name, logo, colours and words that sound like you and stand out from the rest.",
-  },
-  {
-    title: "Design & build",
-    text: "The brand comes to life across your website, social media and print.",
-  },
-  {
-    title: "Launch & stay consistent",
-    text: "We keep the look and voice the same everywhere, post after post, year after year.",
-  },
+const PRINCIPLES = [
+  { title: "Clarity", text: "Understand the problem before creating the solution." },
+  { title: "Purpose", text: "Every creative and technical decision should have a reason." },
+  { title: "Consistency", text: "A brand should feel connected across every customer touchpoint." },
+  { title: "Craft", text: "Pay attention to the details that make the final experience better." },
+  { title: "Collaboration", text: "Good work comes from clear communication and shared understanding." },
 ];
 
-/** How we build brands: four steps on a dotted line. */
+/** What we believe, and our five principles on a dotted line. */
 export function AboutBrand() {
   const ref = useReveal();
   return (
@@ -191,14 +194,21 @@ export function AboutBrand() {
       <div className="tdp-ab-wrap">
         <div className="tdp-ab-head">
           <p className="tdp-ab-eyebrow" data-rv="">
-            How we build brands
+            Our principles
           </p>
           <h2 id="tdp-ab-brand" className="tdp-ab-h2" data-rv="">
-            Every brand has a story. <span>We help you tell it.</span>
+            Good design should have a reason. <span>Good technology should have a purpose.</span>
           </h2>
+          <div className="tdp-ab-copy" data-rv="">
+            <p>Nothing here is created just because it looks impressive or uses the latest technology.</p>
+            <p>
+              Every decision should serve a purpose, whether that&rsquo;s helping a business communicate more
+              clearly, making a website easier to use or creating a stronger experience for its customers.
+            </p>
+          </div>
         </div>
         <ol className="tdp-ab-steps">
-          {BRAND_STEPS.map((s, i) => (
+          {PRINCIPLES.map((s, i) => (
             <li key={s.title} data-rv="" style={{ "--d": `${i * 0.14}s` }}>
               <span className="tdp-ab-dot">0{i + 1}</span>
               <h3>{s.title}</h3>
@@ -225,7 +235,7 @@ export function AboutStories({ go }) {
             Brand stories
           </p>
           <h2 id="tdp-ab-stories" className="tdp-ab-h2" data-rv="">
-            Businesses we have helped <span>tell their story.</span>
+            Businesses The Devpers <span>has worked with.</span>
           </h2>
         </div>
         <div className="tdp-ab-cards">
@@ -264,21 +274,27 @@ export function AboutEnd({ go }) {
           className="tdp-ab-dev"
           size={0.36}
           hello="So, what is your story?"
-          lines={["I like you already!", "My team is nice too. Write to them!", "Shall we build something?"]}
+          lines={["I like you already!", "My team is nice too. Write to them!", "Ready to build something?"]}
         />
         <div className="tdp-ab-cta" data-rv="">
-          <p>
-            Have a story to tell? <span>Let's build your brand.</span>
-          </p>
+          <div>
+            <h2>
+              Let&rsquo;s make something <span>meaningful.</span>
+            </h2>
+            <p>
+              If you believe your business deserves a more thoughtful brand and digital experience, share what
+              you&rsquo;re planning.
+            </p>
+          </div>
           <div className="tdp-ab-ctabtns" onMouseEnter={glad}>
             <PageLink to="contact" go={go} className="tdp-ab-btn">
-              Start a project
+              Work with us
               <span>
                 <ArrowRightIcon strokeWidth={2.5} />
               </span>
             </PageLink>
             <PageLink to="works" go={go} className="tdp-ab-btn ghost">
-              See our work
+              Explore our work
             </PageLink>
           </div>
         </div>

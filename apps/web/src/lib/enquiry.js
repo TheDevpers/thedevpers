@@ -6,7 +6,8 @@ export const LIMITS = {
   company: 100,
   mobile: 20,
   email: 100,
-  location: 100,
+  budget: 80,
+  start: 80,
   message: 2000,
   estimate: 3000,
 };
@@ -31,7 +32,7 @@ export function clean(value, max = 500) {
 
 /**
  * E-mails one enquiry to our inbox. Replying to that e-mail answers the visitor.
- * values: { name, email, company, mobile, location, helpChoosing, services: string[], message, estimate }
+ * values: { name, email, company, mobile, services: string[], budget, start, message, estimate }
  * Returns true only when the service confirms it accepted the message.
  */
 export async function sendEnquiry(values) {
@@ -43,11 +44,11 @@ export async function sendEnquiry(values) {
     _captcha: "false",
     name,
     email: clean(values.email, LIMITS.email), // becomes the reply-to address
-    Mobile: clean(values.mobile, LIMITS.mobile),
-    Company: clean(values.company, LIMITS.company) || "-",
-    Location: clean(values.location, LIMITS.location) || "-",
-    Services: clean((values.services || []).join(", "), 200) || "-",
-    "Needs help choosing": values.helpChoosing || "-",
+    Phone: clean(values.mobile, LIMITS.mobile),
+    Business: clean(values.company, LIMITS.company) || "-",
+    "Project type": clean((values.services || []).join(", "), 200) || "-",
+    "Approximate budget": clean(values.budget, LIMITS.budget) || "-",
+    "Expected start": clean(values.start, LIMITS.start) || "-",
     message: clean(values.message, LIMITS.message) || "(no message)",
   };
   if (values.estimate) {

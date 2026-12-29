@@ -11,7 +11,7 @@ const WORDS = [
   "Social Media",
   "Mobile Apps",
   "Logo Design",
-  "Cyber Security",
+  "Cybersecurity",
   "Online Stores",
   "UI/UX Design",
   "Video Editing",

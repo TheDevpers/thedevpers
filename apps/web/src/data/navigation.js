@@ -5,7 +5,7 @@ export const NAV_LINKS = [
     to: "services",
   },
   {
-    label: "Works",
+    label: "Work",
     to: "works",
   },
   {
@@ -22,42 +22,43 @@ export const NAV_LINKS = [
  * two real photos (assets/images/services/photos), a heading and a few points.
  */
 export const MENU_ITEMS = [
-  { label: "Home", to: "home", blurb: "Who we are and what we do." },
+  { label: "Home", to: "home", blurb: "Brand and website, built as one." },
   {
-    label: "About us",
+    label: "About",
     to: "about",
     blurb: "The people and the teams behind The Devpers.",
     more: {
-      title: "One team for everything tech",
-      text: "Three heads lead specialist teams for websites, apps, marketing and security, all working together for your business.",
-      points: ["The team", "Our stories", "Client testimonials"],
+      title: "The people behind The Devpers",
+      text: "Creative thinking, thoughtful design and technology that brings ideas to life.",
+      points: ["The team", "Client stories", "Client testimonials"],
       photos: ["x5-team", "05c"],
     },
   },
   {
     label: "Services",
     to: "services",
-    blurb: "Websites, apps, marketing, security and more.",
+    blurb: "Branding, websites, software, marketing and security.",
     more: {
-      title: "Everything your business needs online",
-      text: "From a first website to apps, marketing and cyber security, built and looked after by one team.",
+      title: "The right thinking behind every digital decision",
+      text: "Connected creative and technical services, from a recognisable brand to the technology behind it.",
       points: [
-        "Websites & web apps",
-        "Mobile apps & UI/UX",
-        "Digital marketing & SEO",
-        "Cyber security & cloud",
+        "Branding",
+        "Website Development",
+        "Software Development",
+        "Digital Marketing",
+        "Cybersecurity",
         "Q&A",
       ],
       photos: ["01-business-websites", "08-cyber-security"],
     },
   },
   {
-    label: "Works",
+    label: "Work",
     to: "works",
-    blurb: "Our projects: websites and branding.",
+    blurb: "Selected projects: websites and branding.",
     more: {
-      title: "Work we are proud of",
-      text: "Websites and brands we have made, and the ones we are working on now.",
+      title: "Seeing ideas come to life",
+      text: "A selection of projects, creative work and digital experiences.",
       points: ["Websites", "Branding"],
       photos: ["03-online-stores", "05-ui-ux-design"],
     },
@@ -65,10 +66,10 @@ export const MENU_ITEMS = [
   {
     label: "Packages",
     to: "packages",
-    blurb: "Get a rough price in a minute.",
+    blurb: "Get an initial estimate in a minute.",
     more: {
-      title: "What will it cost? Ask Dev",
-      text: "Answer a few easy questions and get a rough price. For the full price, talk to us in person.",
+      title: "Get a starting point for your project",
+      text: "Answer a few easy questions and get an initial estimate to plan your next step.",
       points: ["Website or app", "Branding", "Marketing", "Security"],
       photos: ["x3-analytics", "07-digital-marketing"],
     },
@@ -78,8 +79,8 @@ export const MENU_ITEMS = [
     to: "contact",
     blurb: "Tell us about your project.",
     more: {
-      title: "Let's talk about your project",
-      text: "Tell us what you need and we will reply with a free quote, usually the same day.",
+      title: "Let's talk about what you're building",
+      text: "Share a few details about your project and get a free quote.",
       points: ["Call or WhatsApp", "Email", "Free quote"],
       photos: ["04b", "x1-macbook"],
     },
@@ -95,9 +96,9 @@ export const LEGAL_LINKS = [
 /** Footer links, in the order shown on every page. */
 export const FOOTER_LINKS = [
   { label: "Home", to: "home" },
-  { label: "About us", to: "about" },
+  { label: "Work", to: "works" },
   { label: "Services", to: "services" },
-  { label: "Works", to: "works" },
+  { label: "About", to: "about" },
   { label: "Packages", to: "packages" },
   { label: "Contact", to: "contact" },
 ];

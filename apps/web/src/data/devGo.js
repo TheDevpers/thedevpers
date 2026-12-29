@@ -28,11 +28,11 @@ const PLACES = [
     to: "packages",
   },
   { name: "Contact", words: "contact contacts form quote enquiry", to: "contact" },
-  { name: "how we work", words: "process processes steps", to: "home", part: "how-we-work" },
-  { name: "Works", words: "work works portfolio project projects gallery examples", to: "works" },
+  { name: "the process", words: "process processes steps", to: "home", part: "how-we-work" },
+  { name: "Work", words: "work works portfolio project projects gallery examples", to: "works" },
   { name: "Services", words: "service services", to: "services" },
   { name: "Home", words: "home homepage main ghar", to: "home" },
-  { name: "About us", words: "about company devpers aboutus", to: "about" },
+  { name: "About", words: "about company devpers aboutus", to: "about" },
 ].map((p) => ({ ...p, words: p.words.split(" ") }));
 
 const MOVE =
@@ -63,7 +63,7 @@ export function move(said, has, kind, here) {
     return { text: "Let's start! Here is the form.", go: { to: "contact" } };
   }
   if (/\bhow (you|we|they) works?\b/.test(line)) {
-    return { text: "Sure! Here is how we work.", go: { to: "home", part: "how-we-work" } };
+    return { text: "Sure! Here is the process.", go: { to: "home", part: "how-we-work" } };
   }
   const place =
     PLACES.find((p) => p.words.some((w) => said.includes(w))) ??
@@ -86,15 +86,15 @@ export function move(said, has, kind, here) {
       : { text: "A bit further down.", go: { scroll: "down" } };
   }
   if (/\b(top|up)\b/.test(line)) {
-    return { text: "Up we go!", go: { scroll: "top" } };
+    return { text: "Up!", go: { scroll: "top" } };
   }
   if (/\b(bottom|down|footer|end)\b/.test(line)) {
-    return { text: "Down we go!", go: { scroll: "bottom" } };
+    return { text: "Down!", go: { scroll: "bottom" } };
   }
   if (/\b(take|bring) (me|us)\b/.test(line) || said.includes("page")) {
     return {
       text: "Happy to! Which page would you like to see?",
-      chips: ["Home", "About us", "Services", "Works", "Packages", "Contact"].map((n) => `Open ${n}`),
+      chips: ["Home", "About", "Services", "Work", "Packages", "Contact"].map((n) => `Open ${n}`),
     };
   }
   return null;

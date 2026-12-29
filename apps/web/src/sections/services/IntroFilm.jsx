@@ -34,8 +34,8 @@ const RING = [
 const WORDS = ["Ideas.", "Design.", "Code.", "Launch.", "Growth."];
 const CARD_GAP = 330; // ms between cards arriving
 const LABEL = "comes together as";
-const LINE_A = "why work with us?";
-const LINE_B = "We build it like it's our own.";
+const LINE_A = "why The Devpers?";
+const LINE_B = "Built like it's our own.";
 const ACCENT = "our own."; // the end of LINE_B is set in burgundy
 const T = { hands: 0, type: 5200, cards: 10200, ringOut: 17400, final: 17900 }; // ms
 

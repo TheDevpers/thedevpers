@@ -40,7 +40,7 @@ Lenis glides the real scrollbar; GSAP ScrollTrigger ties every scene to it (`sto
    over a row of shapes. Moving backgrounds (flying nodes, grid, dots) are `story/Field.jsx`.
 2. Scenes, top to bottom: About (square frame, then the keywords under the services heading), Brand (boards), Build (tube; the ball
    lands on the screen of the next scene), AnyScreen, Market (paper plane, then the bars), Works (the first three of `RECENT_WORKS`,
-   pictures at different speeds), Steps (wheel stays, steps go by), Why (five points), Team (towers),
+   pictures at different speeds), Steps (wheel stays, steps go by, the ball bounces on the wheel once per step), Why (five points), Team (towers),
    Ready (the ball becomes the dot of the question mark and stays with the robot). The texts and their order come from the owner.
 The ball leaves each scene over the side of the screen and comes back from that side in the next one
 (`story/route.js`: every scene lists its legs). Not in Works.

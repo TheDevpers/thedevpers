@@ -1,24 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import { BrandMark } from "../../components/brand/BrandMark.jsx";
+import { SERVICE_GROUPS } from "../../data/serviceGroups.js";
 import { SERVICES } from "../../data/services.js";
 import { FONT_MONO } from "../../lib/theme.js";
 import { SERVICE_PHOTOS } from "./servicePhotos.js";
 
 /** What sits in each numbered section, per service kind. */
 const APPROACH = [
-  ["Plan", "We start with your goals and your customers, then agree a clear plan and a fixed quote."],
+  ["Plan", "It starts with your goals and your customers, then a clear plan and a fixed quote."],
   ["Build", "Small steps, real progress every week, and your feedback built into the next step."],
-  ["Grow", "After launch we keep it fast, safe and up to date — and help you get more from it."],
+  ["Grow", "After launch it stays fast, safe and up to date, with help to get more from it."],
 ];
 
 /**
  * Full case-study page for a service (opens when a service tile is clicked):
- * photo hero, numbered sections (What we do / Snapshot / How it works / Our approach),
+ * photo hero, numbered sections (What it is / Snapshot / How it works / Our approach),
  * a row of key facts, large real photos, and a floating "Ask us / Next" pill.
  */
 export function ServiceCase({ index, onClose, onPick, contactWith }) {
   const s = SERVICES[index];
+  const group = SERVICE_GROUPS.find((g) => g.name === s.kind);
   const [p0, p1, p2] = SERVICE_PHOTOS[index];
   const next = (index + 1) % SERVICES.length;
   const scroller = useRef(null);
@@ -62,7 +64,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
     return () => io.disconnect();
   }, [index]);
 
-  const ask = () => contactWith?.({ needs: [s.title], message: `I'd like to talk about ${s.title}.` });
+  const ask = () => contactWith?.({ needs: [group.name], message: `I'd like to talk about ${s.title}.` });
 
   return (
     <div
@@ -107,7 +109,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
       </header>
 
       <div className="mx-auto w-full px-5 sm:px-[6vw]" style={{ maxWidth: 1500 }}>
-        <Row n={1} label="What we do">
+        <Row n={1} label="What it is">
           <h2 className="text-[clamp(1.6rem,2.6vw,2.3rem)] font-medium leading-[1.12] tracking-[-0.03em]">
             {s.sub}.
           </h2>
@@ -117,7 +119,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
             onClick={ask}
             className="group mt-6 inline-flex items-center gap-1.5 border-b border-[#121214] pb-0.5 text-[13px] font-semibold"
           >
-            Discuss a similar project{" "}
+            {group.cta}{" "}
             <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
         </Row>
@@ -154,7 +156,7 @@ export function ServiceCase({ index, onClose, onPick, contactWith }) {
           <dl className="mt-7 divide-y divide-black/[0.08] border-y border-black/[0.08] text-[14px]">
             {[
               ["Service", s.title],
-              ["Category", s.kind],
+              ["Part of", s.kind],
               ["Timeline", s.weeks],
               ["Price", "Fixed quote, agreed up front"],
               ["After launch", "Support, updates and backups"],

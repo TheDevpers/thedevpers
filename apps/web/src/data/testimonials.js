@@ -14,7 +14,7 @@ export const TESTIMONIALS = [
   {
     name: "Bathnroom",
     photo: "01-business-websites", // stock photo (Unsplash) until a real project screenshot is added
-    service: "Website & Software Development",
+    service: "Website Development",
     kind: "Bathroom products website",
     story:
       "A website for a bathroom products business, made to show the range clearly and turn visitors into enquiries.",
@@ -29,7 +29,7 @@ export const TESTIMONIALS = [
   {
     name: "Lalit Clothing Brand",
     photo: "03-online-stores", // stock photo (Unsplash) until a real project screenshot is added
-    service: "Website & Software Development",
+    service: "Website Development",
     kind: "Clothing brand store",
     story:
       "An online store for a clothing brand, built so customers can browse the collection and order easily.",
@@ -45,7 +45,7 @@ export const TESTIMONIALS = [
   {
     name: "Junkiri Guest House",
     photo: "09c", // stock photo (Unsplash) until a real project screenshot is added
-    service: "Website & Software Development",
+    service: "Website Development",
     kind: "Guest house website",
     story:
       "A website for a guest house, showing the rooms and making it simple for guests to get in touch and book.",
@@ -53,7 +53,7 @@ export const TESTIMONIALS = [
   {
     name: "Kishan Group",
     photo: "x1-macbook", // stock photo (Unsplash) until a real project screenshot is added
-    service: "Website & Software Development",
+    service: "Website Development",
     kind: "Company website",
     story: "A company website that presents the group's businesses clearly and professionally.",
   },

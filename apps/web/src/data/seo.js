@@ -15,45 +15,46 @@ export const SITE_NAME = "The Devpers";
 
 export const SEO = {
   home: {
-    title: "The Devpers — Website Development, Branding & Cyber Security in Nepal",
+    title: "The Devpers — Branding, Website Development & Cybersecurity in Nepal",
     description:
-      "The Devpers is a web and digital agency in Nepal: website and app development, UI/UX design, branding, digital marketing and cyber security for growing businesses.",
-    heading: "Website development, branding & cyber security in Nepal",
+      "Brand and website, built as one. The Devpers is a creative and digital company in Nepal: branding, website and software development, digital marketing and cybersecurity.",
+    heading: "Brand and website, built as one",
   },
   services: {
-    title: "Services — Website & App Development, Digital Marketing, Cyber Security | The Devpers",
+    title: "Services — Branding, Website & Software Development, Marketing | The Devpers",
     description:
-      "Business websites, web apps, online stores, mobile apps, UI/UX design, cloud hosting, digital marketing and cyber security — everything tech for your business, from one team in Nepal.",
-    heading: "Our services: websites, apps, marketing & cyber security",
+      "Branding, website development, software development, digital marketing and cybersecurity: connected creative and technical services for businesses, from The Devpers in Nepal.",
+    heading: "The right thinking behind every digital decision",
   },
   works: {
     title: "Our Work — Website & Branding Projects | The Devpers",
     description:
-      "See the websites and branding projects by The Devpers, a web and digital agency in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
-    heading: "Our work: websites & branding",
+      "Explore websites and branding projects by The Devpers, a creative and digital company in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
+    heading: "Ideas are good. Seeing them come to life is better.",
   },
   about: {
-    title: "About Us — The Team Behind The Devpers",
+    title: "About — The People Behind The Devpers",
     description:
-      "Who we are: The Devpers is a web and digital agency in Nepal. Meet our team, read our clients' stories and testimonials, and get answers to common questions about websites, SEO and branding.",
-    heading: "We are The Devpers. One team for everything tech.",
+      "The Devpers is a creative and digital company in Nepal, focused on bringing brands and digital experiences together. Read the story and meet the people behind the work.",
+    heading:
+      "This is The Devpers. Creative thinking, thoughtful design, technology that brings ideas to life",
   },
   packages: {
-    title: "Packages & Pricing — Website, Marketing & Security Plans in Nepal | The Devpers",
+    title: "Packages & Pricing — Website, Branding & Marketing Costs in Nepal | The Devpers",
     description:
-      "What does a website, online store, CRM, SaaS, app or brand cost in Nepal? Answer a few quick questions and get a rough price in a minute.",
+      "What does a website, online store, CRM, SaaS, app or brand cost in Nepal? Answer a few quick questions and get an initial estimate in a minute.",
     heading: "Packages and pricing",
   },
   contact: {
-    title: "Contact The Devpers — Get a Free Quote for Your Website",
+    title: "Contact The Devpers — Get a Free Quote for Your Project",
     description:
-      "Tell us about your project and get a free quote. Call or WhatsApp +977 9741669109 or +977 9818070497, or email info@thedevpers.tech.",
-    heading: "Contact us",
+      "Share a few details about your project and get a free quote. Call or WhatsApp +977 9741669109 or +977 9818070497, or email info@thedevpers.tech.",
+    heading: "Let's talk about what you're building",
   },
   privacy: {
     title: "Privacy Policy | The Devpers",
     description:
-      "What information The Devpers gets when you use this website or contact us, why we need it, and what you can ask us to do.",
+      "What information The Devpers gets when you use this website or get in touch, why it is needed, and what you can ask for.",
     heading: "Privacy Policy",
   },
   terms: {

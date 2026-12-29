@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EMAIL, EMAIL_2 } from "../../data/contact.js";
+import { NOT_SURE, PROJECT_TYPES } from "../../data/serviceGroups.js";
 import { Phones } from "../ui/Phones.jsx";
 import { LIMITS, clean, sendEnquiry } from "../../lib/enquiry.js";
 import { SocialButtons } from "./SocialButtons.jsx";
@@ -21,9 +22,7 @@ export function ContactSheet({ go, full = false, prefill }) {
   const quote = typeof prefill === "object" ? prefill?.quote || null : null; // from Dev's questions on Packages
   const [sv, setSv] = useState(() => {
     // the button that opened Contact says which services it's about
-    const given = (prefill?.needs || []).filter((n) =>
-      ["Digital Marketing", "Website & Software Development", "Cyber Security", "Not sure yet"].includes(n),
-    );
+    const given = (prefill?.needs || []).filter((n) => PROJECT_TYPES.includes(n));
     if (given.length) {
       return given;
     }
@@ -33,16 +32,20 @@ export function ContactSheet({ go, full = false, prefill }) {
         /market/.test(p)
           ? "Digital Marketing"
           : /secur/.test(p)
-            ? "Cyber Security"
-            : /web|app|store|software|site|ui|design|cloud|host/.test(p)
-              ? "Website & Software Development"
-              : "Not sure yet",
+            ? "Cybersecurity"
+            : /brand|logo/.test(p)
+              ? "Branding"
+              : /app|software|crm|saas/.test(p)
+                ? "Software Development"
+                : /web|store|site|ui|design|cloud|host/.test(p)
+                  ? "Website Development"
+                  : NOT_SURE,
       ];
     } else {
       return [];
     }
   });
-  const [yn, setYn] = useState("");
+
   useEffect(() => {
     const el = root.current;
     if (!el) {
@@ -60,9 +63,9 @@ export function ContactSheet({ go, full = false, prefill }) {
       window.removeEventListener("resize", f);
     };
   }, []);
-  const SV = ["Digital Marketing", "Website & Software Development", "Cyber Security", "Not sure yet"];
+
   // No login on this site, so every enquiry must say who it's from:
-  // name, mobile number and e-mail are required; company name is optional.
+  // name, phone number and e-mail are required; the rest is optional.
   const [err, setErr] = useState({});
   const check = (k, v) => {
     if (k === "nm") {
@@ -74,30 +77,27 @@ export function ContactSheet({ go, full = false, prefill }) {
           : "";
     }
     if (k === "ph") {
-      // Nepal mobile: 10 digits starting 96/97/98 (an optional +977 in front is fine)
+      // a Nepal mobile (10 digits starting 96/97/98, +977 in front is fine), or a number from another
+      // country with + and its code
+      if (/^\+(?!977)/.test(v) && /^\+[1-9][\d\s().-]{6,18}$/.test(v)) {
+        return "";
+      }
       let d = v.replace(/\D/g, "");
       if (d.length === 13 && d.startsWith("977")) {
         d = d.slice(3);
       }
       return !d
-        ? "Please enter your mobile number."
+        ? "Please enter your phone number."
         : !/^9[678]\d{8}$/.test(d)
-          ? "Please enter a valid Nepal mobile number, like 98XXXXXXXX."
+          ? "Please enter a Nepal mobile number like 98XXXXXXXX, or start with + and your country code."
           : "";
     }
     if (k === "em") {
-      // Gmail only: 6–30 letters, numbers or dots (a +tag is allowed), then @gmail.com
-      const plain = (v.split("@")[0] || "").split("+")[0];
       return !v
-        ? "Please enter your Gmail address."
-        : !/^[^\s@]+@(gmail|googlemail)\.com$/i.test(v)
-          ? "Please use your Gmail address, like yourname@gmail.com."
-          : !/^[a-z0-9](?:[a-z0-9.]*[a-z0-9])?$/i.test(plain) ||
-              plain.replace(/\./g, "").length < 6 ||
-              plain.length > 30 ||
-              plain.includes("..")
-            ? "That doesn't look like a real Gmail address. Please check it."
-            : "";
+        ? "Please enter your email address."
+        : !/^[^\s@,;<>"]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v) || v.includes("..")
+          ? "That doesn't look like a complete email address. Please check it."
+          : "";
     }
     return "";
   };
@@ -114,17 +114,18 @@ export function ContactSheet({ go, full = false, prefill }) {
       company: g("co", LIMITS.company),
       mobile: g("ph", LIMITS.mobile),
       email: g("em", LIMITS.email),
-      location: g("loc", LIMITS.location),
+      budget: g("bud", LIMITS.budget),
+      start: g("st", LIMITS.start),
       message: g("msg", LIMITS.message),
     };
     const lines = [
       `Name: ${v.name || "-"}`,
-      `Company: ${v.company || "-"}`,
-      `Mobile: ${v.mobile || "-"}`,
+      `Business: ${v.company || "-"}`,
+      `Phone: ${v.mobile || "-"}`,
       `E-mail: ${v.email || "-"}`,
-      `Location: ${v.location || "-"}`,
-      `Needs help choosing: ${yn || "-"}`,
-      `Services: ${sv.join(", ") || "-"}`,
+      `Project type: ${sv.join(", ") || "-"}`,
+      `Approximate budget: ${v.budget || "-"}`,
+      `Expected start: ${v.start || "-"}`,
     ];
     const who = v.company ? `${v.name} (${v.company})` : v.name;
     const est = quote
@@ -235,7 +236,6 @@ export function ContactSheet({ go, full = false, prefill }) {
     const ok = await sendEnquiry({
       ...c.v,
       services: sv,
-      helpChoosing: yn,
       estimate,
     });
     setStatus(ok ? "sent" : "failed");
@@ -262,9 +262,14 @@ export function ContactSheet({ go, full = false, prefill }) {
         type={type}
         required={need}
         maxLength={
-          { nm: LIMITS.name, co: LIMITS.company, ph: LIMITS.mobile, em: LIMITS.email, loc: LIMITS.location }[
-            id
-          ]
+          {
+            nm: LIMITS.name,
+            co: LIMITS.company,
+            ph: LIMITS.mobile,
+            em: LIMITS.email,
+            bud: LIMITS.budget,
+            st: LIMITS.start,
+          }[id]
         }
         placeholder={ph}
         aria-invalid={err[id] ? true : undefined}
@@ -279,7 +284,8 @@ export function ContactSheet({ go, full = false, prefill }) {
             co: "organization",
             ph: "tel",
             em: "email",
-            loc: "address-level2",
+            bud: "off",
+            st: "off",
           }[id]
         }
         inputMode={type === "tel" ? "tel" : undefined}
@@ -302,16 +308,20 @@ export function ContactSheet({ go, full = false, prefill }) {
             04 — Contact us
           </div>
           <h2 className={`${FONT_DISPLAY} tdp-ctbig`}>
-            Let's build
+            Let&rsquo;s talk about
             <br />
-            something <em>great.</em>
+            what you&rsquo;re <em>building.</em>
           </h2>
+          <p className="tdp-ctsub-lead">
+            Have an idea, a business challenge or a project in mind? Share a little about it and what
+            you&rsquo;re trying to achieve, and find out how The Devpers can help.
+          </p>
         </div>
       </div>
       <div className="tdp-ctsheet">
         <div className="tdp-ctpad">
           <div className="tdp-cthead">
-            <h3 className={FONT_DISPLAY}>Contact us</h3>
+            <h3 className={FONT_DISPLAY}>Start with a conversation.</h3>
             {!full && (
               <button type="button" data-no-burst="" onClick={() => go?.("contact")} className="tdp-ctq">
                 Get a quote{" "}
@@ -325,13 +335,16 @@ export function ContactSheet({ go, full = false, prefill }) {
             )}
           </div>
           <form ref={formRef} onSubmit={send} noValidate className="tdp-ctform">
-            <p className="tdp-ctintro">We're excited to hear about your project.</p>
+            <p className="tdp-ctintro">
+              Share a few details about your project. The clearer your goals and requirements are, the easier
+              it is to guide the next steps.
+            </p>
             <p className="tdp-ctdirect">
-              Or reach us directly: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <b>Prefer a direct conversation?</b> Call or WhatsApp <Phones />
+              <span aria-hidden="true"> · </span>
+              Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <span aria-hidden="true"> · </span>
               <a href={`mailto:${EMAIL_2}`}>{EMAIL_2}</a>
-              <span aria-hidden="true"> · </span>
-              <Phones />
             </p>
             <SocialButtons className="tdp-ctsocial" />
             <div className="tdp-ctrow">
@@ -339,7 +352,7 @@ export function ContactSheet({ go, full = false, prefill }) {
               <span className="r">*Required</span>
             </div>
             <p className="tdp-ctwhy">
-              No account needed. We use these details to send you your quote and get back to you.
+              No account needed. These details are only used to reply to you and prepare your quote.
             </p>
             {/* hidden trap: people never see or fill this, spam bots do */}
             <input
@@ -351,11 +364,10 @@ export function ContactSheet({ go, full = false, prefill }) {
               aria-hidden="true"
             />
             <div className="tdp-ctgrid">
-              {F("nm", "Your name", "Enter your full name")}
-              {F("co", "Company name", "If you have one", "text", { need: false })}
-              {F("ph", "Mobile number", "98XXXXXXXX", "tel")}
-              {F("em", "Gmail address", "yourname@gmail.com", "email")}
-              {F("loc", "Where are you located?", "City and country", "text", { wide: true, need: false })}
+              {F("nm", "Full name", "Enter your full name")}
+              {F("co", "Business name", "If you have one", "text", { need: false })}
+              {F("ph", "Phone number", "98XXXXXXXX", "tel")}
+              {F("em", "Email address", "you@example.com", "email")}
             </div>
             {full && (
               <Fragment>
@@ -363,23 +375,11 @@ export function ContactSheet({ go, full = false, prefill }) {
                   <span>Project information</span>
                 </div>
                 <fieldset className="tdp-ctfs">
-                  <legend>Do you need help choosing a service?</legend>
-                  <div className="tdp-ctyn">
-                    {["Yes", "No"].map((v) => (
-                      <label key={v}>
-                        <input type="radio" name="yn" checked={yn === v} onChange={() => setYn(v)} />
-                        <span className="box" />
-                        {v}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset className="tdp-ctfs">
                   <legend>
-                    Choose a service <em>(multiple selection)</em>
+                    Project type <em>(pick one or more)</em>
                   </legend>
                   <div className="tdp-ctchips">
-                    {SV.map((v) => (
+                    {PROJECT_TYPES.map((v) => (
                       <button
                         type="button"
                         data-no-burst=""
@@ -427,6 +427,10 @@ export function ContactSheet({ go, full = false, prefill }) {
                     <small>This estimate is sent to us with your message.</small>
                   </div>
                 )}
+                <div className="tdp-ctgrid">
+                  {F("bud", "Approximate budget", "For example Rs. 100,000", "text", { need: false })}
+                  {F("st", "Expected start date", "For example next month", "text", { need: false })}
+                </div>
                 <label className="tdp-cf full">
                   <span>Tell us about your project</span>
                   <textarea
@@ -434,7 +438,7 @@ export function ContactSheet({ go, full = false, prefill }) {
                     maxLength={LIMITS.message}
                     defaultValue={prefillText}
                     rows={4}
-                    placeholder="A few lines about what you need, your timeline and budget"
+                    placeholder="What are you trying to achieve?"
                   />
                 </label>
               </Fragment>
@@ -445,7 +449,7 @@ export function ContactSheet({ go, full = false, prefill }) {
                   Thank you{last?.v.name ? `, ${last.v.name.split(" ")[0]}` : ""}! Your message is on its way.
                 </b>
                 <span>
-                  It reached us safely. We usually reply within one working day, by e-mail or on{" "}
+                  It arrived safely. You usually get a reply within one working day, by e-mail or on{" "}
                   {last?.v.mobile}.
                 </span>
                 <SocialButtons
@@ -456,7 +460,7 @@ export function ContactSheet({ go, full = false, prefill }) {
               <Fragment>
                 {status === "failed" && (
                   <div className="tdp-ctfail" role="alert">
-                    <b>We couldn't send it from here.</b>
+                    <b>It could not be sent from here.</b>
                     <span>
                       Please send the same details by e-mail or WhatsApp. Nothing you typed is lost.
                     </span>
@@ -474,8 +478,8 @@ export function ContactSheet({ go, full = false, prefill }) {
                 )}
                 {dayFull && !waiting && (
                   <p className="tdp-ctwait" role="status">
-                    You've already sent us a few messages today. We'll get back to you soon, or chat with us
-                    on WhatsApp right now.
+                    You've already sent us a few messages today. A reply is coming soon, or chat with us on
+                    WhatsApp right now.
                   </p>
                 )}
                 {waiting && (
@@ -496,7 +500,13 @@ export function ContactSheet({ go, full = false, prefill }) {
                       className="tdp-ctsub"
                       disabled={status === "sending" || waiting || dayFull}
                     >
-                      {status === "sending" ? "Sending…" : waiting ? `Wait ${clock(wait)}` : "Send message"}{" "}
+                      {status === "sending"
+                        ? "Sending…"
+                        : waiting
+                          ? `Wait ${clock(wait)}`
+                          : full
+                            ? "Send project enquiry"
+                            : "Send enquiry"}{" "}
                       <ArrowRightIcon
                         style={{
                           width: "16px",
@@ -508,6 +518,9 @@ export function ContactSheet({ go, full = false, prefill }) {
                 </div>
               </Fragment>
             )}
+            <p className="tdp-ctclose">
+              Every good project starts somewhere. <b>Let&rsquo;s make the first conversation count.</b>
+            </p>
           </form>
         </div>
       </div>
@@ -516,7 +529,7 @@ export function ContactSheet({ go, full = false, prefill }) {
   );
 }
 
-/** Small pop-up after sending: "Thank you!! We'll reply to you shortly. — The Devpers". Esc, Done or the backdrop closes it. */
+/** Small pop-up after sending: "Thank you!!". Esc, Done or the backdrop closes it. */
 function ThanksPopup({ onClose }) {
   useEffect(() => {
     const k = (e) => e.key === "Escape" && onClose();
@@ -534,7 +547,7 @@ function ThanksPopup({ onClose }) {
           <CheckIcon className="h-6 w-6" strokeWidth={3} />
         </span>
         <h3 id="tdp-thx-t">Thank you!!</h3>
-        <p>We'll reply to you shortly.</p>
+        <p>You will get a reply shortly.</p>
         <p className="tdp-thx-sign">
           — <b className="tdp-name">The Devpers</b>
         </p>

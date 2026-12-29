@@ -37,14 +37,31 @@
   margin-top: 1.2rem;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(2.1rem, 6.2vw, 6.2rem);
+  font-size: clamp(1.95rem, min(5.6vw, 9.5vh), 5.8rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: #111;
 }
+.tdp-ctsub-lead {
+  max-width: 56ch;
+  margin-top: 1.4rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+  color: #3f3f46;
+}
+.tdp-ctclose {
+  margin: 2.2rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+  font-size: 1.05rem;
+  color: #4a463e;
+}
+.tdp-ctclose b {
+  color: #111;
+}
 .tdp-ctbig em {
   font-style: normal;
-  color: #8F0B36;
+  color: #8f0b36;
 }
 .tdp-ctsheet {
   position: relative;
@@ -140,7 +157,7 @@
 }
 .tdp-cf i {
   font-style: normal;
-  color: #8F0B36;
+  color: #8f0b36;
 }
 .tdp-ctform > .tdp-cf {
   margin-top: 1.4rem;
@@ -217,7 +234,7 @@
   box-shadow: inset 0 0 0 3px #fff;
 }
 .tdp-ctyn input:focus-visible + .box {
-  outline: 2px solid #9B0B38;
+  outline: 2px solid #9b0b38;
   outline-offset: 2px;
 }
 .tdp-ctchips {
@@ -252,7 +269,7 @@
   border-color: #111;
 }
 .tdp-ctchip:focus-visible {
-  outline: 2px solid #9B0B38;
+  outline: 2px solid #9b0b38;
   outline-offset: 2px;
 }
 .tdp-ctsend {
@@ -307,7 +324,7 @@
 }
 .tdp-ctdirect a:hover,
 .tdp-ctdirect a:focus-visible {
-  color: #8F0B36;
+  color: #8f0b36;
   outline: none;
 }
 
@@ -315,7 +332,7 @@
 @media (max-width: 520px) {
   .tdp-cthead h3 {
     font-size: 1.35rem;
-    white-space: nowrap;
+    line-height: 1.05;
   }
   .tdp-ctq {
     padding: 0.7rem 1.05rem;
@@ -378,8 +395,8 @@
   border: 1px solid #bfe6c9;
 }
 .tdp-ctfail {
-  background: #F8F2EE;
-  border: 1px solid #E2D2CA;
+  background: #f8f2ee;
+  border: 1px solid #e2d2ca;
 }
 .tdp-ctdone b,
 .tdp-ctfail b {
@@ -426,7 +443,7 @@
   font-size: 0.88rem;
 }
 .tdp-ctquote button {
-  color: #F6ECE7;
+  color: #f6ece7;
   font-size: 0.8rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -472,8 +489,8 @@
 .tdp-ctwait {
   margin: 1.6rem 0 0;
   padding: 0.9rem 1.1rem;
-  background: #F8F2EE;
-  border: 1px solid #E2D2CA;
+  background: #f8f2ee;
+  border: 1px solid #e2d2ca;
   font-size: 0.88rem;
   color: #3f3f46;
 }

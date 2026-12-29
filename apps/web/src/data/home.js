@@ -1,14 +1,14 @@
 export const VALUES = [
   {
     word: "Code",
-    desc: "We build fast, reliable websites and apps.",
+    desc: "Fast, reliable websites and apps.",
   },
   {
     word: "Create",
-    desc: "We design them so your customers love using them.",
+    desc: "Designs your customers love using.",
   },
   {
     word: "Elevate",
-    desc: "We keep everything secure, online and growing.",
+    desc: "Everything secure, online and growing.",
   },
 ];

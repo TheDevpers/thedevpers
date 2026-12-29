@@ -26,7 +26,7 @@ const ICONS = {
   "Branding & design": PenTool,
   "Web development": Code2,
   "Apps & software": Smartphone,
-  "Cyber security": ShieldCheck,
+  Cybersecurity: ShieldCheck,
   "Cloud & hosting": Cloud,
 };
 
@@ -243,7 +243,11 @@ export function TeamDiagram() {
               >
                 {h.photo ? <img src={h.photo} alt="" draggable={false} /> : h.initials}
               </button>
-              <ul className={`tdp-tl-teams ${active === i ? "on" : ""}`} aria-hidden={active !== i} style={{ "--accent": h.accent }}>
+              <ul
+                className={`tdp-tl-teams ${active === i ? "on" : ""}`}
+                aria-hidden={active !== i}
+                style={{ "--accent": h.accent }}
+              >
                 {h.teams.map((t, j) => {
                   const Icon = ICONS[t];
                   return (
@@ -290,10 +294,18 @@ export function TeamDiagram() {
           <span className="tdp-tl-brandmark" style={{ width: L.R * 2.1, height: L.R * 2.1 }}>
             <BrandMark mono={true} className="h-[56%] w-auto" />
           </span>
-          <strong className="tdp-name">The Dev<span className="tdp-name-tint">pers</span></strong>
+          <strong className="tdp-name">
+            The Dev<span className="tdp-name-tint">pers</span>
+          </strong>
           <span className="tdp-tl-brandline">Three heads. One team.</span>
         </div>
 
+        <div className="tdp-tl-intro" style={{ top: L.lineY - 40, opacity: clamp01(1 - p * 25) }}>
+          <h2>
+            The people behind <span className="tdp-name-tint">The Devpers.</span>
+          </h2>
+          <p>The people who bring together the creative, strategic and technical sides of the work.</p>
+        </div>
         <p className="tdp-tl-hint" style={{ top: L.lineY + 34, opacity: clamp01(1 - p * 25) }}>
           Scroll to meet the team
         </p>

@@ -108,9 +108,7 @@ function About() {
     <div ref={ref}>
       <p className="hs-tag">
         <b aria-hidden="true">{"{"}</b>
-        <span>
-          We don&rsquo;t see branding and websites as separate jobs. We see them as one connected experience.
-        </span>
+        <span>Branding and websites are not separate jobs. They are one connected experience.</span>
         <b aria-hidden="true">{"}"}</b>
       </p>
       <section className="hs-sec hs-two" data-flow="">
@@ -125,11 +123,11 @@ function About() {
             understand it and experience it.
           </p>
           <p>
-            At The Devpers, we bring creative thinking and technical execution together to help businesses
-            build a more consistent and meaningful presence.
+            At The Devpers, creative thinking and technical execution come together to help businesses build a
+            more consistent and meaningful presence.
           </p>
           <p>
-            We connect brand strategy, visual identity and digital development so that what your business
+            Brand strategy, visual identity and digital development are connected, so what your business
             communicates and what your customers experience feel like parts of the same story.
           </p>
         </div>
@@ -146,8 +144,8 @@ function About() {
             Everything starts with understanding <em>what your business needs.</em>
           </h2>
           <p>
-            Whether you&rsquo;re building something new or improving what already exists, we bring the right
-            creative and technical thinking to move your business forward.
+            Whether you&rsquo;re building something new or improving what already exists, the right creative
+            and technical thinking moves your business forward.
           </p>
         </div>
         <dl>
@@ -211,8 +209,8 @@ function Build({ go }) {
           easy to understand and give customers a reason to take the next step.
         </p>
         <p>
-          We design and develop websites and digital experiences around your business and the people you want
-          to reach.
+          Websites and digital experiences, designed and developed around your business and the people you
+          want to reach.
         </p>
         <dl className="hs-list">
           {SERVICES.slice(0, 5).map((s) => (
@@ -222,7 +220,7 @@ function Build({ go }) {
             </div>
           ))}
         </dl>
-        <Go to="services" go={go}>
+        <Go to="services" part="website-development" go={go}>
           Explore digital development
         </Go>
       </div>
@@ -236,14 +234,53 @@ function Build({ go }) {
 
 /* ---------- how we work: the wheel stays and spins while the steps go by ---------- */
 
+/** How far the wheel turns, and when (0-1) the ball lands on it: a petal points up then. One for each step. */
+const TURN = 1080;
+const HITS = PROCESS_STEPS.map((_, i) => (135 + i * 180) / TURN);
+const PETAL = 130 * Math.SQRT2; // from the middle of the wheel to the tip of a petal (art.jsx)
+
 function Steps({ go }) {
   const ref = useRef(null);
-  useScenes(ref, ({ q, el }) => {
-    gsap
-      .timeline({ defaults: { ease: "none" }, scrollTrigger: follow(el, "top 60%", "bottom 40%") })
-      .to(q(".hs-wheel"), { rotation: 900 });
+  useScenes(ref, ({ q, el, wide }) => {
+    const when = follow(el, "top 66%", "bottom 34%");
+    const wheel = q(".hs-wheel")[0];
+    const tl = gsap
+      .timeline({ defaults: { ease: "none" }, scrollTrigger: when })
+      .to(wheel, { rotation: TURN, duration: 1 }, 0);
+    // the wheel gives way a little each time the ball lands on it
+    HITS.forEach((t) =>
+      tl
+        .to(wheel, { y: wide ? 12 : 5, duration: 0.014, ease: "power2.out" }, t)
+        .to(wheel, { y: 0, duration: 0.04, ease: "power1.inOut" }, t + 0.014),
+    );
     q(".hs-step").forEach((s) =>
       gsap.from(s, { opacity: 0.18, ease: "none", scrollTrigger: follow(s, "top 88%", "top 58%") }),
+    );
+    // in from the right, one bounce for every step, and back out on the right
+    const stick = q(".hs-stick")[0];
+    const ball = q(".hs-stick .hs-ball")[0];
+    return travel(
+      ball,
+      () => {
+        const R = edges(stick)[1];
+        const size = wheel.clientWidth;
+        // a petal points straight up at every hit: that is what he lands on
+        const top = [
+          stick.offsetWidth / 2,
+          stick.offsetHeight / 2 - (size * PETAL) / 280 - ball.offsetWidth / 2,
+        ];
+        // as high as the wheel leaves room for under the menu, once it stands still
+        const free = parseFloat(getComputedStyle(stick).top) + top[1] - ball.offsetWidth / 2 - 72;
+        const lift = wide ? Math.max(26, Math.min(size * 0.3, free)) : 58;
+        const gap = HITS[1] - HITS[0];
+        const side = [R, top[1] - lift * 0.4];
+        return [
+          hop(side, top, lift * 0.8, HITS[0]),
+          ...HITS.slice(1).map(() => hop(top, top, lift, gap)),
+          hop(top, side, lift, 1 - HITS.at(-1)),
+        ];
+      },
+      when,
     );
   });
   return (
@@ -254,8 +291,8 @@ function Steps({ go }) {
           Thoughtful work starts with <em>a clear process.</em>
         </h2>
         <p>
-          We believe better outcomes come from understanding the problem before jumping into the solution.
-          Every project follows a considered process, shaped around its goals and requirements.
+          Better outcomes come from understanding the problem before jumping into the solution. Every project
+          follows a considered process, shaped around its goals and requirements.
         </p>
         <ol>
           {PROCESS_STEPS.map((s, i) => (
@@ -274,6 +311,7 @@ function Steps({ go }) {
         <span className="hs-mark top">Discover</span>
         <div className="hs-stick">
           <Pinwheel />
+          <Ball />
           <i />
         </div>
         <span className="hs-mark end">Deliver</span>
@@ -369,7 +407,7 @@ function AnyScreen() {
           <b aria-hidden="true">Size</b>
         </h2>
         <p>
-          Every website we make is designed for phones, tablets and computers. This one is live:{" "}
+          Every website is designed for phones, tablets and computers. This one is live:{" "}
           <a href={projectLink("Bathnroom")} target="_blank" rel="noopener noreferrer">
             {linkLabel(projectLink("Bathnroom"))}
           </a>
@@ -463,12 +501,12 @@ function Market({ go }) {
           </Stage>
           <div className="hs-text">
             <p className="hs-lead">
-              As your business evolves, your digital needs evolve too. We provide additional creative and
-              technical services to help businesses maintain, improve and expand their digital presence.
+              As your business evolves, your digital needs evolve too. Additional creative and technical
+              services help you maintain, improve and expand your digital presence.
             </p>
             <p>
-              From digital marketing and software development to cybersecurity, we help support what comes
-              next.
+              From digital marketing and software development to cybersecurity, there is support for what
+              comes next.
             </p>
             <Go to="services" go={go}>
               Explore our capabilities
@@ -530,11 +568,10 @@ function Brand({ go }) {
           Build a brand <em>people recognise.</em>
         </h2>
         <p>
-          We help businesses define how they look, communicate and stand apart. From positioning and visual
-          identity to the details that make a brand consistent, we build a foundation your business can grow
-          with.
+          Define how your business looks, communicates and stands apart. From positioning and visual identity
+          to the details that make a brand consistent, build a foundation your business can grow with.
         </p>
-        <Go to="works" go={go}>
+        <Go to="services" part="branding" go={go}>
           Explore branding
         </Go>
       </div>
@@ -620,8 +657,8 @@ function Works({ go }) {
           Work that brings ideas into <em>the real world.</em>
         </h2>
         <p>
-          Every project begins with a different challenge. Explore how we&rsquo;ve approached different ideas,
-          businesses and digital experiences through design and development.
+          Every project begins with a different challenge. Explore how different ideas, businesses and digital
+          experiences took shape through design and development.
         </p>
         <Go to="works" go={go}>
           View all projects
@@ -708,8 +745,8 @@ function Team({ go }) {
           meaningful digital experiences.
         </p>
         <p>
-          We enjoy understanding how businesses work, finding opportunities to improve how they present
-          themselves and turning ideas into things people can actually use.
+          It starts with understanding how a business works, finding ways to improve how it presents itself
+          and turning ideas into things people can actually use.
         </p>
         <Go to="about" go={go}>
           Get to know us
@@ -736,19 +773,19 @@ const POINTS = [
   ],
   [
     "Business understanding",
-    "We consider the people you\u2019re trying to reach and the goals you\u2019re trying to achieve before making creative decisions.",
+    "The people you\u2019re trying to reach and the goals you\u2019re trying to achieve come before any creative decision.",
   ],
   [
     "Creative meets technical",
-    "We bring design thinking and development together, helping turn ideas into functioning digital experiences.",
+    "Design thinking and development come together, helping turn ideas into functioning digital experiences.",
   ],
   [
     "Direct collaboration",
-    "We value clear communication and collaboration throughout the project, so decisions and expectations remain understood.",
+    "Clear communication and collaboration continue throughout the project, so decisions and expectations remain understood.",
   ],
   [
     "Beyond the deliverable",
-    "We consider how your digital presence can continue to develop after the initial project is complete.",
+    "Your digital presence can continue to develop after the initial project is complete.",
   ],
 ];
 
@@ -763,7 +800,7 @@ function Why() {
         <h2>
           Different disciplines. <em>One connected direction.</em>
         </h2>
-        <p>We believe the strongest digital experiences come from bringing the right thinking together.</p>
+        <p>The strongest digital experiences come from bringing the right thinking together.</p>
       </div>
       <dl>
         {POINTS.map(([title, text]) => (

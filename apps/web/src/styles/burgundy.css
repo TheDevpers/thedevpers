@@ -63,7 +63,7 @@ html.tdp-menu-open .tdp-homelogo > span {
 /* ---------- big accent words ---------- */
 .tdp-ab-h1 span,
 .tdp-ab-h2 span,
-.tdp-ab-cta p span,
+.tdp-ab-cta h2 span,
 .tdp-wg-title span,
 .tdp-kt-word.last,
 .tdp-cloth,
@@ -187,7 +187,7 @@ main .tdp-glow.tdp-glow *,
 }
 main
   .tdp-glow.tdp-glow
-  :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-ab-cta p, .tdp-tl-label b, .a),
+  :is(h1, h2, h3, h1 *, h2 *, h3 *, .tdp-ab-values b, .tdp-tl-label b, .a),
 .tdp-foot.tdp-glow .tdp-footmark :is(text, tspan),
 .tdp-mn :is(.tdp-mn-word, .tdp-mn-title),
 .tdp-glow-still.mt-20 :is(h2, h3) {
@@ -236,7 +236,7 @@ main
   :is(
     .tdp-ab-h1 > span,
     .tdp-ab-h2 span,
-    .tdp-ab-cta p span,
+    .tdp-ab-cta h2 span,
     .tdp-wg-title span,
     .tdp-cloth,
     .tdp-rwmail:hover
@@ -299,8 +299,7 @@ main
     .tdp-ab-btn,
     .tdp-ab-pillar li,
     .tdp-tl-hint,
-    .uppercase,
-    .tdp-ab-cta p
+    .uppercase
   ),
 .tdp-foot .tdp-footmark :is(text, tspan, span),
 .tdp-foot .tdp-wordmark span,

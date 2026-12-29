@@ -120,12 +120,14 @@ export function App() {
     };
   }, []);
   const g = useCallback(
-    (v) => {
+    (v, part) => {
+      const show = (behavior) => document.getElementById(part)?.scrollIntoView({ behavior });
       if (v === e) {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
+        if (part) {
+          show("smooth");
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
         return;
       }
       if (d.current) {
@@ -140,6 +142,9 @@ export function App() {
         }
         t(v);
         window.scrollTo({ top: 0, behavior: "instant" });
+        if (part) {
+          setTimeout(() => show("instant"), 80); // the new page is in place, still behind the curtain
+        }
       });
     },
     [e, travel],

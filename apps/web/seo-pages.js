@@ -15,7 +15,7 @@ const SERVICES = [
   "Logo design and branding",
   "Digital marketing",
   "Search engine optimisation (SEO)",
-  "Cyber security",
+  "Cybersecurity",
   "Cloud hosting",
   "Motion design and video editing",
 ];

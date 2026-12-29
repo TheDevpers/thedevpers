@@ -1,24 +1,24 @@
 import { useRef, useState } from "react";
-import { PlusIcon } from "lucide-react";
+import { ArrowRightIcon, PlusIcon } from "lucide-react";
 import { DevHost } from "../../components/dev/DevHost.jsx";
 import { FAQ } from "../../data/faq.js";
 import { useReveal } from "../about/AboutSections.jsx";
 
 /** What Dev says when a question is opened, in the order of the questions in data/faq.js. */
 const SAY = [
-  "Hello Google, here we come!",
+  "Hello Google!",
   "Good things take a little time.",
   "Simple is best. Look at me!",
   "Ask me on the Packages page.",
   "It is all yours.",
   "Phones too, of course.",
-  "We do not disappear!",
+  "Nobody disappears here!",
   "Nobody gets past me.",
   "Just say hello.",
 ];
 
 /** Q&A at the end of Services: an answer opens only when its question is clicked (one at a time). Dev stands on the list. */
-export function ServicesFAQ() {
+export function ServicesFAQ({ contactWith }) {
   const ref = useReveal();
   const dev = useRef(null);
   const [open, setOpen] = useState(-1); // all closed until a question is clicked
@@ -36,7 +36,7 @@ export function ServicesFAQ() {
             Q&amp;A
           </p>
           <h2 id="tdp-ab-faq" className="tdp-ab-h2" data-rv="">
-            Questions clients ask us <span>before they start.</span>
+            Questions people ask <span>before they start.</span>
           </h2>
         </div>
         <DevHost
@@ -92,6 +92,29 @@ export function ServicesFAQ() {
             );
           })}
         </ul>
+        <div className="tdp-ab-cta" data-rv="">
+          <div>
+            <h2>
+              Not sure <span>what your business needs?</span>
+            </h2>
+            <p>
+              Share a little about your business and what you&rsquo;re trying to achieve, and get help
+              understanding the options and finding a suitable direction.
+            </p>
+          </div>
+          <div className="tdp-ab-ctabtns">
+            <button
+              type="button"
+              className="tdp-ab-btn"
+              onClick={() => contactWith?.({ needs: [], message: "" })}
+            >
+              Talk to our team
+              <span>
+                <ArrowRightIcon strokeWidth={2.5} />
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

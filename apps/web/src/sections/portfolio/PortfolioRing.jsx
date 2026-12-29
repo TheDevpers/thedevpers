@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 import { tdMark } from "../../components/brand/assets.js";
-import { NavLink } from "../../components/ui/NavLink.jsx";
 import { TESTIMONIALS } from "../../data/testimonials.js";
 import { useInView } from "../../hooks/useInView.js";
 import { clamp01, easeInOutCubic, lerp } from "../../lib/math.js";
-import { FONT_DISPLAY, FONT_MONO, FONT_SERIF } from "../../lib/theme.js";
+import { FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
 import { photo } from "../services/servicePhotos.js";
 
 /** The ring: our 7 clients, with what we do in between (12 cards, each a real photo). */
@@ -40,7 +39,7 @@ function RingFace({ c }) {
       <span className="tdp-rc-shade absolute inset-0 bg-black" />
       <span className="tdp-rc-label absolute inset-x-0 bottom-0 p-[0.6em] text-white">
         <span className={`${FONT_MONO} block text-[0.24em] uppercase tracking-[0.2em] text-white/70`}>
-          {c.t ? c.t.kind : "We do"}
+          {c.t ? c.t.kind : "Service"}
         </span>
         <span className="mt-[0.15em] block text-[0.62em] font-semibold leading-[1.05] tracking-[-0.02em]">
           {c.t ? c.t.name : c.word}
@@ -223,7 +222,6 @@ export function PortfolioRing({ go, onOpen }) {
       j.disconnect();
     };
   }, [u]);
-  const x = "underline decoration-[#9B0B38] decoration-2 underline-offset-[6px] tdp-hovercloth";
   return (
     <section
       ref={t}
@@ -284,27 +282,17 @@ export function PortfolioRing({ go, onOpen }) {
             opacity: 0,
           }}
         >
-          <p
-            className={`${FONT_SERIF} max-w-2xl text-[clamp(1.25rem,2.2vw,1.9rem)] leading-tight`}
-          >
-            We build products for{" "}
-            <NavLink to="contact" go={go} className={x}>
-              founders
-            </NavLink>
-            , online stores for{" "}
-            <NavLink to="services" go={go} className={x}>
-              brands
-            </NavLink>{" "}
-            and systems for{" "}
-            <NavLink to="packages" go={go} className={x}>
-              growing teams
-            </NavLink>
-            . Or just{" "}
-            <NavLink to="contact" go={go} className={x}>
-              talk to us
-            </NavLink>
-            .
-          </p>
+          <div className="max-w-2xl">
+            <h1
+              className={`${FONT_DISPLAY} max-w-[20ch] text-[clamp(1.55rem,2.9vw,2.7rem)] font-semibold leading-[1.05] tracking-[-0.035em]`}
+            >
+              Ideas are good. <span className="tdp-cloth-dark">Seeing them come to life is better.</span>
+            </h1>
+            <p className="mt-2.5 text-[15px] leading-snug text-[#3f3f46] sm:text-[16.5px]">
+              Explore a selection of projects, creative work and digital experiences. Every project represents
+              a different challenge, direction and opportunity to build something meaningful.
+            </p>
+          </div>
           <div className="flex flex-col items-start gap-1 sm:items-end">
             <span
               className={`${FONT_MONO} flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#53606A]`}
@@ -318,7 +306,7 @@ export function PortfolioRing({ go, onOpen }) {
                 {TESTIMONIALS.length}
               </span>
               <span className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#53606A]`}>
-                Happy clients
+                Clients
               </span>
             </span>
           </div>

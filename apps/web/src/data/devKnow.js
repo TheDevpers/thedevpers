@@ -20,7 +20,7 @@ export const KNOW = {
         "which|what|best|right logo|logos type|best|right|choose|pick|need|suits",
       ],
       not: "makes|make|good",
-      text: "For a new business we usually suggest a combined logo: people learn your name, and later the symbol can stand alone on your profile picture or app. A short name works well as a wordmark, a long one as letters. Food, kids and sports brands do well with a mascot.",
+      text: "For a new business a combined logo is usually best: people learn your name, and later the symbol can stand alone on your profile picture or app. A short name works well as a wordmark, a long one as letters. Food, kids and sports brands do well with a mascot.",
     },
     {
       q: "What makes a good logo?",
@@ -59,7 +59,7 @@ export const KNOW = {
         "name|naming choose|pick|find|good|idea|ideas|suggest|need|best|help brand|business|company|shop|for",
       ],
       not: "your|you|who",
-      text: "Keep it short, easy to say and easy to spell. Say it on the phone: does the other person get it right the first time? Then check that the web address, the social media names and the company name are free. We can help you find one.",
+      text: "Keep it short, easy to say and easy to spell. Say it on the phone: does the other person get it right the first time? Then check that the web address, the social media names and the company name are free. The team can help you find one.",
     },
     {
       q: "What is a brand guide?",
@@ -95,7 +95,7 @@ export const KNOW = {
       q: "Can someone copy my logo?",
       when: ["trademark|copyright|copied|copy|register|protect|steal logo|brand|name|trademark"],
       not: "website",
-      text: "Registering it as a trademark protects you best. In Nepal that is done at the Department of Industry; for the legal part, ask a lawyer. We draw every logo from zero and give you the original files.",
+      text: "Registering it as a trademark protects you best. In Nepal that is done at the Department of Industry; for the legal part, ask a lawyer. Every logo here is drawn from zero and you get the original files.",
     },
     {
       q: "What makes good packaging?",
@@ -364,7 +364,7 @@ export const KNOW = {
         "do|who|you write|writes|writing content|text|photos",
       ],
       not: "price",
-      text: "Your logo if you have one, a few lines about what you do, real photos, your phone and address, and two or three websites you like. If something is missing, we help you make it.",
+      text: "Your logo if you have one, a few lines about what you do, real photos, your phone and address, and two or three websites you like. If something is missing, the team helps you make it.",
     },
     {
       q: "What are a domain and hosting?",
@@ -374,7 +374,7 @@ export const KNOW = {
         "domain hosting difference|and",
       ],
       not: "price|you",
-      text: "The domain is your address, like yourshop.com. Hosting is the land where the house stands: a computer that is always on and shows your website. You need both, and we can set them up for you. Keep the domain in your own name.",
+      text: "The domain is your address, like yourshop.com. Hosting is the land where the house stands: a computer that is always on and shows your website. You need both, and the team can set them up for you. Keep the domain in your own name.",
     },
     {
       q: "WordPress or custom made?",
@@ -383,7 +383,7 @@ export const KNOW = {
         "custom vs|or|better|coded website|site|template",
       ],
       not: "price",
-      text: "WordPress or a template is quick and fine for a simple site or blog, but it needs regular updates and can get slow. Custom made is faster, safer and looks like nobody else, and it fits when you want something special. Tell us your plan and we say honestly which one is enough.",
+      text: "WordPress or a template is quick and fine for a simple site or blog, but it needs regular updates and can get slow. Custom made is faster, safer and looks like nobody else, and it fits when you want something special. Share your plan and you get an honest answer about which one is enough.",
     },
     {
       q: "Why is my website slow?",
@@ -407,7 +407,7 @@ export const KNOW = {
         "payment|payments|pay website|store|shop|site|online|gateway|methods",
       ],
       not: "how|when|you|quote",
-      text: "In Nepal: eSewa, Khalti, Fonepay, cards and cash on delivery. For customers in other countries it depends on where your company and bank are. You open the account in your name, and we connect it.",
+      text: "In Nepal: eSewa, Khalti, Fonepay, cards and cash on delivery. For customers in other countries it depends on where your company and bank are. You open the account in your name, and the team connects it.",
     },
     {
       q: "When should I redesign my website?",
@@ -415,7 +415,7 @@ export const KNOW = {
         "redesign|old|outdated|update|renew|refresh website|site when|redesign|old|outdated|should|need",
       ],
       not: "price|much|you",
-      text: "When it is hard to use on a phone, slow, looks older than your business, or brings no messages. You do not always need a new one: sometimes a new home page and faster loading are enough. We can look at yours and tell you.",
+      text: "When it is hard to use on a phone, slow, looks older than your business, or brings no messages. You do not always need a new one: sometimes a new home page and faster loading are enough. The team can look at yours and tell you.",
     },
     {
       q: "How do I keep my website safe?",
@@ -485,7 +485,7 @@ export const KNOW = {
         "mvp",
       ],
       not: "price|much|long|you|can",
-      text: "First talk to ten people who have the problem. Then build only the one thing they need most (this is called an MVP), let real people use it, and add the rest after that. Before any code we make a clickable design, so mistakes are cheap.",
+      text: "First talk to ten people who have the problem. Then build only the one thing they need most (this is called an MVP), let real people use it, and add the rest after that. Before any code comes a clickable design, so mistakes are cheap.",
     },
     {
       q: "Ready-made or custom software?",
@@ -509,7 +509,7 @@ export const KNOW = {
       q: "Android or iPhone first?",
       when: ["android iphone|ios first|or|better|both|which|and"],
       not: "price|much|you|make|build",
-      text: "In Nepal most people use Android, so Android first is a good start. If your customers are in Europe, America or Australia, think of iPhone too. We can build both from one code, which saves money.",
+      text: "In Nepal most people use Android, so Android first is a good start. If your customers are in Europe, America or Australia, think of iPhone too. Both can be built from one code, which saves money.",
     },
     {
       q: "Can AI help my business?",
@@ -525,7 +525,7 @@ export const KNOW = {
         "how|steps software|app|application|apps|system made|built|develop|developed|created|development|process",
       ],
       not: "price|long|you|dev|much",
-      text: "First we talk about the problem, then draw every screen, then build it in small parts you can try every week, then test, launch and look after it. The more questions you answer at the start, the fewer surprises later.",
+      text: "First comes a talk about the problem, then a drawing of every screen, then the app is built in small parts you can try every week, then test, launch and look after it. The more questions you answer at the start, the fewer surprises later.",
     },
     {
       q: "Which technology is best?",
@@ -533,7 +533,7 @@ export const KNOW = {
         "which|what|best technology|technologies|tech|framework|programming|stack|react|flutter|laravel|node",
       ],
       not: "price|culture|devpers",
-      text: "The one that fits the job and that many developers know, so you are never stuck with one person. For websites we like modern tools such as React. As an owner, look at three things instead: is it fast, is it safe, and does the code belong to you?",
+      text: "The one that fits the job and that many developers know, so you are never stuck with one person. For websites, modern tools such as React work well. As an owner, look at three things instead: is it fast, is it safe, and does the code belong to you?",
     },
     {
       q: "What are ERP and POS?",
