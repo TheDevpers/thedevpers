@@ -6,6 +6,14 @@ import { PHONES_TEXT } from "./contact.js";
  */
 export const FAQ = [
   {
+    q: "Why build the brand and the website together?",
+    a: "Because your customers see both at the same time. When one team plans them together, the colours, the words and the pages match, nothing is designed twice, and you explain your business only once. If you already have a brand, the website is built around it.",
+  },
+  {
+    q: "What will I receive at the end?",
+    a: "Everything listed in your quote. For a brand that is usually the logo, colours, fonts, a guide and files for screen and print. For a website it is the finished website, the code, the designs and the access. Each project type is explained on the Packages page.",
+  },
+  {
     q: "Can you do SEO for my website?",
     a: "Yes. That covers the technical side (fast pages, a proper title and description on every page, a sitemap, Google Search Console and your Google Business Profile) and the content that brings you up for the searches your customers make. SEO is possible for a new website or one you already have.",
   },
@@ -20,6 +28,10 @@ export const FAQ = [
   {
     q: "How much does a website cost?",
     a: "It depends on what you need. Answer a few quick questions on our Packages page and you see a rough price in less than a minute. For the full price, talk to us in person: it is free, and it is agreed with you before any work starts.",
+  },
+  {
+    q: "How do payments work?",
+    a: "Your quote says how much to pay, when and how, before any work starts. If you want something extra later, it gets its own price first and is added only when you agree.",
   },
   {
     q: "Do I own my website and code?",

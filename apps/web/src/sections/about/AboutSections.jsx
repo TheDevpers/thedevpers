@@ -62,8 +62,8 @@ export function AboutIntro() {
           </span>
         </h1>
         <p className="tdp-ab-lead" data-rv="">
-          A creative and digital company focused on bringing brands and digital experiences together, helping
-          businesses shape how they present themselves and how people experience them online.
+          A brand and web company from Nepal. The brand and the website are shaped together, so your customers
+          meet one clear business and not two different ones.
         </p>
         <DevWalk
           className="tdp-ab-walk"
@@ -91,16 +91,16 @@ export function AboutIntro() {
 
 const PILLARS = [
   {
-    icon: Code2,
-    title: "Build",
-    text: "Business websites, web apps, online stores and mobile apps that are fast and easy to use.",
-    tags: ["Websites", "Web apps", "Online stores", "Mobile apps"],
-  },
-  {
     icon: Palette,
     title: "Design & brand",
     text: "Logos, brand identities and UI/UX that make a business look as good as it is.",
     tags: ["UI/UX", "Logos", "Branding", "Motion & video"],
+  },
+  {
+    icon: Code2,
+    title: "Build",
+    text: "Business websites, web apps, online stores and mobile apps that are fast and easy to use.",
+    tags: ["Websites", "Web apps", "Online stores", "Mobile apps"],
   },
   {
     icon: Megaphone,
@@ -130,7 +130,10 @@ export function AboutWhatWeDo({ go }) {
             The reason <span>behind the work.</span>
           </h2>
           <div className="tdp-ab-copy" data-rv="">
-            <p>A strong digital presence begins with a clear understanding of the business behind it.</p>
+            <p>
+              Your customers see your brand and your website in the same minute. If the two don&rsquo;t match,
+              they stop and wonder.
+            </p>
             <p>
               Too often, branding, design and development happen separately. The result can feel disconnected:
               a brand that looks one way and a website that communicates something else.
@@ -140,8 +143,8 @@ export function AboutWhatWeDo({ go }) {
               work together from the beginning.
             </p>
             <p>
-              Bringing these disciplines into one process creates experiences that feel considered, consistent
-              and purposeful.
+              That is why every project begins with the same question: what should people know this business
+              for? The answer guides the logo, the words, the pages and the code.
             </p>
           </div>
         </div>
@@ -179,11 +182,11 @@ export function AboutWhatWeDo({ go }) {
 }
 
 const PRINCIPLES = [
-  { title: "Clarity", text: "Understand the problem before creating the solution." },
-  { title: "Purpose", text: "Every creative and technical decision should have a reason." },
-  { title: "Consistency", text: "A brand should feel connected across every customer touchpoint." },
-  { title: "Craft", text: "Pay attention to the details that make the final experience better." },
-  { title: "Collaboration", text: "Good work comes from clear communication and shared understanding." },
+  { title: "Clarity", text: "Understand the problem first, then agree in writing what will be made." },
+  { title: "Purpose", text: "Every colour, page and feature needs a reason. If it has none, it goes." },
+  { title: "Consistency", text: "The logo, the website and the posts should feel like the same business." },
+  { title: "Craft", text: "Check the small things: loading speed, spelling, small screens, every button." },
+  { title: "Collaboration", text: "You see progress every week and talk to the people who do the work." },
 ];
 
 /** What we believe, and our five principles on a dotted line. */

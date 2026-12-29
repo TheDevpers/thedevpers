@@ -175,7 +175,7 @@ export function ServicesExtras({ go, contactWith }) {
           {[
             [
               "One team, start to finish",
-              "You talk to the people actually building it — design, code, marketing and support under one roof.",
+              "You talk to the people who do the work. Design, code, marketing and support are under one roof.",
             ],
             [
               "A fixed quote up front",

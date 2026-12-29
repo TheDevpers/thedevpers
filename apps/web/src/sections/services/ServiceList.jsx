@@ -2,7 +2,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import { SERVICE_GROUPS } from "../../data/serviceGroups.js";
 import { FONT_MONO } from "../../lib/theme.js";
 
-/** The five services in words: what each one is, what it includes and who it is for. */
+/** The five services in words: the problem, the answer, what people receive and what is not in it. */
 export function ServiceList({ contactWith, Reveal }) {
   return (
     <div className="mx-auto w-full px-4 pb-10 pt-6 sm:px-[5vw] sm:pb-16" style={{ maxWidth: 1720 }}>
@@ -17,6 +17,9 @@ export function ServiceList({ contactWith, Reveal }) {
             <div>
               <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#6b6b72]`}>
                 [0{i + 1}] <span className="ml-2">{g.name}</span>
+                {!g.core && (
+                  <span className="ml-2 normal-case tracking-normal">· supports your brand and website</span>
+                )}
               </p>
               <h2
                 id={`${g.id}-t`}
@@ -26,23 +29,31 @@ export function ServiceList({ contactWith, Reveal }) {
               </h2>
             </div>
             <div className="max-w-[640px]">
-              {g.text.map((t) => (
-                <p key={t} className="mb-4 text-[16px] leading-relaxed text-[#3f3f46] sm:text-[17px]">
+              {[
+                ["The problem", g.problem],
+                ["The answer", g.answer],
+              ].map(([k, t]) => (
+                <p key={k} className="mb-4 text-[16px] leading-relaxed text-[#3f3f46] sm:text-[17px]">
+                  <b className="block font-semibold text-[#121214]">{k}</b>
                   {t}
                 </p>
               ))}
-              <ul className="mt-6 grid border-t border-black/[0.08] text-[15px] sm:grid-cols-2 sm:gap-x-8">
+              <p className="mt-7 text-[16px] font-semibold sm:text-[17px]">What you receive</p>
+              <ul className="mt-3 grid border-t border-black/[0.08] text-[15px] sm:grid-cols-2 sm:gap-x-8">
                 {g.list.map((t) => (
                   <li key={t} className="border-b border-black/[0.08] py-3 font-medium leading-snug">
                     {t}
                   </li>
                 ))}
               </ul>
-              {g.ideal && (
-                <p className="mt-6 text-[14.5px] leading-relaxed text-[#52525b]">
-                  <b className="font-semibold text-[#121214]">Ideal for:</b> {g.ideal}
+              {[
+                ["Not included", g.apart],
+                ["Ideal for", g.ideal],
+              ].map(([k, t]) => (
+                <p key={k} className="mt-5 text-[14.5px] leading-relaxed text-[#52525b] [&+p]:mt-2">
+                  <b className="font-semibold text-[#121214]">{k}:</b> {t}
                 </p>
-              )}
+              ))}
               <button
                 type="button"
                 onClick={() => contactWith?.({ needs: [g.name], message: "" })}

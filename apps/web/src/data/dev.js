@@ -266,7 +266,7 @@ function answer(question, here) {
   }
   if (is("team")) {
     return {
-      text: "The Devpers is a creative and digital company from Nepal. Brand and website, built as one.",
+      text: "The Devpers is a brand and web company from Nepal. Brand and website, built as one.",
       links: [page("About", "about")],
     };
   }

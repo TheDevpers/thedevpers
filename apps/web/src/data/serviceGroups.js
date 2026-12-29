@@ -1,89 +1,98 @@
 /**
  * The five services, named the same everywhere (Services page, contact form, footer, tiles).
  * `id` is the address of its part on the Services page: go("services", id).
+ * problem -> answer -> list (what the client receives) -> apart (not in it unless agreed) -> ideal.
+ * `core: true` = brand and website, the heart of the company; the others support them.
  * Security: list only what the team is able and qualified to do.
  */
 export const SERVICE_GROUPS = [
   {
     id: "branding",
     name: "Branding",
+    core: true,
     title: "Give your business a clear identity.",
-    text: [
-      "A brand is how people recognise, understand and remember your business.",
-      "Strategic and visual foundations give your business a consistent identity and a clear way to communicate.",
-    ],
+    problem: "The logo, the posts and the website all look different, so people do not remember who you are.",
+    answer:
+      "One clear identity: what your business stands for, how it looks and how it speaks. It is planned together with the website, so both tell the same story.",
     list: [
       "Brand strategy and positioning",
-      "Brand identity development",
-      "Logo design and identity systems",
-      "Typography and colour systems",
+      "Logo and identity system",
+      "Colours and typography",
       "Brand guidelines",
-      "Brand applications and supporting assets",
+      "Cards, posts, packaging and other uses, as agreed",
+      "Files ready for screen and print",
     ],
-    ideal:
-      "New businesses building their identity, and established businesses that need a more consistent or refined brand.",
+    apart: "Printing, signs and trademark registration.",
+    ideal: "New businesses, and established ones that look different in every place.",
     cta: "Discuss a branding project",
   },
   {
     id: "website-development",
     name: "Website Development",
+    core: true,
     title: "Build a website with a purpose.",
-    text: [
-      "Your website should represent your business clearly and make it easy for people to understand what you offer and what to do next.",
-      "Digital experiences are designed and developed around your business objectives, audience and requirements.",
-    ],
+    problem:
+      "People visit, but they do not understand what you offer or what to do next. So they leave without asking.",
+    answer:
+      "An online presence built around your products, customers and business goals, with the functions your business needs to work well.",
     list: [
-      "Business websites",
-      "Ecommerce websites",
-      "Custom web applications",
-      "UI/UX design",
-      "Website redesign",
-      "Website integrations",
-      "Website maintenance and support, where agreed",
+      "Business websites, online stores and booking websites",
+      "UI/UX design that follows your brand",
+      "Every page for phone, tablet and computer",
+      "Contact forms, payments and other connections, as agreed",
+      "Testing and launch",
+      "The code, the designs and the access",
     ],
-    ideal: "Businesses that need a professional website, an online store or a more capable digital platform.",
+    apart: "Domain and hosting fees, photography, and features that are not in your quote.",
+    ideal: "Businesses that need a professional website, an online store or a better version of an old one.",
     cta: "Discuss a website project",
   },
   {
     id: "software-development",
     name: "Software Development",
     title: "Technology built around the way your business works.",
-    text: [
-      "Not every business problem can be solved with an off-the-shelf tool. Custom digital solutions are planned and developed around specific workflows, requirements and objectives.",
-    ],
+    problem:
+      "Bookings, bills and customers live in notebooks, chats and Excel files that do not talk to each other.",
+    answer:
+      "One tool made around the way your team already works, starting with the part that saves the most time.",
     list: [
-      "Custom software",
-      "Business applications",
-      "SaaS platforms",
+      "Custom software and business applications",
       "CRM and workflow solutions",
+      "SaaS platforms",
       "API and system integrations",
+      "Testing with the people who will use it",
+      "The code and the access",
     ],
+    apart: "Fees of other services, such as servers, SMS and payment companies.",
+    ideal: "Businesses that have outgrown ready-made tools.",
     cta: "Discuss a software project",
   },
   {
     id: "digital-marketing",
     name: "Digital Marketing",
     title: "Make your digital presence work harder.",
-    text: [
-      "Being online is only the beginning. Your business needs to reach the right people and communicate a message that gives them a reason to engage.",
-      "Considered marketing and ongoing improvement develop your digital presence over time.",
-    ],
+    problem: "The website is ready, but the right people do not know about it.",
+    answer:
+      "A plan for search, social media and content that speaks with the same voice as your brand, and gets better every month.",
     list: [
       "Digital marketing strategy",
       "Search engine optimisation",
       "Content strategy",
       "Social media marketing",
       "Brand communication",
+      "A clear report every month",
     ],
+    apart:
+      "The money paid to Google, Meta or TikTok for ads. No honest company can promise a place on Google.",
+    ideal: "Businesses with a brand and a website that are ready to be found.",
     cta: "Discuss a marketing project",
   },
   {
     id: "cybersecurity",
     name: "Cybersecurity",
     title: "Build with security in mind.",
-    text: [
-      "Digital systems need to be maintained and protected. Defined cybersecurity and technical security services help businesses identify and address relevant risks.",
-    ],
+    problem: "Old software, weak passwords and missing backups are often noticed only when something breaks.",
+    answer: "A check that shows the weak spots, in simple words, and a plan to fix the important ones first.",
     // the same things the Cybersecurity tile and the Q&A already promise
     list: [
       "Security check-up of websites and accounts",
@@ -91,6 +100,8 @@ export const SERVICE_GROUPS = [
       "Secure setup, SSL and safe forms",
       "Updates, backups and monitoring",
     ],
+    apart: "Work on systems that are not in your quote. Complete security cannot be promised by anyone.",
+    ideal: "Businesses that keep customer data or depend on their website every day.",
     cta: "Discuss a security requirement",
   },
 ];

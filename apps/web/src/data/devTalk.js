@@ -301,7 +301,7 @@ export const TALK = [
   {
     when: ["what|about|tell|explain|describe|does devpers|devper|company|agency|team"],
     skill: true,
-    text: "The Devpers is a creative and digital company from Nepal. Brand and website, built as one: branding, website development, software development, digital marketing and cybersecurity.",
+    text: "The Devpers is a brand and web company from Nepal. Brand and website, built as one: branding, website development, software development, digital marketing and cybersecurity.",
     links: [page("About", "about"), page("All services", "services")],
     chips: ABOUT_US,
   },

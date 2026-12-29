@@ -57,6 +57,51 @@
 .ap-page:has(.ap-price) .ap-small {
   display: none;
 }
+.ap-scope {
+  margin-top: 4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid #e4e4e8;
+}
+.ap-scope > h2 {
+  margin-bottom: 1.6rem;
+  font-size: clamp(1.8rem, 3.6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.ap-scope article {
+  display: grid;
+  gap: 0.9rem 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid #e4e4e8;
+  line-height: 1.5;
+  color: #52525b;
+}
+.ap-scope h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #121214;
+}
+.ap-scope small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #6b6b72;
+}
+.ap-scope p b {
+  display: block;
+  font-weight: 600;
+  color: #121214;
+}
+@media (min-width: 768px) {
+  .ap-scope article {
+    grid-template-columns: 1fr 1.25fr 1.25fr;
+  }
+}
 .ap-end {
   display: flex;
   flex-wrap: wrap;
@@ -388,6 +433,12 @@
   padding: 0.5rem 0;
   border-bottom: 1px solid #e4e4e8;
   font-size: 0.95rem;
+}
+.ap-list .long dt {
+  flex: none;
+}
+.ap-list .long dd {
+  max-width: 25rem;
 }
 .ap-list dt {
   color: #6f6f76;

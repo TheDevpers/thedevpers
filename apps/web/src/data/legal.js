@@ -17,7 +17,7 @@ export const LEGAL = {
     sections: [
       [
         "Who is behind this website",
-        "The Devpers is a creative and digital company in Nepal. In this policy, “us” and “our” mean The Devpers, and “you” means anyone who visits this website or contacts us.",
+        "The Devpers is a brand and web company in Nepal. In this policy, “us” and “our” mean The Devpers, and “you” means anyone who visits this website or contacts us.",
       ],
       [
         "What you give us",
@@ -84,7 +84,7 @@ export const LEGAL = {
     sections: [
       [
         "About these terms",
-        "These terms are between you and The Devpers, a creative and digital company in Nepal. By using this website you agree to them. If you do not agree, please do not use the website.",
+        "These terms are between you and The Devpers, a brand and web company in Nepal. By using this website you agree to them. If you do not agree, please do not use the website.",
         "For every project there is also a written quote or contract, agreed with you. If it says something different from this page, the quote or contract comes first.",
       ],
       [

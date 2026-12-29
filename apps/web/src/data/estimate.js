@@ -9,6 +9,8 @@ import { whatsapp } from "./contact.js";
  * GROUPS -> kinds. A kind: from (the smallest one, in rupees), per ("month" or nothing), time, words
  * (how people ask Dev for it) and its questions. A question's options have `add`: how much more it
  * makes the price (0.5 = half more). `many: true` = pick any number of them.
+ * gets / apart: what is usually in it and what is priced apart (shown with the price; the first ones
+ * also on the page itself: PACKAGES). ⚠ The Devpers should check these too.
  * `art` = a small drawing (sections/packages/LogoArt.jsx).
  */
 export const CURRENCY = "Rs.";
@@ -88,6 +90,8 @@ export const GROUPS = [
         from: 20000,
         time: "2–5 weeks",
         words: "ui ux uiux figma",
+        gets: "The design of every agreed screen, for phone and computer, as files your developer can use.",
+        apart: "The code, the texts and the photos.",
         questions: [
           {
             ask: "What needs designing?",
@@ -111,6 +115,8 @@ export const GROUPS = [
         from: 25000,
         time: "2–4 weeks",
         words: "website websites site full-stack fullstack",
+        gets: "Design, development, a contact form, testing on phones and computers, and the launch.",
+        apart: "Domain and hosting fees, photography, and the extras you did not pick.",
         questions: [
           PAGES,
           LOOK,
@@ -136,6 +142,8 @@ export const GROUPS = [
         from: 60000,
         time: "3–6 weeks",
         words: "store shop ecommerce e-commerce pasal",
+        gets: "Shop design, product pages, cart and checkout, testing and the launch.",
+        apart: "Domain and hosting fees, product photos, and the fees of the payment company.",
         questions: [
           {
             ask: "How many products?",
@@ -165,6 +173,8 @@ export const GROUPS = [
         from: 120000,
         time: "6–12 weeks",
         words: "crm",
+        gets: "The agreed features, logins for your team, testing with your staff and the launch.",
+        apart: "Server fees, SMS fees, and moving old records unless agreed.",
         questions: [
           USERS,
           {
@@ -194,6 +204,8 @@ export const GROUPS = [
         from: 250000,
         time: "10–20 weeks",
         words: "saas",
+        gets: "A plan, the design, the agreed first version, testing and the launch.",
+        apart: "Server fees, payment company fees, and features for later versions.",
         questions: [
           {
             ask: "How far is your idea?",
@@ -235,6 +247,8 @@ export const GROUPS = [
         from: 200000,
         time: "8–14 weeks",
         words: "mobile android iphone ios app apps",
+        gets: "The design, the app, testing and help to put it in the app stores.",
+        apart: "App store accounts, server fees, and new features after the launch.",
         questions: [
           {
             ask: "Which phones?",
@@ -267,6 +281,8 @@ export const GROUPS = [
         from: 150000,
         time: "6–12 weeks",
         words: "webapp software dashboard portal system",
+        gets: "The agreed features, the screens, logins, testing and the launch.",
+        apart: "Server fees, and moving old records unless agreed.",
         questions: [
           USERS,
           {
@@ -289,6 +305,8 @@ export const GROUPS = [
         from: 45000,
         time: "3–6 weeks",
         words: "booking hotel",
+        gets: "Design, development, the booking steps, testing and the launch.",
+        apart: "Domain and hosting fees, SMS fees, and the fees of the payment company.",
         questions: [
           {
             ask: "What do people book?",
@@ -318,10 +336,33 @@ export const GROUPS = [
   {
     id: "brand",
     name: "Branding",
-    hint: "Logo, identity, a new look",
+    hint: "Logo, identity, brand and website",
     need: BRAND,
     ask: "What does your brand need?",
     kinds: [
+      {
+        id: "both",
+        name: "Brand and website",
+        hint: "Both together, planned as one.",
+        need: BRAND,
+        from: 60000,
+        time: "5–8 weeks",
+        gets: "The logo, colours, fonts and brand guide, plus a website designed around them, tested and launched.",
+        apart: "Printing, domain and hosting fees, photography, and the extras you did not pick.",
+        questions: [
+          {
+            ask: "What do you have now?",
+            options: [
+              o("Nothing yet"),
+              o("Only a logo", 0, "It can stay or get better."),
+              o("An old brand and website", 0.15),
+            ],
+          },
+          PAGES,
+          LOOK,
+          SPEED,
+        ],
+      },
       {
         id: "logo",
         name: "Logo only",
@@ -329,6 +370,8 @@ export const GROUPS = [
         from: 12000,
         time: "1–2 weeks",
         words: "logo logos",
+        gets: "The number of ideas you picked, one final logo, and files for screen and print.",
+        apart: "Colours, fonts and a full guide. Those are in Brand identity.",
         questions: [
           {
             ask: "Which type of logo?",
@@ -356,6 +399,8 @@ export const GROUPS = [
         from: 35000,
         time: "2–4 weeks",
         words: "brand branding identity",
+        gets: "The logo, colours, fonts, a brand guide, and files for screen and print.",
+        apart: "Printing, signs, trademark registration, and the website.",
         questions: [
           {
             ask: "Do you have a name?",
@@ -383,6 +428,8 @@ export const GROUPS = [
         from: 45000,
         time: "3–5 weeks",
         words: "rebrand rebranding",
+        gets: "The new look, an updated guide, and files for screen and print.",
+        apart: "Printing, new signs, and changes to your website.",
         questions: [
           {
             ask: "How much should change?",
@@ -406,6 +453,8 @@ export const GROUPS = [
         from: 15000,
         time: "1–3 weeks",
         words: "packaging label labels",
+        gets: "The design of each agreed pack, and files ready for the printer.",
+        apart: "Printing, samples and product photos.",
         questions: [
           {
             ask: "How many products?",
@@ -435,6 +484,8 @@ export const GROUPS = [
         per: "month",
         time: "Every month",
         words: "social",
+        gets: "A monthly plan, the agreed posts and replies, and a report.",
+        apart: "Money for ads, and photo or video days.",
         questions: [
           STAGE,
           PLATFORMS,
@@ -453,6 +504,8 @@ export const GROUPS = [
         time: "Every month",
         words: "ads advertising boost",
         note: "The money you pay to Facebook or Google for the ads is extra.",
+        gets: "Setup, the ads, daily care and a clear report every month.",
+        apart: "The money you pay to Facebook, Google or TikTok.",
         questions: [
           {
             ask: "What do you want from the ads?",
@@ -470,6 +523,8 @@ export const GROUPS = [
         per: "month",
         time: "First results in 2–4 months",
         words: "seo ranking",
+        gets: "The technical fixes, page titles and descriptions, content advice and a report every month.",
+        apart: "A new website. A certain place on Google can never be promised.",
         questions: [
           {
             ask: "Do you have a website?",
@@ -490,6 +545,8 @@ export const GROUPS = [
         per: "month",
         time: "Every month",
         words: "video videos reel reels editing",
+        gets: "The agreed number of edited videos, with captions, ready to post.",
+        apart: "Filming, actors and paid music.",
         questions: [
           {
             ask: "How many videos a month?",
@@ -521,6 +578,8 @@ export const GROUPS = [
         from: 8000,
         time: "1–3 weeks",
         words: "security secure",
+        gets: "The check and a list of weak spots in simple words.",
+        apart: "Fixing them. That is quoted after the check.",
         questions: [
           PLACE,
           {
@@ -541,6 +600,8 @@ export const GROUPS = [
         from: 10000,
         per: "month",
         time: "Every month",
+        gets: "The care you picked, and a message when something is wrong.",
+        apart: "Repairs after an attack that started before.",
         questions: [
           PLACE,
           {
@@ -562,6 +623,8 @@ export const GROUPS = [
         from: 15000,
         time: "Starts the same day",
         words: "hack hacked",
+        gets: "Finding the cause, cleaning, and closing the weak spot where possible.",
+        apart: "Building a new website, and lost data that has no backup.",
         questions: [
           PLACE,
           {
@@ -580,6 +643,9 @@ export const GROUPS = [
 ];
 
 export const KINDS = GROUPS.flatMap((g) => g.kinds);
+
+/** Explained on the Packages page itself, without a price: what is in it and what is not. */
+export const PACKAGES = ["both", "identity", "business", "store"].map((id) => KINDS.find((k) => k.id === id));
 
 const nice = (v) => {
   const step = v < 20000 ? 1000 : v < 100000 ? 5000 : v < 500000 ? 10000 : 50000;
@@ -625,7 +691,7 @@ export function enquiry(group, kind, picks) {
       [`${hello} about: ${kind.name}.`, ...lines, `Rough estimate: ${price}`, end].join("\n"),
     ),
     prefill: {
-      needs: [kind.need ?? group.need],
+      needs: kind.id === "both" ? [BRAND, WEB] : [kind.need ?? group.need],
       message: `${hello}. ${end}`,
       // travels separately, so the answers always reach the inbox
       quote: {

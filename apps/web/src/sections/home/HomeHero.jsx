@@ -43,13 +43,10 @@ export function HomeHero({ go, playIntro }) {
                 Brand and website, <em>built as one.</em>
               </h1>
               <p>
-                Shaping brands and building digital experiences that help businesses stand out, connect with
-                customers and grow online.
+                Customers meet your brand and your website in the same minute. Built together, they look,
+                speak and work like one business.
               </p>
-              <p>
-                From defining your identity to bringing it to life on the web, every part of your digital
-                presence works together.
-              </p>
+              <p>Clear identity. Useful website. One team from the first idea to the launch.</p>
               <p className="hs-small">Strategy. Identity. Digital experience.</p>
               <div className="hs-btns">
                 <Go to="contact" go={go} solid>

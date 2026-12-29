@@ -2,22 +2,22 @@
 export const PROCESS_STEPS = [
   {
     title: "Discover",
-    desc: "Learn about your business, audience, challenges and objectives before defining the direction.",
+    desc: "Learn about your business, your customers and your goals before choosing a direction.",
   },
   {
     title: "Define",
-    desc: "Establish the project scope, strategy and creative direction so everyone understands what is being built and why.",
+    desc: "Agree the scope, the price and the timeline in writing, so everyone knows what is being built and why.",
   },
   {
     title: "Design",
-    desc: "Develop the visual identity and digital experience, making decisions around both your brand and your audience.",
+    desc: "Shape the identity and the screens together. You see and approve them before anything is built.",
   },
   {
     title: "Develop",
-    desc: "Turn approved designs into working digital experiences through development, testing and refinement.",
+    desc: "Turn the approved design into a working website. You see progress every week, and it is tested on phones and computers.",
   },
   {
     title: "Deliver",
-    desc: "Prepare the agreed deliverables, launch or hand over the project and provide any support included in the engagement.",
+    desc: "Launch, hand over the files and the access, and start the support agreed in your quote.",
   },
 ];

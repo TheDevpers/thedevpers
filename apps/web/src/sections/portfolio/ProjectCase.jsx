@@ -31,7 +31,9 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
   const parts = [
     ["The challenge", w.challenge],
     ["The direction", w.direction],
-    ["What was done", w.did],
+    ["What The Devpers did", w.did],
+    ["What it can do", w.features],
+    ["Built with", w.built],
     ["The outcome", w.outcome],
   ].filter(([, v]) => v);
 
@@ -96,6 +98,17 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
             )}
           </section>
         ))}
+        {w.detail && (
+          <figure className="mt-10 sm:mt-14">
+            <img
+              src={w.detail}
+              alt={w.caption}
+              loading="lazy"
+              className="block w-full rounded-[12px] border border-black/[0.08]"
+            />
+            <figcaption className="mt-3 text-[14.5px] text-[#6b6b72]">{w.caption}</figcaption>
+          </figure>
+        )}
         <div className="mt-16 flex flex-wrap items-end justify-between gap-6 border-t border-black/[0.12] pt-10">
           <div>
             <h3 className="text-[clamp(1.8rem,3.6vw,3.2rem)] font-medium leading-[1.05] tracking-[-0.035em]">

@@ -180,6 +180,15 @@ export function AskPrice({ contactWith }) {
                   <dt>Usual time</dt>
                   <dd>{kind.time}</dd>
                 </div>
+                {[
+                  ["What you get", kind.gets],
+                  ["Priced apart", kind.apart],
+                ].map(([k, t]) => (
+                  <div key={k} className="long">
+                    <dt>{k}</dt>
+                    <dd>{t}</dd>
+                  </div>
+                ))}
                 {result.items.map(([q, a]) => (
                   <div key={q}>
                     <dt>{q}</dt>

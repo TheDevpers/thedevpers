@@ -1,11 +1,32 @@
 import { ArrowRightIcon } from "lucide-react";
-import { DISCLAIMER } from "../data/estimate.js";
+import { DISCLAIMER, PACKAGES } from "../data/estimate.js";
 import { AskPrice } from "../sections/packages/AskPrice.jsx";
 
-const PROMISES = [
-  ["A taste of the price", "You see a rough range in less than a minute."],
-  ["The full price in person", "A talk first, then one clear price."],
-  ["You own everything", "Code, design and content are yours."],
+const FACTS = [
+  [
+    "The estimate is a guide",
+    "Dev starts with the smallest version of what you need and adds something for each answer. That gives a range, not an offer.",
+  ],
+  [
+    "What changes the price",
+    "The number of pages or products, special features, connections to other systems, languages and how soon you need it.",
+  ],
+  [
+    "Your written quote",
+    "It lists what you receive, what is not included, the timeline and the full price. Work starts only after you agree.",
+  ],
+  [
+    "Payment",
+    "How much to pay, when and how is written in your quote before the project starts. This website does not take payments.",
+  ],
+  [
+    "Changes and extra work",
+    "You see the design before it is built, so changes come early. New wishes are priced first and added only when you say yes.",
+  ],
+  [
+    "After the launch",
+    "You own the website, the code and the designs once the project is finished and paid. Hosting, updates, backups and help are agreed separately.",
+  ],
 ];
 
 /** Packages: Dev asks what people need and gives a rough price. */
@@ -31,8 +52,29 @@ export function PackagesPage({ contactWith }) {
       </div>
       <AskPrice contactWith={contactWith} />
       <p className="ap-small">{DISCLAIMER}</p>
+      <div className="ap-scope">
+        <h2>
+          What you <span className="tdp-cloth-dark">actually receive.</span>
+        </h2>
+        {PACKAGES.map((k) => (
+          <article key={k.id}>
+            <h3>
+              {k.name}
+              <small>Usually {k.time}</small>
+            </h3>
+            <p>
+              <b>What you get</b>
+              {k.gets}
+            </p>
+            <p>
+              <b>Priced apart</b>
+              {k.apart}
+            </p>
+          </article>
+        ))}
+      </div>
       <ul className="ap-facts">
-        {PROMISES.map(([t, d]) => (
+        {FACTS.map(([t, d]) => (
           <li key={t}>
             <b>{t}</b>
             {d}

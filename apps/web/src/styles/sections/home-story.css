@@ -1164,3 +1164,10 @@ html.lenis body {
     display: none;
   }
 }
+
+/* phones: room for the robot's words between the text and the frame he sits on */
+@media (max-width: 899px) {
+  .hs-two .hs-framebox {
+    margin-top: 2.2rem;
+  }
+}

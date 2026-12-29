@@ -1,6 +1,11 @@
 import bathnroomSite from "../assets/images/projects/bathnroom-website.webp";
 import bathnroomSiteTall from "../assets/images/projects/bathnroom-website-tall.webp";
 import bathnroomBrand from "../assets/images/projects/bathnroom-branding.webp";
+import bathnroomDetail from "../assets/images/projects/bathnroom-website-detail.webp";
+import subhaYatraDetail from "../assets/images/projects/subha-yatra-website-detail.webp";
+import sahujiDetail from "../assets/images/projects/sahuji-website-detail.webp";
+import hangrDetail from "../assets/images/projects/hangr-branding-detail.webp";
+import tapariDetail from "../assets/images/projects/tapari-branding-detail.webp";
 import subhaYatra from "../assets/images/projects/subha-yatra-website.webp";
 import subhaYatraTall from "../assets/images/projects/subha-yatra-website-tall.webp";
 import hangr from "../assets/images/projects/hangr-branding.webp";
@@ -33,24 +38,32 @@ export const WORK_CATEGORIES = [
  * `kind`: one sentence on the card. `image`: a real project picture; with null the box shows the
  * project's name. `concept: true` = our own concept work.
  * `soon: true` = still being made: remove it (and add the picture) when the project is done.
- * challenge, direction, did, outcome, year: only facts that are checked. Leave one out and it is
- * not shown. No results without numbers from the client.
+ * challenge, direction, did (our part), features (what it can do), built (technology), outcome,
+ * year, detail (a second real picture) and caption: only facts that are checked. Leave one out and
+ * it is not shown. No results without numbers from the client.
  */
 export const WORKS = [
   {
     category: "websites",
     name: "Bathnroom",
     industry: "Tiles & sanitaryware",
-    kind: "A website to browse the catalogues and ask for a quotation.",
+    kind: "Find a tile, see it in a room and ask for a quotation.",
     image: bathnroomSite,
     intro: "The website of BathNRoom, a tiles and sanitaryware business with showrooms in Kathmandu.",
-    did: [
-      "Website design",
-      "Website development",
-      "Product catalogues",
-      "Room visualiser",
-      "Quotation requests",
+    challenge:
+      "The business sells thousands of tiles and bathroom products from more than 60 brands. That is a lot to compare, and one tile does not show how a whole room will look.",
+    direction:
+      "Make the website work like a visit to the showroom: find the product, see it in a room, then ask for a quotation.",
+    did: ["Website design", "Website development"],
+    features: [
+      "Product search with filters for brand, size, colour, finish and price",
+      "Visualiser: try a tile on the wall and floor of a bathroom, kitchen or living room",
+      "A cart that becomes an itemised quotation",
+      "Brand catalogues, news and offers",
     ],
+    detail: bathnroomDetail,
+    caption: "The visualiser on bathnroom.com, with one tile on the wall and floor.",
+    built: "Next.js and React.",
     outcome: "The website is live at bathnroom.com, on phones, tablets and computers.",
   },
   {
@@ -60,7 +73,22 @@ export const WORKS = [
     kind: "One website to book a bus, a Hiace or a jeep.",
     image: subhaYatra,
     intro: "A booking website for a transport business that runs buses, Hiaces and jeeps.",
-    did: ["Website design", "Website development", "Vehicle pages", "Trip tracking page"],
+    challenge:
+      "Buses, Hiaces and jeeps have different seats and routes. Travellers want to see what is free and what it costs before they pay.",
+    direction:
+      "One simple path for every vehicle: choose the vehicle, the route, the departure and the seat. The total is always in sight.",
+    did: ["Website design", "Website development"],
+    features: [
+      "Seat map that shows free, booked and reserved seats",
+      "Routes, departure times and fares for each vehicle",
+      "Ticket with reminders for the trip",
+      "Trip page to share with family, without the traveller's name or phone number",
+    ],
+    detail: subhaYatraDetail,
+    caption: "Choosing seats on a bus from Kathmandu to Pokhara. The trips and prices are samples.",
+    built: "Next.js, React and TypeScript.",
+    outcome:
+      "A complete working version, with sample trips and test payments. Real payments and live GPS are the next step.",
   },
   {
     category: "websites",
@@ -75,7 +103,17 @@ export const WORKS = [
       "A restaurant and a barber shop work in very different ways, but both need to keep track of customers, bookings and the day.",
     direction: "One app with two modes: the same calm screens, with the words and tools of each business.",
     did: ["Name and logo", "UI/UX design", "Web application"],
-    outcome: "A working demo with sample data. It is an own concept, not a client project.",
+    features: [
+      "Restaurant: tables, kitchen orders and bills",
+      "Barber shop: a day plan for every chair",
+      "Bookings, customer notes and loyalty cards",
+      "Sales of the day, and a list of regulars who stopped coming",
+    ],
+    detail: sahujiDetail,
+    caption: "The day plan of the barber shop. All names are samples.",
+    built: "React. The demo keeps its data in the browser.",
+    outcome:
+      "A working demo with sample data. It is an own concept, not a client project. For a real shop, logins and a database come next.",
   },
   {
     category: "branding",
@@ -90,6 +128,14 @@ export const WORKS = [
     direction:
       "Put the clothes on a rail in 3D and let people turn each piece, then try it on a model with colours and accessories.",
     did: ["Brand look", "Landing page design", "3D fitting room"],
+    features: [
+      "Clothes on a 3D rail, for men and women",
+      "Fitting room with colours and accessories",
+      "Studio to put your own design on a T-shirt",
+    ],
+    detail: hangrDetail,
+    caption: "The fitting room: choose the clothes and turn the model.",
+    built: "Three.js and GSAP. The 3D models are licensed from their makers.",
     outcome: "A working landing page. It is an own concept, not a client project.",
   },
   {
@@ -112,6 +158,8 @@ export const WORKS = [
     challenge: "Make a Nepali restaurant look modern without losing where the food comes from.",
     direction: "Build everything from the leaf plate: eight leaves and their stitches make the logo.",
     did: ["Name and logo", "Colours and typography", "Menu", "Shop front and packaging", "Brand guide"],
+    detail: tapariDetail,
+    caption: "The menu, in English and Nepali.",
     outcome: "A complete brand identity with a guide. It is an own concept, not a client project.",
   },
   {
@@ -140,21 +188,21 @@ export const RECENT_WORKS = [
     "Website",
     "Bathroom products website",
     "Tiles & sanitaryware",
-    "Browse the catalogues and ask for a quotation online.",
+    "Find a tile, see it in a room and ask for a quotation.",
   ],
   [
     "Subha Yatra",
     "Website",
     "Bus, Hiace & jeep booking",
     "Transport",
-    "One website to book a bus, a Hiace or a jeep.",
+    "Choose the route, see the free seats and book.",
   ],
   [
     "HANGR",
     "Branding",
     "Clothing brand, our own concept",
     "Clothing",
-    "The look of a clothing brand. Our own concept.",
+    "Try the clothes on a 3D model. Our own concept.",
   ],
   ["Sahuji", "Website", "Restaurant & barber CRM, our own concept"],
   ["Tapari", "Branding", "Nepali restaurant, our own concept"],

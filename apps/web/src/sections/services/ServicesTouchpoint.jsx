@@ -203,8 +203,8 @@ export function ServicesTouchpoint({ contactWith }) {
         >
           <h1>The right thinking behind every digital decision.</h1>
           <p>
-            From building a recognisable brand to developing the technology that brings it to life: connected
-            creative and technical services that help businesses create and improve their digital presence.
+            Brand and website come first, planned and built as one. Software, marketing and security support
+            them when your business needs more.
           </p>
         </div>
         {/* grid */}

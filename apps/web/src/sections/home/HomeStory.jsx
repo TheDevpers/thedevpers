@@ -119,16 +119,16 @@ function About() {
             Good businesses deserve a presence that <em>reflects their potential.</em>
           </h2>
           <p>
-            A business is more than a name, a logo or a website. It&rsquo;s the way people recognise it,
-            understand it and experience it.
+            Many businesses get their logo in one place and their website in another. The two don&rsquo;t
+            match, and customers see both at the same time.
           </p>
           <p>
-            At The Devpers, creative thinking and technical execution come together to help businesses build a
-            more consistent and meaningful presence.
+            The Devpers makes them as one piece of work. What your business stands for decides how it looks,
+            what the website says and how it works.
           </p>
           <p>
-            Brand strategy, visual identity and digital development are connected, so what your business
-            communicates and what your customers experience feel like parts of the same story.
+            For your customers that means one clear business: easy to recognise, easy to understand and easy
+            to contact.
           </p>
         </div>
         <Stage w={660} h={620} className="hs-framebox">
@@ -141,11 +141,11 @@ function About() {
         <div className="hs-text hs-intro">
           <p className="hs-eb">Services</p>
           <h2>
-            Everything starts with understanding <em>what your business needs.</em>
+            Brand and website first. <em>Everything else supports them.</em>
           </h2>
           <p>
-            Whether you&rsquo;re building something new or improving what already exists, the right creative
-            and technical thinking moves your business forward.
+            Start with a clear identity and a website that fits it. Add software, marketing or security when
+            your business needs them.
           </p>
         </div>
         <dl>
@@ -209,8 +209,8 @@ function Build({ go }) {
           easy to understand and give customers a reason to take the next step.
         </p>
         <p>
-          Websites and digital experiences, designed and developed around your business and the people you
-          want to reach.
+          It is built around your products, customers and business goals, with the functions your business
+          needs to work well.
         </p>
         <dl className="hs-list">
           {SERVICES.slice(0, 5).map((s) => (
@@ -657,8 +657,7 @@ function Works({ go }) {
           Work that brings ideas into <em>the real world.</em>
         </h2>
         <p>
-          Every project begins with a different challenge. Explore how different ideas, businesses and digital
-          experiences took shape through design and development.
+          Open a project to see the problem, the decisions and what was built. Own concepts are always marked.
         </p>
         <Go to="works" go={go}>
           View all projects
@@ -745,8 +744,8 @@ function Team({ go }) {
           meaningful digital experiences.
         </p>
         <p>
-          It starts with understanding how a business works, finding ways to improve how it presents itself
-          and turning ideas into things people can actually use.
+          Saugat Rasaily, Bishal Poudel Khatri and Kridish Basnet lead the work. You know who is responsible,
+          and you can talk to them directly.
         </p>
         <Go to="about" go={go}>
           Get to know us

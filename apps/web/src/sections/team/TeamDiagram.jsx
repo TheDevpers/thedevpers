@@ -304,7 +304,10 @@ export function TeamDiagram() {
           <h2>
             The people behind <span className="tdp-name-tint">The Devpers.</span>
           </h2>
-          <p>The people who bring together the creative, strategic and technical sides of the work.</p>
+          <p>
+            One looks after clients, one after the brand, one after the technology. You can talk to each of
+            them directly.
+          </p>
         </div>
         <p className="tdp-tl-hint" style={{ top: L.lineY + 34, opacity: clamp01(1 - p * 25) }}>
           Scroll to meet the team

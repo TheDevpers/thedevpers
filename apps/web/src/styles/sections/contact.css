@@ -49,6 +49,24 @@
   line-height: 1.5;
   color: #3f3f46;
 }
+.tdp-ctnext {
+  display: grid;
+  gap: 1.2rem 2rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
+  color: #4a463e;
+}
+.tdp-ctnext b {
+  display: block;
+  color: #111;
+}
+@media (min-width: 700px) {
+  .tdp-ctnext {
+    grid-template-columns: 1fr 1fr;
+  }
+}
 .tdp-ctclose {
   margin: 2.2rem 0 0;
   padding-top: 1.4rem;

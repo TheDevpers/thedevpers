@@ -7,6 +7,23 @@ import { LIMITS, clean, sendEnquiry } from "../../lib/enquiry.js";
 import { SocialButtons } from "./SocialButtons.jsx";
 import { ArrowRightIcon, CheckIcon, XIcon } from "lucide-react";
 import { FONT_DISPLAY, FONT_MONO } from "../../lib/theme.js";
+/** Told under the contact form: what people can expect. Keep it true. */
+const NEXT = [
+  [
+    "1. You get a reply",
+    "Usually within one working day, by e-mail or phone, from a person and not a robot.",
+  ],
+  [
+    "2. A free talk",
+    "About your business, your customers and what you want to achieve. No need to prepare anything.",
+  ],
+  [
+    "3. A written quote",
+    "What you receive, what is not included, the timeline, the price and the payment steps.",
+  ],
+  ["4. You decide", "Work starts only after you agree. If it is not the right fit, you owe nothing."],
+];
+
 /**
  * Contact section: big sticky title with a white "sheet" form sliding up over it.
  * - Home page: `full` = false -> only the contact fields + "Get a quote" button.
@@ -518,6 +535,21 @@ export function ContactSheet({ go, full = false, prefill }) {
                 </div>
               </Fragment>
             )}
+            {full && (
+              <Fragment>
+                <div className="tdp-ctrow sep">
+                  <span>What happens next</span>
+                </div>
+                <ol className="tdp-ctnext">
+                  {NEXT.map(([t, d]) => (
+                    <li key={t}>
+                      <b>{t}</b>
+                      {d}
+                    </li>
+                  ))}
+                </ol>
+              </Fragment>
+            )}
             <p className="tdp-ctclose">
               Every good project starts somewhere. <b>Let&rsquo;s make the first conversation count.</b>
             </p>
@@ -547,7 +579,7 @@ function ThanksPopup({ onClose }) {
           <CheckIcon className="h-6 w-6" strokeWidth={3} />
         </span>
         <h3 id="tdp-thx-t">Thank you!!</h3>
-        <p>You will get a reply shortly.</p>
+        <p>You will usually get a reply within one working day.</p>
         <p className="tdp-thx-sign">
           — <b className="tdp-name">The Devpers</b>
         </p>

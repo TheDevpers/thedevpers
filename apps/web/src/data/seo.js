@@ -17,7 +17,7 @@ export const SEO = {
   home: {
     title: "The Devpers — Branding, Website Development & Cybersecurity in Nepal",
     description:
-      "Brand and website, built as one. The Devpers is a creative and digital company in Nepal: branding, website and software development, digital marketing and cybersecurity.",
+      "Brand and website, built as one. The Devpers is a brand and web company in Nepal: branding, website and software development, digital marketing and cybersecurity.",
     heading: "Brand and website, built as one",
   },
   services: {
@@ -29,13 +29,13 @@ export const SEO = {
   works: {
     title: "Our Work — Website & Branding Projects | The Devpers",
     description:
-      "Explore websites and branding projects by The Devpers, a creative and digital company in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
+      "Explore websites and branding projects by The Devpers, a brand and web company in Nepal: Bathnroom, Subha Yatra, HANGR, Sahuji and Tapari.",
     heading: "Ideas are good. Seeing them come to life is better.",
   },
   about: {
     title: "About — The People Behind The Devpers",
     description:
-      "The Devpers is a creative and digital company in Nepal, focused on bringing brands and digital experiences together. Read the story and meet the people behind the work.",
+      "The Devpers is a brand and web company in Nepal, built on one idea: brand and website should be made together. Read the story and meet the people behind the work.",
     heading:
       "This is The Devpers. Creative thinking, thoughtful design, technology that brings ideas to life",
   },

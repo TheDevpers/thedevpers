@@ -7,7 +7,9 @@
 | "Our recent works" photos | add files to `assets/images/projects/`, import them in `data/projects.js` and put them in `RECENT_WORK_IMAGES` (same order) |
 | Projects on the Work page and the page of each one | `data/projects.js` → `WORKS` (only checked facts) |
 | The five services in words (Services page, contact form, footer) | `data/serviceGroups.js` |
-| Packages: questions and rough prices | `data/estimate.js` |
+| Packages: questions, rough prices, "What you get" and "Priced apart" | `data/estimate.js` (`gets`, `apart`, `PACKAGES`) |
+| Packages: quote, payment, changes, support | `pages/PackagesPage.jsx` → `FACTS` |
+| Contact: what happens next | `components/contact/ContactSheet.jsx` → `NEXT` |
 | Process steps | `data/process.js` |
 | Q&A on the Services page | `data/faq.js` |
 | About page text | `sections/about/AboutSections.jsx`, team heading in `sections/team/TeamDiagram.jsx` |
