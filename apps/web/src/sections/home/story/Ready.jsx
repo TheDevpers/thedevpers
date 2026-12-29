@@ -1,6 +1,4 @@
 import { useLayoutEffect, useRef } from "react";
-import { ArrowRightIcon } from "lucide-react";
-import { whatsapp } from "../../../data/contact.js";
 import { BALL, ease, lerp, painter, part, pose, talker, unit, wave } from "./actor.js";
 import { Ball } from "./art.jsx";
 import { Field } from "./Field.jsx";
@@ -11,13 +9,13 @@ import { edges } from "./route.js";
 import { Speech } from "./Speech.jsx";
 
 /*
- * The end of the story: the ball hops over the letters, taps the full stop and rolls to Dev, who has
+ * The end of the story: the ball hops over the letters, becomes the dot of the question mark and rolls to Dev, who has
  * jumped down from the square frame (Pusher.jsx). They stay there together.
  */
 
-const LINES = ["Ready when", "you are"];
+const LINES = ["Have something", "worth building?"];
 const SAY = [
-  "Hello again! Ready when you are.",
+  "Hello again! Tell me about your idea.",
   "Tell us what you need. The quote is free.",
   "I will keep the ball for you.",
 ];
@@ -180,14 +178,18 @@ export function Ready({ go }) {
   return (
     <section ref={ref} className="hs-sec hs-ready" data-flow="">
       <Field kind="nodes" />
-      <h2 className="hs-hop" aria-label="Ready when you are.">
+      <h2 className="hs-hop" aria-label="Have something worth building?">
         {LINES.map((l, i) => (
           <span aria-hidden="true" className="hs-line" key={l}>
             {l.split("").map((c, j) =>
               c === " " ? (
                 " "
               ) : (
-                <span data-c="" key={j}>
+                <span
+                  data-c={c === "?" ? undefined : ""}
+                  className={c === "?" ? "hs-hook" : undefined}
+                  key={j}
+                >
                   {c}
                 </span>
               ),
@@ -198,15 +200,15 @@ export function Ready({ go }) {
         <Ball />
       </h2>
       <p className="hs-ask">
-        Tell us what you need. We listen, give honest advice and send you a free quote.
+        Whether you&rsquo;re starting a new business, refreshing your identity or planning your next digital
+        experience, let&rsquo;s talk about what you&rsquo;re working towards.
       </p>
       <div className="hs-btns">
-        <a className="hs-btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">
-          WhatsApp us
-          <ArrowRightIcon />
-        </a>
         <Go to="contact" go={go} solid>
-          Get a free quote
+          Let&rsquo;s start a conversation
+        </Go>
+        <Go to="works" go={go}>
+          Explore our work
         </Go>
       </div>
       <span className="hs-spot" />

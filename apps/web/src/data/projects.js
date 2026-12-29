@@ -49,11 +49,32 @@ export const WORKS = [
   { category: "branding", name: "Sahuji", kind: "CRM brand identity", image: sahujiBrand, concept: true },
 ];
 
-/** Home page "Our recent works": the top 5 [name, service, what we made]. Each name once. */
+/**
+ * Our best projects: [name, type of work, what we made, industry, one line for the card on Home (the
+ * first three)]. Each name once. Only facts here: no results or client words that nobody checked.
+ */
 export const RECENT_WORKS = [
-  ["Bathnroom", "Website", "Bathroom products website"],
-  ["Subha Yatra", "Website", "Bus, Hiace & jeep booking"],
-  ["HANGR", "Branding", "Clothing brand, our own concept"],
+  [
+    "Bathnroom",
+    "Website",
+    "Bathroom products website",
+    "Tiles & sanitaryware",
+    "Browse the catalogues and ask for a quotation online.",
+  ],
+  [
+    "Subha Yatra",
+    "Website",
+    "Bus, Hiace & jeep booking",
+    "Transport",
+    "One website to book a bus, a Hiace or a jeep.",
+  ],
+  [
+    "HANGR",
+    "Branding",
+    "Clothing brand, our own concept",
+    "Clothing",
+    "The look of a clothing brand. Our own concept.",
+  ],
   ["Sahuji", "Website", "Restaurant & barber CRM, our own concept"],
   ["Tapari", "Branding", "Nepali restaurant, our own concept"],
 ];

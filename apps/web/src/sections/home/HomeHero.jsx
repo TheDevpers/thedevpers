@@ -6,7 +6,7 @@ import { gsap, useScenes } from "./story/motion.js";
 import { Pusher } from "./story/Pusher.jsx";
 
 /**
- * Home, first screen: our phrase and two buttons over a row of shapes that move with
+ * Home, first screen: what we do in a few lines and two buttons on the left, over a row of shapes that move with
  * the scroll. The page holds still (.hs-pin) while the robot pushes the ball off its stand. Waits for the loading screen (components/layout/Intro.jsx) while `playIntro` is true.
  */
 export function HomeHero({ go, playIntro }) {
@@ -26,7 +26,7 @@ export function HomeHero({ go, playIntro }) {
       .to(q(".hs-r-right"), { x: () => 0.7 * u() }, 0)
       .to(q(".hs-r-up"), { y: () => -0.5 * u() }, 0)
       .to(q(".hs-r-down"), { y: () => 0.4 * u() }, 0)
-      .to(q(".hs-name"), { yPercent: 16 }, 0);
+      .to(q(".hs-name"), { yPercent: -6 }, 0);
   });
 
   return (
@@ -37,19 +37,26 @@ export function HomeHero({ go, playIntro }) {
           <div className="absolute inset-0">
             <HeroWords active={shown} stage={screen} frame={nm} floor={row} />
           </div>
-          {/* not shown: for search engines and screen readers */}
-          <h1 className="sr-only">The Devpers</h1>
           <div className="hs-name">
             <div ref={nm} className={`hs-say ${shown ? "in" : ""}`}>
+              <h1>
+                Brand and website, <em>built as one.</em>
+              </h1>
               <p>
-                Our name stays small, <em>so yours gets big.</em>
+                We shape brands and build digital experiences that help businesses stand out, connect with
+                customers and grow online.
               </p>
+              <p>
+                From defining your identity to bringing it to life on the web, we make every part of your
+                digital presence work together.
+              </p>
+              <p className="hs-small">Strategy. Identity. Digital experience.</p>
               <div className="hs-btns">
-                <Go to="about" go={go}>
-                  About us
+                <Go to="contact" go={go} solid>
+                  Start a project
                 </Go>
-                <Go to="services" go={go} solid>
-                  Services
+                <Go to="works" go={go}>
+                  Explore our work
                 </Go>
               </div>
             </div>

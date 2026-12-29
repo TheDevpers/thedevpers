@@ -205,7 +205,7 @@ function answer(question, here) {
   }
 
   const steps = {
-    text: PROCESS_STEPS.map((p, i) => `${i + 1}. ${p.title} (${p.when})`).join("\n"),
+    text: PROCESS_STEPS.map((p, i) => `${i + 1}. ${p.title}: ${p.desc}`).join("\n"),
     links: [page("How we work", "home", "how-we-work"), page("Start a project", "contact")],
   };
   if (/\bhow (do |does |can )?(you|we|they|it|devpers) (all )?works?\b/.test(said.join(" "))) {

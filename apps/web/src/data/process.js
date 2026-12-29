@@ -1,23 +1,23 @@
-/** How we work, in four steps: shown on Home, told by Dev. */
+/** Our process, in five steps: shown on Home, told by Dev. */
 export const PROCESS_STEPS = [
   {
-    title: "Let's talk",
-    when: "Day 1",
-    desc: "Tell us your goals. We listen, ask the right questions and suggest the best way forward.",
+    title: "Discover",
+    desc: "We learn about your business, audience, challenges and objectives before defining the direction.",
   },
   {
-    title: "Plan & design",
-    when: "Week 1–2",
-    desc: "We map out the work and design how everything will look. Nothing gets built until you're happy.",
+    title: "Define",
+    desc: "We establish the project scope, strategy and creative direction so everyone understands what we're building and why.",
   },
   {
-    title: "Build & test",
-    when: "Week 2+",
-    desc: "We build in small steps and show you real progress every week, so there are no surprises.",
+    title: "Design",
+    desc: "We develop the visual identity and digital experience, making decisions around both your brand and your audience.",
   },
   {
-    title: "Launch & support",
-    when: "Go live",
-    desc: "We launch, watch everything closely and stay with you to keep it running smoothly.",
+    title: "Develop",
+    desc: "We turn approved designs into working digital experiences through development, testing and refinement.",
+  },
+  {
+    title: "Deliver",
+    desc: "We prepare the agreed deliverables, launch or hand over the project and provide any support included in the engagement.",
   },
 ];

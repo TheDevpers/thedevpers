@@ -20,6 +20,19 @@ import { along, edges, fall, hop, travel } from "./story/route.js";
 /** Shorthand for a scene that follows the scroll from `start` to `end`. */
 const follow = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
 
+/** The rows of big words come in from both sides, following the scroll. */
+function slideIn(q) {
+  q(".hs-craft").forEach((row) => {
+    const parts = gsap.utils.toArray(row.children);
+    gsap.from(parts, {
+      opacity: 0,
+      x: (i) => (i ? 40 + i * 26 : -50),
+      ease: "none",
+      scrollTrigger: follow(row, "top 96%", "top 66%"),
+    });
+  });
+}
+
 /* ---------- who we are: brackets, then the ball flies through a square frame ---------- */
 
 // what we do, in keywords only
@@ -29,7 +42,7 @@ const CRAFT = [
   ["Elevate", "SEO", "Social media", "Security", "Hosting"],
 ];
 
-function About({ go }) {
+function About() {
   const ref = useRef(null);
   const turn = useRef(null);
   useScenes(ref, ({ q }) => {
@@ -38,15 +51,7 @@ function About({ go }) {
       .from(q(".hs-tag b:first-child"), { x: () => q(".hs-tag")[0].offsetWidth * 0.44 }, 0)
       .from(q(".hs-tag b:last-child"), { x: () => q(".hs-tag")[0].offsetWidth * -0.44 }, 0)
       .from(q(".hs-tag span"), { opacity: 0, scale: 0.86 }, 0.08);
-    q(".hs-craft").forEach((row) => {
-      const parts = gsap.utils.toArray(row.children);
-      gsap.from(parts, {
-        opacity: 0,
-        x: (i) => (i ? 40 + i * 26 : -50),
-        ease: "none",
-        scrollTrigger: follow(row, "top 96%", "top 66%"),
-      });
-    });
+    slideIn(q);
     const box = q(".hs-framebox")[0];
     const a = { v: 1.12 };
     gsap.to(a, {
@@ -61,6 +66,10 @@ function About({ go }) {
       q(".hs-framebox .hs-ball")[0],
       () => {
         const [L, R] = edges(box, 660);
+        // it rolls out under the picture, or under the text where that is longer
+        const r = box.getBoundingClientRect();
+        const text = q(".hs-two .hs-text")[0].getBoundingClientRect();
+        const low = Math.max(690, ((text.bottom - r.top) * 660) / r.width + 70);
         const hole = (z) => {
           const [x, y, size] = throughHole(a.v, z);
           return [330 + x, 310 + y, size];
@@ -84,12 +93,12 @@ function About({ go }) {
               const [x, y, size] = hole(-360);
               return [
                 x + (20 - x) * Math.sin((f * Math.PI) / 2),
-                y + (690 - y) * f * f,
+                y + (low - y) * f * f,
                 size + (1 - size) * f,
               ];
             },
           },
-          hop([20, 690], [L, 690], 26, 2.6),
+          hop([20, low], [L, low], 26, 2.6),
         ];
       },
       follow(box, "top 78%", "bottom 38%"),
@@ -100,7 +109,7 @@ function About({ go }) {
       <p className="hs-tag">
         <b aria-hidden="true">{"{"}</b>
         <span>
-          We design, build, market and protect businesses online, so you only ever talk to one team.
+          We don&rsquo;t see branding and websites as separate jobs. We see them as one connected experience.
         </span>
         <b aria-hidden="true">{"}"}</b>
       </p>
@@ -109,15 +118,20 @@ function About({ go }) {
         <div className="hs-text">
           <p className="hs-eb">About us</p>
           <h2>
-            One team for <em>everything tech</em>
+            Good businesses deserve a presence that <em>reflects their potential.</em>
           </h2>
           <p>
-            We&rsquo;re The Devpers, a small team of developers and designers in Nepal. We plan, design, build
-            and look after your website, brand and IT.
+            A business is more than a name, a logo or a website. It&rsquo;s the way people recognise it,
+            understand it and experience it.
           </p>
-          <Go to="about" go={go}>
-            Meet the team
-          </Go>
+          <p>
+            At The Devpers, we bring creative thinking and technical execution together to help businesses
+            build a more consistent and meaningful presence.
+          </p>
+          <p>
+            We connect brand strategy, visual identity and digital development so that what your business
+            communicates and what your customers experience feel like parts of the same story.
+          </p>
         </div>
         <Stage w={660} h={620} className="hs-framebox">
           <Frame w={660} h={620} turn={turn} start={0.8}>
@@ -126,6 +140,16 @@ function About({ go }) {
         </Stage>
       </section>
       <section className="hs-sec hs-side" data-flow="">
+        <div className="hs-text hs-intro">
+          <p className="hs-eb">Services</p>
+          <h2>
+            Everything starts with understanding <em>what your business needs.</em>
+          </h2>
+          <p>
+            Whether you&rsquo;re building something new or improving what already exists, we bring the right
+            creative and technical thinking to move your business forward.
+          </p>
+        </div>
         <dl>
           {CRAFT.map(([word, ...keys]) => (
             <div className="hs-craft" key={word}>
@@ -141,7 +165,7 @@ function About({ go }) {
   );
 }
 
-/* ---------- websites: the ball rolls down a tube and falls onto the wheel ---------- */
+/* ---------- service 2, websites: the ball rolls down a tube and falls onto the screen below ---------- */
 
 const SLIDE =
   "M600 62V120A80 80 0 0 1 520 200H190A100 100 0 0 0 190 400H640A100 100 0 0 1 640 600H350A90 90 0 0 0 260 690V850";
@@ -150,36 +174,45 @@ function Build({ go }) {
   const ref = useRef(null);
   useScenes(ref, ({ q, wide }) => {
     const box = q(".hs-slide")[0];
-    // in from the left, down the tube, off the wheel below and out on the right
+    // in from the left, down the tube, off the screen of the next scene and out on the right
     return travel(
       q(".hs-slide .hs-ball")[0],
       () => {
         const [L, R] = edges(box, 700);
         const r = box.getBoundingClientRect();
         const k = r.width / 700;
-        const w = document.querySelector(".hs-spin").getBoundingClientRect();
-        const wheel = [(w.left + w.width / 2 - r.left) / k, (w.top - r.top) / k - 30];
+        // the screen of the next scene, where it is before that scene stands still
+        const [wrap, pin, screen] = [".hs-anywrap", ".hs-anypin", ".hs-any > :first-child"].map((c) =>
+          document.querySelector(c).getBoundingClientRect(),
+        );
+        const target = wide ? document.querySelector(".hs-screen").getBoundingClientRect() : screen;
+        const top = wrap.top + target.top - pin.top;
+        const land = [(target.left + target.width / 2 - r.left) / k, (top - r.top) / k - 46];
         return [
           hop([L, wide ? -40 : 0], [600, 62], wide ? 130 : 40, 1.5),
           along(SLIDE, 6),
-          fall([260, 850], wheel, 0.9),
-          hop(wheel, [R, wheel[1] - 60], 150, 1.1),
+          fall([260, 850], land, 1.1),
+          hop(land, [R, land[1] - 60], 150, 1.2),
         ];
       },
-      follow(box, "top 96%", "bottom 4%"),
+      follow(box, "top 96%", "bottom 16%"),
     );
   });
   return (
     <section ref={ref} className="hs-sec hs-two" data-flow="">
       <Field kind="nodes" />
       <div className="hs-text">
-        <p className="hs-eb">Websites &amp; apps</p>
+        <p className="hs-eb">Website &amp; Digital Experience</p>
         <h2>
-          Built around <em>your business</em>
+          Turn your brand into a <em>digital experience.</em>
         </h2>
         <p>
-          A website that looks sharp, loads in a blink and turns visitors into enquiries. Web apps, online
-          stores and phone apps too.
+          Your website should do more than exist online. It should communicate your value, make information
+          easy to understand and give customers a reason to take the next step.
+        </p>
+        <p>
+          We design and develop websites and digital experiences around your business and the people you want
+          to reach.
         </p>
         <dl className="hs-list">
           {SERVICES.slice(0, 5).map((s) => (
@@ -189,14 +222,9 @@ function Build({ go }) {
             </div>
           ))}
         </dl>
-        <div className="hs-btns">
-          <Go to="services" go={go}>
-            All services
-          </Go>
-          <Go to="packages" go={go} solid>
-            Get a rough price
-          </Go>
-        </div>
+        <Go to="services" go={go}>
+          Explore digital development
+        </Go>
       </div>
       <Stage w={700} h={910} className="hs-slide">
         <Tube d={SLIDE} r={48} w={800} h={910} />
@@ -221,15 +249,18 @@ function Steps({ go }) {
   return (
     <section ref={ref} id="how-we-work" className="hs-sec hs-two hs-steps" data-flow="">
       <div className="hs-text">
-        <p className="hs-eb">How we work</p>
+        <p className="hs-eb">Our process</p>
         <h2>
-          Plan, design, <em>launch</em>
+          Thoughtful work starts with <em>a clear process.</em>
         </h2>
-        <p>Nothing gets built until you approve it, and you see real progress every week.</p>
+        <p>
+          We believe better outcomes come from understanding the problem before jumping into the solution.
+          Every project follows a considered process, shaped around its goals and requirements.
+        </p>
         <ol>
-          {PROCESS_STEPS.map((s) => (
+          {PROCESS_STEPS.map((s, i) => (
             <li className="hs-step" key={s.title}>
-              <small>{s.when}</small>
+              <small>Step 0{i + 1}</small>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
             </li>
@@ -240,12 +271,12 @@ function Steps({ go }) {
         </Go>
       </div>
       <div className="hs-spin" aria-hidden="true">
-        <span className="hs-mark top">First call</span>
+        <span className="hs-mark top">Discover</span>
         <div className="hs-stick">
           <Pinwheel />
           <i />
         </div>
-        <span className="hs-mark end">Live</span>
+        <span className="hs-mark end">Deliver</span>
       </div>
     </section>
   );
@@ -311,7 +342,7 @@ function AnyScreen() {
           .slice(1)
           .map((to, i) => ({ t: 1, at: (f) => hop(spots[i](), to(), i % 4 ? 70 : 100).at(f) }));
       },
-      follow(el, "top 30%", "bottom 104%"),
+      follow(el, "top 14%", "bottom 104%"),
     );
     return () => {
       stop();
@@ -405,9 +436,9 @@ function Market({ go }) {
       <section className="hs-sec hs-air" data-flow="">
         <Field kind="nodes" />
         <div className="hs-text">
-          <p className="hs-eb">Digital marketing</p>
+          <p className="hs-eb">Growth &amp; Technology</p>
           <h2>
-            Get found. <em>Get chosen.</em>
+            Keep building <em>beyond the launch.</em>
           </h2>
         </div>
         <Stage w={1240} h={480} className="hs-sky">
@@ -432,10 +463,15 @@ function Market({ go }) {
           </Stage>
           <div className="hs-text">
             <p className="hs-lead">
-              SEO, social media, ads and video from one team, with a clear report every month.
+              As your business evolves, your digital needs evolve too. We provide additional creative and
+              technical services to help businesses maintain, improve and expand their digital presence.
+            </p>
+            <p>
+              From digital marketing and software development to cybersecurity, we help support what comes
+              next.
             </p>
             <Go to="services" go={go}>
-              See how it works
+              Explore our capabilities
             </Go>
           </div>
         </div>
@@ -489,22 +525,18 @@ function Brand({ go }) {
     <section ref={ref} className="hs-sec hs-two" data-flow="">
       <Field kind="dots" />
       <div className="hs-text">
-        <p className="hs-eb">Branding</p>
+        <p className="hs-eb">Brand Identity</p>
         <h2>
-          A brand people <em>remember</em>
+          Build a brand <em>people recognise.</em>
         </h2>
         <p>
-          A logo that works small and in one colour, a few clear colours and fonts, and a voice that sounds
-          like your business. The same everywhere.
+          We help businesses define how they look, communicate and stand apart. From positioning and visual
+          identity to the details that make a brand consistent, we build a foundation your business can grow
+          with.
         </p>
-        <div className="hs-btns">
-          <Go to="works" go={go}>
-            See our brands
-          </Go>
-          <Go to="contact" go={go} solid>
-            Get a quote
-          </Go>
-        </div>
+        <Go to="works" go={go}>
+          Explore branding
+        </Go>
       </div>
       <Stage w={660} h={820} className="hs-boards">
         {BOARDS.map(([src, x, y, turn]) => (
@@ -585,15 +617,18 @@ function Works({ go }) {
       ))}
       <div className="hs-workspin">
         <h2>
-          Our recent <em>works</em>
+          Work that brings ideas into <em>the real world.</em>
         </h2>
-        <p>Websites and brands we have made.</p>
+        <p>
+          Every project begins with a different challenge. Explore how we&rsquo;ve approached different ideas,
+          businesses and digital experiences through design and development.
+        </p>
         <Go to="works" go={go}>
-          See them all
+          View all projects
         </Go>
       </div>
       <div className="hs-worksgrid">
-        {RECENT_WORKS.slice(0, SPOTS.length).map(([name, , what], i) => {
+        {RECENT_WORKS.slice(0, SPOTS.length).map(([name, type, , field, line], i) => {
           const live = projectLink(name);
           const [left, top, width] = SPOTS[i];
           return (
@@ -612,8 +647,11 @@ function Works({ go }) {
             >
               <img src={RECENT_WORK_IMAGES[i]} alt="" decoding="async" draggable={false} />
               <b>{name}</b>
+              <small>
+                {field} · {type}
+              </small>
               <span>
-                {what}
+                {line}
                 {live && ` · ${linkLabel(live)} ↗`}
               </span>
             </a>
@@ -624,9 +662,9 @@ function Works({ go }) {
   );
 }
 
-/* ---------- security: two towers rise, then sink ---------- */
+/* ---------- the team: two towers rise, then sink ---------- */
 
-function Safe({ go }) {
+function Team({ go }) {
   const ref = useRef(null);
   useScenes(ref, ({ q, wide }) => {
     const tl = gsap.timeline({
@@ -661,16 +699,20 @@ function Safe({ go }) {
     <section ref={ref} className="hs-sec hs-two" data-flow="">
       <Field kind="grid" />
       <div className="hs-text">
-        <p className="hs-eb">Security &amp; hosting</p>
+        <p className="hs-eb">The team</p>
         <h2>
-          Safe, online <em>and quick</em>
+          A little about the people <em>behind the work.</em>
         </h2>
         <p>
-          We find the weak spots before attackers do, keep your website online on your busiest day, and back
-          it up every night.
+          The Devpers brings together creative thinking, design and technology to help businesses build
+          meaningful digital experiences.
         </p>
-        <Go to="services" go={go}>
-          How we protect you
+        <p>
+          We enjoy understanding how businesses work, finding opportunities to improve how they present
+          themselves and turning ideas into things people can actually use.
+        </p>
+        <Go to="about" go={go}>
+          Get to know us
         </Go>
       </div>
       <div className="hs-towers" aria-hidden="true">
@@ -685,19 +727,71 @@ function Safe({ go }) {
   );
 }
 
+/* ---------- why us: five points, in the same rows as the keywords of About ---------- */
+
+const POINTS = [
+  [
+    "Connected thinking",
+    "Brand strategy, identity and website development are considered together rather than treated as unrelated tasks.",
+  ],
+  [
+    "Business understanding",
+    "We consider the people you\u2019re trying to reach and the goals you\u2019re trying to achieve before making creative decisions.",
+  ],
+  [
+    "Creative meets technical",
+    "We bring design thinking and development together, helping turn ideas into functioning digital experiences.",
+  ],
+  [
+    "Direct collaboration",
+    "We value clear communication and collaboration throughout the project, so decisions and expectations remain understood.",
+  ],
+  [
+    "Beyond the deliverable",
+    "We consider how your digital presence can continue to develop after the initial project is complete.",
+  ],
+];
+
+function Why() {
+  const ref = useRef(null);
+  useScenes(ref, ({ q }) => slideIn(q));
+  return (
+    <section ref={ref} className="hs-sec hs-side hs-why" data-flow="">
+      <Field kind="dots" />
+      <div className="hs-text hs-intro">
+        <p className="hs-eb">Why The Devpers</p>
+        <h2>
+          Different disciplines. <em>One connected direction.</em>
+        </h2>
+        <p>We believe the strongest digital experiences come from bringing the right thinking together.</p>
+      </div>
+      <dl>
+        {POINTS.map(([title, text]) => (
+          <div className="hs-craft" key={title}>
+            <dt>{title}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 /** Home, below the first screen: one scroll through what we do (every scene follows the scroll). */
 export function HomeStory({ go }) {
   return (
     <div className="hs">
       <div className="tdp-glow hs-dark">
-        <About go={go} />
-        <Works go={go} />
+        <About />
+        {/* services */}
+        <Brand go={go} />
         <Build go={go} />
-        <Steps go={go} />
         <AnyScreen />
         <Market go={go} />
-        <Brand go={go} />
-        <Safe go={go} />
+        <Works go={go} />
+        <Steps go={go} />
+        <Why />
+        <Team go={go} />
         <Ready go={go} />
       </div>
     </div>

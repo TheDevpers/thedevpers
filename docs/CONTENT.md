@@ -9,7 +9,7 @@
 | Packages: questions and rough prices | `data/estimate.js` |
 | Process steps | `data/process.js` |
 | Q&A on the Services page | `data/faq.js` |
-| About us text | `sections/home/HomeStory.jsx` (search "One team for") + `data/home.js` (`VALUES`) |
+| About us text | `sections/home/HomeStory.jsx` (component `About`) + `data/home.js` (`VALUES`) |
 | Contact e-mail address | `data/contact.js` |
 | Brand colours / fonts | `lib/theme.js`, `styles/global.css` |
 
