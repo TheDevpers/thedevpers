@@ -117,20 +117,17 @@ function About() {
         <div className="hs-text">
           <p className="hs-eb">About us</p>
           <h2>
-            Good businesses deserve a presence that <em>reflects their potential.</em>
+            A stronger business deserves <em>a presence to match.</em>
           </h2>
           <p>
-            Many businesses get their logo in one place and their website in another. The two don&rsquo;t
-            match, and customers see both at the same time.
+            Every business has something worth communicating. A clear brand gives it an identity. A thoughtful
+            website gives it a place to connect with customers.
           </p>
           <p>
-            The Devpers makes them as one piece of work. What your business stands for decides how it looks,
-            what the website says and how it works.
+            When both are developed with the same direction, the result is a more consistent experience across
+            every customer touchpoint.
           </p>
-          <p>
-            For your customers that means one clear business: easy to recognise, easy to understand and easy
-            to contact.
-          </p>
+          <p>From the first impression to the final interaction, every detail should have a purpose.</p>
         </div>
         <Stage w={660} h={620} className="hs-framebox">
           <Frame w={660} h={620} turn={turn} start={0.8}>
@@ -142,11 +139,11 @@ function About() {
         <div className="hs-text hs-intro">
           <p className="hs-eb">Services</p>
           <h2>
-            Brand and website first. <em>Everything else supports them.</em>
+            The right thinking behind <em>every digital decision.</em>
           </h2>
           <p>
-            Start with a clear identity and a website that fits it. Add software, marketing or security when
-            your business needs them.
+            From defining your brand to developing the digital experience around it, every service has a role
+            in building a stronger business presence.
           </p>
         </div>
         <dl>
@@ -206,12 +203,12 @@ function Build({ go }) {
           Turn your brand into a <em>digital experience.</em>
         </h2>
         <p>
-          Your website should do more than exist online. It should communicate your value, make information
-          easy to understand and give customers a reason to take the next step.
+          Digital experiences designed around your business and the people who use them. A website should
+          communicate your value and give customers a reason to take the next step.
         </p>
         <p>
-          It is built around your products, customers and business goals, with the functions your business
-          needs to work well.
+          From a business website to an online store or a web application, with the functions and connections
+          your business needs.
         </p>
         <dl className="hs-list">
           {SERVICES.slice(0, 5).map((s) => (
@@ -289,7 +286,7 @@ function Steps({ go }) {
       <div className="hs-text">
         <p className="hs-eb">Our process</p>
         <h2>
-          Thoughtful work starts with <em>a clear process.</em>
+          A clear process. <em>A considered result.</em>
         </h2>
         <p>
           Better outcomes come from understanding the problem before jumping into the solution. Every project
@@ -566,11 +563,11 @@ function Brand({ go }) {
       <div className="hs-text">
         <p className="hs-eb">Brand Identity</p>
         <h2>
-          Build a brand <em>people recognise.</em>
+          A brand shouldn&rsquo;t stop <em>at the logo.</em>
         </h2>
         <p>
-          Define how your business looks, communicates and stands apart. From positioning and visual identity
-          to the details that make a brand consistent, build a foundation your business can grow with.
+          A brand is experienced through every interaction. The identity, website, content and customer
+          journey should feel connected.
         </p>
         <Go to="services" part="branding" go={go}>
           Explore branding
@@ -655,13 +652,14 @@ function Works({ go }) {
       ))}
       <div className="hs-workspin">
         <h2>
-          Work that brings ideas into <em>the real world.</em>
+          Ideas are good. <em>Seeing them come to life is better.</em>
         </h2>
         <p>
-          Open a project to see the problem, the decisions and what was built. Own concepts are always marked.
+          Every project starts with a different challenge. The work brings together the thinking, design and
+          technology needed to address it.
         </p>
         <Go to="works" go={go}>
-          View all projects
+          Explore our work
         </Go>
       </div>
       <div className="hs-worksgrid">
@@ -738,11 +736,11 @@ function Team({ go }) {
       <div className="hs-text">
         <p className="hs-eb">The team</p>
         <h2>
-          A little about the people <em>behind the work.</em>
+          The people <em>behind the work.</em>
         </h2>
         <p>
-          The Devpers brings together creative thinking, design and technology to help businesses build
-          meaningful digital experiences.
+          Good digital work takes more than good ideas. It takes people who understand the details, challenge
+          assumptions and care about the outcome.
         </p>
         <p>
           Saugat Rasaily, Bishal Poudel Khatri and Kridish Basnet lead the work. You know who is responsible,
@@ -767,26 +765,14 @@ function Team({ go }) {
 /* ---------- why us: five points, in the same rows as the keywords of About ---------- */
 
 const POINTS = [
+  ["Connected thinking", "Brand identity and digital experience, developed with a shared direction."],
+  ["Business understanding", "Every decision starts with the needs of the business and its customers."],
+  ["Creative meets technical", "Thoughtful design, supported by practical development."],
   [
-    "Connected thinking",
-    "Brand strategy, identity and website development are considered together rather than treated as unrelated tasks.",
+    "Clear collaboration",
+    "Defined expectations, open communication and clear responsibilities for every project.",
   ],
-  [
-    "Business understanding",
-    "The people you\u2019re trying to reach and the goals you\u2019re trying to achieve come before any creative decision.",
-  ],
-  [
-    "Creative meets technical",
-    "Design thinking and development come together, helping turn ideas into functioning digital experiences.",
-  ],
-  [
-    "Direct collaboration",
-    "Clear communication and collaboration continue throughout the project, so decisions and expectations remain understood.",
-  ],
-  [
-    "Beyond the deliverable",
-    "Your digital presence can continue to develop after the initial project is complete.",
-  ],
+  ["Beyond the launch", "A clear handover, and support arrangements agreed for each project."],
 ];
 
 function Why() {
@@ -798,9 +784,9 @@ function Why() {
       <div className="hs-text hs-intro">
         <p className="hs-eb">Why The Devpers</p>
         <h2>
-          Different disciplines. <em>One connected direction.</em>
+          Good work starts with <em>the right thinking.</em>
         </h2>
-        <p>The strongest digital experiences come from bringing the right thinking together.</p>
+        <p>The strongest digital experiences are built when every element works towards the same purpose.</p>
       </div>
       <dl>
         {POINTS.map(([title, text]) => (

@@ -29,11 +29,12 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
 
   const type = WORK_CATEGORIES.find((c) => c.id === w.category).label;
   const parts = [
+    ["The background", w.background],
     ["The challenge", w.challenge],
     ["The direction", w.direction],
     ["What The Devpers did", w.did],
-    ["What it can do", w.features],
-    ["Built with", w.built],
+    ["Design and development", w.built],
+    ["What was delivered", w.features],
     ["The outcome", w.outcome],
   ].filter(([, v]) => v);
 
@@ -54,7 +55,9 @@ export function ProjectCase({ work: w, onClose, contactWith }) {
       </button>
       <div className="mx-auto w-full px-5 pb-16 pt-24 sm:px-[6vw] sm:pt-28" style={{ maxWidth: 1500 }}>
         <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#6b6b72]`}>
-          {[w.industry, type, w.year, w.concept && "Own concept"].filter(Boolean).join(" / ")}
+          {[w.industry, type, w.year, w.concept ? "Own concept" : "Client project"]
+            .filter(Boolean)
+            .join(" / ")}
         </p>
         <h2 className="mt-4 text-[clamp(2.4rem,6vw,5.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
           {w.name}

@@ -25,8 +25,8 @@ export function JournalPage({ go }) {
         <div>
           <h1>The Devpers Journal</h1>
           <p>
-            Clear, practical writing about brands, websites and being found online. For people who run a
-            business and want to understand the work before they pay for it.
+            Ideas worth thinking about. Perspectives worth exploring. A collection of insights on brands,
+            digital experiences, design and technology.
           </p>
         </div>
       </section>

@@ -15,7 +15,7 @@ export const SERVICES = [
   {
     code: "TDP-01",
     color: "#EADCD4",
-    kind: "Website Development",
+    kind: "Website & Digital Experience",
     title: "Business Websites",
     sub: "Fast sites that win customers",
     icon: CodeXmlIcon,
@@ -49,7 +49,7 @@ export const SERVICES = [
   {
     code: "TDP-03",
     color: "#EED9A0",
-    kind: "Website Development",
+    kind: "Website & Digital Experience",
     title: "Online Stores",
     sub: "Shops people enjoy",
     icon: ShoppingBagIcon,
@@ -83,7 +83,7 @@ export const SERVICES = [
   {
     code: "TDP-05",
     color: "#D5C8F0",
-    kind: "Website Development",
+    kind: "Website & Digital Experience",
     title: "UI & UX Design",
     sub: "Clear, calm screens",
     icon: PenToolIcon,
@@ -100,7 +100,7 @@ export const SERVICES = [
   {
     code: "TDP-06",
     color: "#B5E2E4",
-    kind: "Website Development",
+    kind: "Website & Digital Experience",
     title: "Cloud & Hosting",
     sub: "Online, safe and quick",
     icon: CloudIcon,
@@ -168,7 +168,7 @@ export const SERVICES = [
   {
     code: "TDP-10",
     color: "#C9D7F2",
-    kind: "Branding",
+    kind: "Brand Identity",
     title: "Animation & Motion",
     sub: "Graphics that move",
     icon: WandSparklesIcon,

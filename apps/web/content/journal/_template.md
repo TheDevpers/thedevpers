@@ -1,7 +1,7 @@
 ---
 title: The title of the article
 description: One or two sentences. Google, WhatsApp and the cards on the website show them.
-category: Websites
+category: Digital Experiences
 author: The Devpers
 date: 2026-12-29
 updated:

@@ -38,7 +38,7 @@ export const WORK_CATEGORIES = [
  * `kind`: one sentence on the card. `image`: a real project picture; with null the box shows the
  * project's name. `concept: true` = our own concept work.
  * `soon: true` = still being made: remove it (and add the picture) when the project is done.
- * challenge, direction, did (our part), features (what it can do), built (technology), outcome,
+ * background (the business, or why the concept was made), challenge, direction, did (our part), features (what it can do), built (technology), outcome,
  * year, detail (a second real picture) and caption: only facts that are checked. Leave one out and
  * it is not shown. No results without numbers from the client.
  */
@@ -50,8 +50,9 @@ export const WORKS = [
     kind: "Find a tile, see it in a room and ask for a quotation.",
     image: bathnroomSite,
     intro: "The website of BathNRoom, a tiles and sanitaryware business with showrooms in Kathmandu.",
+    background: "The business sells thousands of tiles and bathroom products from more than 60 brands.",
     challenge:
-      "The business sells thousands of tiles and bathroom products from more than 60 brands. That is a lot to compare, and one tile does not show how a whole room will look.",
+      "That is a lot to compare, and one tile does not show how a whole room will look. Customers also need a price for a full list, not for one product.",
     direction:
       "Make the website work like a visit to the showroom: find the product, see it in a room, then ask for a quotation.",
     did: ["Website design", "Website development"],
@@ -63,7 +64,8 @@ export const WORKS = [
     ],
     detail: bathnroomDetail,
     caption: "The visualiser on bathnroom.com, with one tile on the wall and floor.",
-    built: "Next.js and React.",
+    built:
+      "Built with Next.js and React. Search and filters narrow the range, the visualiser puts a tile on the wall or floor, and the cart turns the choice into a quotation.",
     outcome: "The website is live at bathnroom.com, on phones, tablets and computers.",
   },
   {
@@ -73,8 +75,9 @@ export const WORKS = [
     kind: "One website to book a bus, a Hiace or a jeep.",
     image: subhaYatra,
     intro: "A booking website for a transport business that runs buses, Hiaces and jeeps.",
+    background: "The business runs three kinds of vehicles: buses, Hiaces and jeeps.",
     challenge:
-      "Buses, Hiaces and jeeps have different seats and routes. Travellers want to see what is free and what it costs before they pay.",
+      "Every vehicle has different seats and routes. Travellers want to see what is free and what it costs before they pay.",
     direction:
       "One simple path for every vehicle: choose the vehicle, the route, the departure and the seat. The total is always in sight.",
     did: ["Website design", "Website development"],
@@ -86,7 +89,8 @@ export const WORKS = [
     ],
     detail: subhaYatraDetail,
     caption: "Choosing seats on a bus from Kathmandu to Pokhara. The trips and prices are samples.",
-    built: "Next.js, React and TypeScript.",
+    built:
+      "Built with Next.js, React and TypeScript. The seat map, the fares and the ticket are ready to be connected to real trips and a real payment service.",
     outcome:
       "A complete working version, with sample trips and test payments. Real payments and live GPS are the next step.",
   },
@@ -99,6 +103,8 @@ export const WORKS = [
     concept: true,
     year: "2026",
     intro: "A CRM for small shops in Nepal. Sahuji means shopkeeper.",
+    background:
+      "There is no client behind Sahuji. The Devpers made it to explore how one system could serve two kinds of small shop.",
     challenge:
       "A restaurant and a barber shop work in very different ways, but both need to keep track of customers, bookings and the day.",
     direction: "One app with two modes: the same calm screens, with the words and tools of each business.",
@@ -111,7 +117,8 @@ export const WORKS = [
     ],
     detail: sahujiDetail,
     caption: "The day plan of the barber shop. All names are samples.",
-    built: "React. The demo keeps its data in the browser.",
+    built:
+      "Built with React. The demo runs a sample day on its own clock, so every screen shows a shop at work. It keeps its data in the browser.",
     outcome:
       "A working demo with sample data. It is an own concept, not a client project. For a real shop, logins and a database come next.",
   },
@@ -124,6 +131,7 @@ export const WORKS = [
     concept: true,
     year: "2026",
     intro: "A clothing brand with a landing page where every piece can be seen in 3D.",
+    background: "HANGR is not a real shop. The Devpers made it to try another way of showing clothes online.",
     challenge: "Clothes are hard to judge from flat pictures on a screen.",
     direction:
       "Put the clothes on a rail in 3D and let people turn each piece, then try it on a model with colours and accessories.",
@@ -135,7 +143,8 @@ export const WORKS = [
     ],
     detail: hangrDetail,
     caption: "The fitting room: choose the clothes and turn the model.",
-    built: "Three.js and GSAP. The 3D models are licensed from their makers.",
+    built:
+      "The clothes were fitted to the models in Blender and are shown with Three.js and GSAP. The 3D models are licensed from their makers.",
     outcome: "A working landing page. It is an own concept, not a client project.",
   },
   {
@@ -155,6 +164,8 @@ export const WORKS = [
     concept: true,
     year: "2026",
     intro: "A Nepali restaurant brand. A tapari is a plate stitched together from leaves.",
+    background:
+      "Tapari is not a real restaurant. The Devpers made it to show a complete brand, from the logo to the menu.",
     challenge: "Make a Nepali restaurant look modern without losing where the food comes from.",
     direction: "Build everything from the leaf plate: eight leaves and their stitches make the logo.",
     did: ["Name and logo", "Colours and typography", "Menu", "Shop front and packaging", "Brand guide"],

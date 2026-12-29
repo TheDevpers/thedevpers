@@ -91,6 +91,14 @@
   font-size: 0.95rem;
   color: #55555c;
 }
+.tdp-jr-card .read {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .tdp-jr a:focus-visible,
 .tdp-jr-more:focus-visible {
   outline: 2px solid #9b0b38;

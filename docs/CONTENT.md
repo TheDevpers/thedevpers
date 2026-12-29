@@ -15,6 +15,8 @@
 | About page text | `sections/about/AboutSections.jsx`, team heading in `sections/team/TeamDiagram.jsx` |
 | About us text on Home | `sections/home/HomeStory.jsx` (component `About`) + `data/home.js` (`VALUES`) |
 | Contact e-mail address | `data/contact.js` |
+| Journal articles (write, publish, take down) | `apps/web/content/journal/` (how: the README there) |
+| Journal categories, and the last lines of an article | `data/journalCategories.js` |
 | Brand colours / fonts | `lib/theme.js`, `styles/global.css` |
 
 Note: project names in `RECENT_WORKS` / `PROJECTS` are **sample content** — replace with real clients before launch.
@@ -22,4 +24,4 @@ Note: project names in `RECENT_WORKS` / `PROJECTS` are **sample content** — re
 | Services page photos (real photos, Unsplash licence + credits) | `assets/images/services/photos/` |
 | Services (11) — titles, steps, colours | `data/services.js` |
 
-Writing rule from the owner: never write "we" on the site. Start with the action ("Build a website with a purpose") or say "The Devpers".
+Writing rules from the owner: start with the client or the action, not with "we". "We" is allowed only where it makes the text more personal (the About title, the Contact introduction). No invented results, testimonials or credentials. Service names: Brand Identity, Website & Digital Experience (primary), Software Development, Digital Marketing, Cybersecurity (supporting).

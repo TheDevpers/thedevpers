@@ -23,6 +23,7 @@ export function PostCard({ post, go, big = false, level: H = "h3" }) {
           <span className="meta">
             <time dateTime={post.date}>{niceDate(post.date)}</time> · <ReadTime post={post} />
           </span>
+          <span className="read">Read article</span>
         </span>
       </NavLink>
     </article>

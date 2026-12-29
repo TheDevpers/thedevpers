@@ -2,22 +2,22 @@
 export const PROCESS_STEPS = [
   {
     title: "Discover",
-    desc: "Learn about your business, your customers and your goals before choosing a direction.",
+    desc: "Understand the business, its audience, its objectives and its requirements.",
   },
   {
     title: "Define",
-    desc: "Agree the scope, the price and the timeline in writing, so everyone knows what is being built and why.",
+    desc: "Establish the direction, the scope, the deliverables and what each side can expect.",
   },
   {
     title: "Design",
-    desc: "Shape the identity and the screens together. You see and approve them before anything is built.",
+    desc: "Develop the identity and the experience around the agreed direction.",
   },
   {
     title: "Develop",
-    desc: "Turn the approved design into a working website. You see progress every week, and it is tested on phones and computers.",
+    desc: "Bring the approved designs and functions to life.",
   },
   {
     title: "Deliver",
-    desc: "Launch, hand over the files and the access, and start the support agreed in your quote.",
+    desc: "Test, launch, hand over and provide the agreed support.",
   },
 ];

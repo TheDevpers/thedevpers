@@ -51,11 +51,11 @@ export function ContactSheet({ go, full = false, prefill }) {
           : /secur/.test(p)
             ? "Cybersecurity"
             : /brand|logo/.test(p)
-              ? "Branding"
+              ? "Brand Identity"
               : /app|software|crm|saas/.test(p)
                 ? "Software Development"
                 : /web|store|site|ui|design|cloud|host/.test(p)
-                  ? "Website Development"
+                  ? "Website & Digital Experience"
                   : NOT_SURE,
       ];
     } else {
@@ -330,8 +330,8 @@ export function ContactSheet({ go, full = false, prefill }) {
             what you&rsquo;re <em>building.</em>
           </h2>
           <p className="tdp-ctsub-lead">
-            Have an idea, a business challenge or a project in mind? Share a little about it and what
-            you&rsquo;re trying to achieve, and find out how The Devpers can help.
+            Tell us a little about your business, your idea and what you want to achieve. The more we
+            understand the project, the better we can understand how to approach it.
           </p>
         </div>
       </div>
@@ -356,7 +356,7 @@ export function ContactSheet({ go, full = false, prefill }) {
               Share a few details about your project. The clearer your goals and requirements are, the easier
               it is to guide the next steps.
             </p>
-            <p className="tdp-ctdirect">
+            <p className="tdp-ctdirect" id="direct">
               <b>Prefer a direct conversation?</b> Call or WhatsApp <Phones />
               <span aria-hidden="true"> · </span>
               Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

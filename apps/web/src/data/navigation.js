@@ -62,8 +62,8 @@ export const MENU_ITEMS = [
       title: "The right thinking behind every digital decision",
       text: "Connected creative and technical services, from a recognisable brand to the technology behind it.",
       points: [
-        "Branding",
-        "Website Development",
+        "Brand Identity",
+        "Website & Digital Experience",
         "Software Development",
         "Digital Marketing",
         "Cybersecurity",
@@ -86,11 +86,11 @@ export const MENU_ITEMS = [
   {
     label: "Journal",
     to: "journal",
-    blurb: "Articles about brands, websites and being found online.",
+    blurb: "Ideas worth thinking about.",
     more: {
-      title: "Worth reading before you build",
-      text: "Short, practical articles for people who run a business.",
-      points: ["Branding", "Websites", "Marketing"],
+      title: "Ideas worth thinking about",
+      text: "Insights on brands, digital experiences, design and technology.",
+      points: ["Brand thinking", "Digital experiences", "Design perspective", "Business & technology"],
       photos: ["01b", "02c"],
     },
   },

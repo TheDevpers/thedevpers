@@ -1,7 +1,7 @@
 # The Devpers Journal
 
 Every article is one text file in this folder. The name of the file is its address:
-`three-checks-for-your-website.md` opens at `/journal/three-checks-for-your-website/`.
+`your-logo-is-not-your-brand.md` opens at `/journal/your-logo-is-not-your-brand/`.
 
 | To… | Do this |
 |---|---|

@@ -172,7 +172,7 @@ export function AskPrice({ contactWith }) {
                   <WhatsAppIcon /> Get the full price on WhatsApp
                 </a>
                 <button type="button" className="ap-go line" onClick={() => contactWith(result.prefill)}>
-                  Write to us <ArrowRightIcon />
+                  Request a formal quote <ArrowRightIcon />
                 </button>
               </div>
               <dl className="ap-list">

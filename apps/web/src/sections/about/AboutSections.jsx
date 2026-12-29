@@ -53,7 +53,7 @@ export function AboutIntro() {
           About us
         </p>
         <h1 id="tdp-ab-h1" className="tdp-ab-h1" data-rv="">
-          This is{" "}
+          We are{" "}
           <b className="tdp-name">
             The Dev<span className="tdp-name-tint">pers</span>.
           </b>{" "}
@@ -62,8 +62,9 @@ export function AboutIntro() {
           </span>
         </h1>
         <p className="tdp-ab-lead" data-rv="">
-          A brand and web company from Nepal. The brand and the website are shaped together, so your customers
-          meet one clear business and not two different ones.
+          The Devpers brings creative and technical disciplines together to build brands and digital
+          experiences that work as one. The goal is simple: understand the business, think carefully about the
+          solution and create something that serves a real purpose.
         </p>
         <DevWalk
           className="tdp-ab-walk"
@@ -139,8 +140,8 @@ export function AboutWhatWeDo({ go }) {
               a brand that looks one way and a website that communicates something else.
             </p>
             <p>
-              The Devpers was built around a different idea: creative direction and technical execution should
-              work together from the beginning.
+              The Devpers, a brand and web company from Nepal, was built around a different idea: creative
+              direction and technical execution should work together from the beginning.
             </p>
             <p>
               That is why every project begins with the same question: what should people know this business
@@ -182,11 +183,11 @@ export function AboutWhatWeDo({ go }) {
 }
 
 const PRINCIPLES = [
-  { title: "Clarity", text: "Understand the problem first, then agree in writing what will be made." },
-  { title: "Purpose", text: "Every colour, page and feature needs a reason. If it has none, it goes." },
-  { title: "Consistency", text: "The logo, the website and the posts should feel like the same business." },
-  { title: "Craft", text: "Check the small things: loading speed, spelling, small screens, every button." },
-  { title: "Collaboration", text: "You see progress every week and talk to the people who do the work." },
+  { title: "Clarity", text: "Make the complex easier to understand, for you and for your customers." },
+  { title: "Purpose", text: "Every decision should solve a real problem. If it has no reason, it goes." },
+  { title: "Consistency", text: "Create connected experiences, so everything feels like the same business." },
+  { title: "Craft", text: "Pay attention to the details: speed, spelling, small screens, every button." },
+  { title: "Collaboration", text: "Build through clear communication with the people who do the work." },
 ];
 
 /** What we believe, and our five principles on a dotted line. */

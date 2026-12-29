@@ -5,6 +5,7 @@ import { PAGES } from "./src/data/navigation.js";
 import { SEO, SITE_NAME, SITE_URL, pageUrl, postSeo } from "./src/data/seo.js";
 import { EMAIL, INSTAGRAM, PHONES } from "./src/data/contact.js";
 import { FAQ } from "./src/data/faq.js";
+import { SERVICE_GROUPS } from "./src/data/serviceGroups.js";
 
 /** What we offer, for Google's business details. */
 const SERVICES = [
@@ -141,6 +142,47 @@ function blogSchema(posts) {
   });
 }
 
+/** Where a page sits: Home > Services. */
+const crumbs = (page) =>
+  ld({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: CRUMB[page] ?? page[0].toUpperCase() + page.slice(1),
+        item: pageUrl(page),
+      },
+    ],
+  });
+const CRUMB = {
+  works: "Work",
+  journal: "The Devpers Journal",
+  privacy: "Privacy Policy",
+  terms: "Terms & Conditions",
+};
+
+/** The five services, for the Services page. */
+const serviceSchema = () =>
+  ld({
+    "@context": "https://schema.org",
+    "@graph": SERVICE_GROUPS.map((g) => ({
+      "@type": "Service",
+      name: g.name,
+      description: g.answer,
+      url: pageUrl("services"),
+      areaServed: { "@type": "Country", name: "Nepal" },
+      provider: {
+        "@type": "ProfessionalService",
+        "@id": `${SITE_URL}#business`,
+        name: SITE_NAME,
+        url: SITE_URL,
+      },
+    })),
+  });
+
 /** An article for readers without JavaScript. */
 function articleText(p) {
   const html = p.html
@@ -190,6 +232,8 @@ function head(page, { index = true, posts, post }) {
     `<meta name="twitter:image" content="${image}" />`,
     page === "home" ? schema() : "",
     page === "services" ? faqSchema() : "",
+    page === "services" ? serviceSchema() : "",
+    page !== "home" && !post && index ? crumbs(page) : "",
     page === "journal" && posts.length ? blogSchema(posts) : "",
     post && articleSchema(post),
   ]

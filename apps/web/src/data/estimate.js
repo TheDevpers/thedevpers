@@ -9,15 +9,16 @@ import { whatsapp } from "./contact.js";
  * GROUPS -> kinds. A kind: from (the smallest one, in rupees), per ("month" or nothing), time, words
  * (how people ask Dev for it) and its questions. A question's options have `add`: how much more it
  * makes the price (0.5 = half more). `many: true` = pick any number of them.
+ * for: who it is made for (only the ones on the page).
  * gets / apart: what is usually in it and what is priced apart (shown with the price; the first ones
  * also on the page itself: PACKAGES). ⚠ The Devpers should check these too.
  * `art` = a small drawing (sections/packages/LogoArt.jsx).
  */
 export const CURRENCY = "Rs.";
 
-const WEB = "Website Development";
+const WEB = "Website & Digital Experience";
 const SOFT = "Software Development";
-const BRAND = "Branding";
+const BRAND = "Brand Identity";
 const MKT = "Digital Marketing";
 const SEC = "Cybersecurity";
 
@@ -115,6 +116,7 @@ export const GROUPS = [
         from: 25000,
         time: "2–4 weeks",
         words: "website websites site full-stack fullstack",
+        for: "For businesses that need to be found, understood and contacted.",
         gets: "Design, development, a contact form, testing on phones and computers, and the launch.",
         apart: "Domain and hosting fees, photography, and the extras you did not pick.",
         questions: [
@@ -142,6 +144,7 @@ export const GROUPS = [
         from: 60000,
         time: "3–6 weeks",
         words: "store shop ecommerce e-commerce pasal",
+        for: "For businesses that want to take orders online.",
         gets: "Shop design, product pages, cart and checkout, testing and the launch.",
         apart: "Domain and hosting fees, product photos, and the fees of the payment company.",
         questions: [
@@ -347,6 +350,7 @@ export const GROUPS = [
         need: BRAND,
         from: 60000,
         time: "5–8 weeks",
+        for: "For new businesses, or a brand and website that no longer match.",
         gets: "The logo, colours, fonts and brand guide, plus a website designed around them, tested and launched.",
         apart: "Printing, domain and hosting fees, photography, and the extras you did not pick.",
         questions: [
@@ -399,6 +403,7 @@ export const GROUPS = [
         from: 35000,
         time: "2–4 weeks",
         words: "brand branding identity",
+        for: "For businesses that already have a website, or will build it later.",
         gets: "The logo, colours, fonts, a brand guide, and files for screen and print.",
         apart: "Printing, signs, trademark registration, and the website.",
         questions: [

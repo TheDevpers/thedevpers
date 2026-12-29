@@ -203,8 +203,8 @@ export function ServicesTouchpoint({ contactWith }) {
         >
           <h1>The right thinking behind every digital decision.</h1>
           <p>
-            Brand and website come first, planned and built as one. Software, marketing and security support
-            them when your business needs more.
+            The right digital solution starts with understanding what a business needs, not simply choosing a
+            service.
           </p>
         </div>
         {/* grid */}

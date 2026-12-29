@@ -1,6 +1,11 @@
 import { ArrowUpRightIcon } from "lucide-react";
 import { SERVICE_GROUPS } from "../../data/serviceGroups.js";
+import { WORKS } from "../../data/projects.js";
 import { FONT_MONO } from "../../lib/theme.js";
+
+/** "Bathnroom, Tapari (own concept)" */
+const examples = (names) =>
+  `${names.map((n) => (WORKS.find((w) => w.name === n)?.concept ? `${n} (own concept)` : n)).join(", ")}, on the Work page.`;
 
 /** The five services in words: the problem, the answer, what people receive and what is not in it. */
 export function ServiceList({ contactWith, Reveal }) {
@@ -17,9 +22,9 @@ export function ServiceList({ contactWith, Reveal }) {
             <div>
               <p className={`${FONT_MONO} text-[11px] uppercase tracking-[0.2em] text-[#6b6b72]`}>
                 [0{i + 1}] <span className="ml-2">{g.name}</span>
-                {!g.core && (
-                  <span className="ml-2 normal-case tracking-normal">· supports your brand and website</span>
-                )}
+                <span className="ml-2 normal-case tracking-normal">
+                  · {g.core ? "Primary offering" : "Supporting capability"}
+                </span>
               </p>
               <h2
                 id={`${g.id}-t`}
@@ -48,12 +53,15 @@ export function ServiceList({ contactWith, Reveal }) {
               </ul>
               {[
                 ["Not included", g.apart],
-                ["Ideal for", g.ideal],
-              ].map(([k, t]) => (
-                <p key={k} className="mt-5 text-[14.5px] leading-relaxed text-[#52525b] [&+p]:mt-2">
-                  <b className="font-semibold text-[#121214]">{k}:</b> {t}
-                </p>
-              ))}
+                ["Who needs it", g.ideal],
+                ["See it in", g.works && examples(g.works)],
+              ]
+                .filter(([, t]) => t)
+                .map(([k, t]) => (
+                  <p key={k} className="mt-5 text-[14.5px] leading-relaxed text-[#52525b] [&+p]:mt-2">
+                    <b className="font-semibold text-[#121214]">{k}:</b> {t}
+                  </p>
+                ))}
               <button
                 type="button"
                 onClick={() => contactWith?.({ needs: [g.name], message: "" })}

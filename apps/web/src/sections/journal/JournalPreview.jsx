@@ -8,11 +8,11 @@ export function JournalPreview({ go }) {
     POSTS.length > 0 && (
       <section className="hs-sec tdp-jr-home" data-flow="">
         <div className="hs-text">
-          <p className="hs-eb">The Devpers Journal</p>
+          <p className="hs-eb">Journal</p>
           <h2>
-            Worth reading <em>before you build.</em>
+            The Devpers <em>Journal.</em>
           </h2>
-          <p>Short, practical articles about brands, websites and being found online.</p>
+          <p>Ideas worth thinking about. Perspectives worth exploring.</p>
         </div>
         <div className="tdp-jr-grid">
           {POSTS.slice(0, 3).map((p) => (

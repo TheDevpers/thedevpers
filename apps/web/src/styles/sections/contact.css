@@ -328,6 +328,7 @@
 
 /* direct contact line under the intro */
 .tdp-ctdirect {
+  scroll-margin-top: 8rem;
   margin: 0.5rem 0 0;
   font-size: 0.95rem;
   color: #4a463e;

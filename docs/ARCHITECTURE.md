@@ -68,3 +68,7 @@ See `apps/api/README.md`. First endpoint: `POST /api/contact` to replace the mai
 ## Dev's answers
 
 `data/devTalk.js` holds what Dev says about himself and the company (who made you, is it good, trust, work culture ...); `data/devKnow.js` holds his advice about branding, marketing, websites and software; `data/devPrice.js` asks the price questions of `data/estimate.js` in the chat; `data/dev.js` answers services and times from the site's data and puts it all together. Keep the answers friendly and true. `data/devGo.js` holds the places he can take people to ("take me to works", "go back", "scroll down"): add a new page there too.
+
+## The Devpers Journal
+
+Every article is a text file in `content/journal` (see the README there). `journal.js`, next to `vite.config.js`, checks and reads them: the website gets them as `virtual:journal` (`data/journal.js`), the build writes `/journal/<name>/` with its own tags, picture and sitemap entry (`seo-pages.js`). Only `published: yes` is built; `npm run dev` or `JOURNAL_DRAFTS=1 npm run build` shows drafts too. With no published article the menu, footer, Dev and Home leave the Journal out (`HAS_JOURNAL` in `data/navigation.js`). Pages: `pages/JournalPage.jsx`, `pages/ArticlePage.jsx`; cards and the Home preview: `sections/journal`. An article's page name is `journal/<name>`, so `go`, `NavLink` and the back button work as everywhere.

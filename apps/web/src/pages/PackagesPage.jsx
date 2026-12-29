@@ -20,12 +20,21 @@ const FACTS = [
     "How much to pay, when and how is written in your quote before the project starts. This website does not take payments.",
   ],
   [
-    "Changes and extra work",
-    "You see the design before it is built, so changes come early. New wishes are priced first and added only when you say yes.",
+    "Rounds of changes",
+    "You see the design before it is built, so changes come early. How many rounds are included is written in your quote.",
+  ],
+  ["Extra work", "New wishes are priced first and added only when you say yes."],
+  [
+    "Other costs",
+    "Domain, hosting, photography, printing and the fees of payment or SMS companies are apart, unless your quote says otherwise.",
   ],
   [
-    "After the launch",
-    "You own the website, the code and the designs once the project is finished and paid. Hosting, updates, backups and help are agreed separately.",
+    "Timeline",
+    "The weeks shown are usual, not guaranteed. The dates also depend on how soon texts, photos and feedback arrive.",
+  ],
+  [
+    "Handover and support",
+    "You own the website, the code and the designs once the project is finished and paid. Hosting, updates, backups and help are optional and agreed separately.",
   ],
 ];
 
@@ -38,8 +47,8 @@ export function PackagesPage({ contactWith }) {
           Every project starts with <span className="tdp-cloth-dark">understanding what you need.</span>
         </h1>
         <p className="ap-lead">
-          No two businesses have exactly the same requirements. Explore your project needs and get an initial
-          estimate to help you plan your next step.
+          No two businesses have exactly the same requirements. Project estimates depend on scope,
+          functionality, design requirements and delivery expectations.
         </p>
       </div>
       <div className="ap-intro">
@@ -60,7 +69,9 @@ export function PackagesPage({ contactWith }) {
           <article key={k.id}>
             <h3>
               {k.name}
-              <small>Usually {k.time}</small>
+              <small>
+                {k.for} Usually {k.time}.
+              </small>
             </h3>
             <p>
               <b>What you get</b>
@@ -91,7 +102,7 @@ export function PackagesPage({ contactWith }) {
           </p>
         </div>
         <button type="button" className="ap-go" onClick={() => contactWith({ needs: [], message: "" })}>
-          Request a project consultation <ArrowRightIcon />
+          Request a formal quotation <ArrowRightIcon />
         </button>
       </div>
     </section>

@@ -23,7 +23,7 @@ export const SEO = {
   services: {
     title: "Services — Branding, Website & Software Development, Marketing | The Devpers",
     description:
-      "Branding, website development, software development, digital marketing and cybersecurity: connected creative and technical services for businesses, from The Devpers in Nepal.",
+      "Brand identity and website design built as one, supported by software development, digital marketing and cybersecurity. From The Devpers in Nepal.",
     heading: "The right thinking behind every digital decision",
   },
   works: {
@@ -33,9 +33,9 @@ export const SEO = {
     heading: "Ideas are good. Seeing them come to life is better.",
   },
   journal: {
-    title: "The Devpers Journal — Articles on Branding, Websites & Marketing",
+    title: "The Devpers Journal — Brands, Websites & Technology",
     description:
-      "Clear, practical articles about brands, websites and being found online, for people who run a business. From The Devpers in Nepal.",
+      "Clear, practical articles on brands, digital experiences, design and technology for people who run a business. From The Devpers in Nepal.",
     heading: "The Devpers Journal",
   },
   about: {

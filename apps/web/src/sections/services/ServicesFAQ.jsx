@@ -98,8 +98,8 @@ export function ServicesFAQ({ contactWith }) {
               Not sure <span>what your business needs?</span>
             </h2>
             <p>
-              Share a little about your business and what you&rsquo;re trying to achieve, and get help
-              understanding the options and finding a suitable direction.
+              Start with the challenge. The right direction becomes clearer once the requirements are
+              understood.
             </p>
           </div>
           <div className="tdp-ab-ctabtns">
@@ -108,7 +108,7 @@ export function ServicesFAQ({ contactWith }) {
               className="tdp-ab-btn"
               onClick={() => contactWith?.({ needs: [], message: "" })}
             >
-              Talk to our team
+              Discuss your project
               <span>
                 <ArrowRightIcon strokeWidth={2.5} />
               </span>

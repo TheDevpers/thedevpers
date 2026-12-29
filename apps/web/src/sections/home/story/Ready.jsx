@@ -200,15 +200,15 @@ export function Ready({ go }) {
         <Ball />
       </h2>
       <p className="hs-ask">
-        Whether you&rsquo;re starting a new business, refreshing your identity or planning your next digital
-        experience, let&rsquo;s talk about what you&rsquo;re working towards.
+        Whether you&rsquo;re shaping a new brand, planning a website or exploring a digital idea, the first
+        step starts with a conversation.
       </p>
       <div className="hs-btns">
         <Go to="contact" go={go} solid>
-          Let&rsquo;s start a conversation
+          Start a project
         </Go>
-        <Go to="works" go={go}>
-          Explore our work
+        <Go to="contact" part="direct" go={go}>
+          Get in touch
         </Go>
       </div>
       <span className="hs-spot" />

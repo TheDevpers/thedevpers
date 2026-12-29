@@ -289,8 +289,8 @@ export function PortfolioRing({ go, onOpen }) {
               Ideas are good. <span className="tdp-cloth-dark">Seeing them come to life is better.</span>
             </h1>
             <p className="mt-2.5 text-[15px] leading-snug text-[#3f3f46] sm:text-[16.5px]">
-              Explore a selection of projects, creative work and digital experiences. Every project represents
-              a different challenge, direction and opportunity to build something meaningful.
+              A closer look at projects, ideas and digital experiences brought into the real world. Own
+              concepts are always marked.
             </p>
           </div>
           <div className="flex flex-col items-start gap-1 sm:items-end">
